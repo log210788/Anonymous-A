@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria's English Notes</title>
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#2b2622;--muted:#7a6f66;--accent:#c4512f;--accent2:#1f6f78;--line:#ece3d9;--ok:#2e7d4f;--bad:#b3362b;--soft:#fdf0e9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#c4512f,#e08a3c);color:#fff;padding:28px 20px 20px}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{border:0;background:none;padding:8px 12px;border-radius:999px;font:inherit;font-size:.92rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--soft);color:var(--accent);font-weight:600}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:1.35rem;margin:6px 0 14px}h3{font-size:1.08rem;margin:0 0 10px;color:var(--accent2)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+td.said{color:var(--bad)}td.better{color:var(--ok);font-weight:600}td.why{color:var(--muted);font-size:.86rem}
+.tablewrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}.stat b{display:block;color:var(--accent)}
+.pill{display:inline-block;background:#e8f3f4;color:var(--accent2);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.88rem}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+/* quiz */
+#q-box .said{font-size:.9rem;color:var(--muted)}
+#q-prompt{font-size:1.15rem;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--accent2)}
+.opt.right{border-color:var(--ok);background:#eaf6ee}.opt.wrong{border-color:var(--bad);background:#fbecea}
+#q-fb{margin-top:10px;min-height:1.5em}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--accent2);width:0;transition:width .3s}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+/* transcripts */
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}
+.tx{padding:0 18px 16px;max-height:70vh;overflow:auto}
+.turn{margin:8px 0}.who{font-weight:700;font-size:.85rem}.who.L{color:var(--accent2)}.who.N,.who.M{color:var(--accent)}
+.t{color:var(--muted);font-size:.78rem;margin-left:6px}
+.txsearch{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px}
+mark{background:#ffe3a3}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Maria's English Notes 🇬🇧</h1>
+  <p>Lessons with Lewis · notes, corrections, practice &amp; transcripts</p>
+</header>
+<nav id="nav">
+  <button data-s="home" class="on">Home</button>
+  <button data-s="l1">Lesson 1 · 15 Dec</button>
+  <button data-s="grammar">Grammar</button>
+  <button data-s="practice">Practice ✍️</button>
+  <button data-s="vocab">Vocabulary</button>
+  <button data-s="tips">How to learn</button>
+  <button data-s="next">Next Lesson</button>
+  <button data-s="tx">Transcripts</button>
+</nav>
+<main>
+
+<section id="home" class="on">
+  <div class="card">
+    <h2>Hello Maria! 👋</h2>
+    <p>This is your personal English page — the <b>one address</b> you need. After every lesson I'll add your notes, corrections, new words, the transcript, and new practice questions made from <b>your own sentences</b>.</p>
+    <div class="grid">
+      <div class="stat"><b>Your goal</b>Speak English with confidence — with friends, for your job, and with your children!</div>
+      <div class="stat"><b>About you</b>Greek 🇬🇷 · living in Sweden 🇸🇪 for 15 years · economist</div>
+      <div class="stat"><b>Next lesson</b>Book a 50-minute lesson on Preply whenever suits you.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Start here</h3>
+    <ul>
+      <li>📒 Read <a href="#l1" data-go="l1">your notes from our first lesson</a>: what you did well, plus 30 corrections.</li>
+      <li>📐 Study the <a href="#grammar" data-go="grammar">3 grammar points</a> that will help you most.</li>
+      <li>✍️ Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
+      <li>🃏 Download your <a href="notes/flashcards.csv" download>flashcards (CSV)</a> and import them into your flashcard app.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="l1">
+  <h2>Lesson 1 — 15 December 2026</h2>
+  <div class="card">
+    <h3>What we talked about</h3>
+    <ul>
+      <li><b>You:</b> from Greece, living in Sweden for 15 years, an <b>economist</b>. December is busy: you're <b>wrapping up the year</b> until about January.</li>
+      <li><b>Why English now:</b> 15 years of only Swedish made your English <b>rusty</b>. Two weeks ago you had friends over: a Greek friend with no Swedish and a Swedish friend with no Greek, so you all <b>had to</b> speak English. You understood about 80% but couldn't speak. <i>That was the moment you decided.</i></li>
+      <li><b>Your family:</b> your husband and your two children (15 and 9). Your youngest loves football, your oldest goes to the gym, and both do Muay Thai and jiu-jitsu. They speak Greek, Swedish, English <i>and</i> Spanish, and they asked you: <i>"Mama, why can't you speak English?"</i> 😄</li>
+      <li><b>Travel:</b> your family would like to visit Vietnam. <b>Hoi An</b>, near Da Nang, is perfect for families: great food, beaches, a beautiful old town, and it's affordable.</li>
+      <li><b>Lewis:</b> from Oxford. He rebuilt historic buildings in England, then moved to the Caribbean, and now studies Vietnamese at university in Hanoi.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>✅ What you did well</h3>
+    <ul>
+      <li>You told a long, real story (the dinner with your friends). That's the hardest thing to do in a new language!</li>
+      <li>You corrected yourself: <i>decide → decided · both has → both have · couldn't → can't</i>.</li>
+      <li>Your understanding is very good. You followed almost everything.</li>
+      <li><i>"If you have something to recommend…"</i> was a perfect sentence.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>✏️ Corrections</h3>
+    <div class="tablewrap"><table id="corr"><thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="grammar">
+  <h2>Your 3 Grammar Points 📐</h2>
+  <div class="card">
+    <h3>1. Present perfect + for: your life until now</h3>
+    <p>Swedish says <i>Jag har bott i Sverige i 15 år</i>. English is the same idea: <b>have + past participle + for</b>.</p>
+    <table>
+      <tr><td class="said">The last 15 years I live in Sweden.</td><td class="better">I have lived in Sweden for 15 years.</td></tr>
+      <tr><td class="said">I am economist since…</td><td class="better">I've been an economist for … years / since 20…</td></tr>
+      <tr><td class="said">My children speak Spanish since…</td><td class="better">They've studied Spanish since they started school.</td></tr>
+    </table>
+    <div class="tip"><b>for</b> + a period (15 years, 3 months) · <b>since</b> + a start point (2011, January)<br>Question: <i>How long <b>have you lived</b> in Sweden?</i></div>
+  </div>
+  <div class="card">
+    <h3>2. Questions: put the verb before the subject</h3>
+    <table>
+      <tr><td class="said">Why you cannot speak English?</td><td class="better">Why <b>can't you</b> speak English?</td></tr>
+      <tr><td class="said">It's better there?</td><td class="better"><b>Is it</b> better there?</td></tr>
+      <tr><td class="said">Where you are from?</td><td class="better">Where <b>are you</b> from?</td></tr>
+      <tr><td class="said">What you think?</td><td class="better">What <b>do you</b> think?</td></tr>
+    </table>
+    <div class="tip">Just like Swedish: <i>Varför <b>kan du</b> inte…?</i> The verb comes first!</div>
+  </div>
+  <div class="card">
+    <h3>3. Talking about the past: had to, couldn't, would</h3>
+    <table>
+      <tr><th>Now</th><th>Past</th><th>Your story</th></tr>
+      <tr><td>must / have to</td><td class="better">had to</td><td>We <b>had to</b> speak English.</td></tr>
+      <tr><td>can't</td><td class="better">couldn't</td><td>My friend <b>couldn't</b> speak Swedish.</td></tr>
+      <tr><td>will</td><td class="better">would</td><td>I was sure I <b>would</b> be tired.</td></tr>
+      <tr><td>understand</td><td class="better">understood</td><td>I <b>understood</b> 80%.</td></tr>
+      <tr><td>decide</td><td class="better">decided</td><td>That was the moment I <b>decided</b> to start.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Bonus: a / an</h3>
+    <p>Jobs need <b>a / an</b>: <i>I'm <b>an</b> economist. She's <b>a</b> teacher.</i><br>
+    <b>an</b> only before a vowel <i>sound</i>: <i>an economist, an hour</i>, but <i><b>a</b> destination, <b>a</b> university</i>.</p>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice ✍️</h2>
+  <div class="card" id="q-box">
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="said" id="q-said"></div>
+    <div id="q-prompt"></div>
+    <div id="q-opts"></div>
+    <div id="q-fb"></div>
+    <p><button class="btn" id="q-next" style="display:none">Next →</button></p>
+  </div>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <div class="card"><h3>💼 Work</h3><p>
+    <span class="pill">economist</span><span class="pill">budget</span><span class="pill">to wrap up the year</span><span class="pill">year-end</span><span class="pill">a busy period</span><span class="pill">deadline</span><span class="pill">a lot of work (not "job")</span></p></div>
+  <div class="card"><h3>👨‍👩‍👦‍👦 Family</h3><p>
+    <span class="pill">my youngest</span><span class="pill">my oldest / eldest</span><span class="pill">husband</span><span class="pill">motivation</span><span class="pill">support</span><span class="pill">martial arts</span><span class="pill">Muay Thai</span><span class="pill">jiu-jitsu</span></p></div>
+  <div class="card"><h3>📚 Learning</h3><p>
+    <span class="pill">immersed (in a language)</span><span class="pill">rusty</span><span class="pill">flashcards</span><span class="pill">spaced repetition</span><span class="pill">a series /ˈsɪəriːz/</span><span class="pill">to watch</span><span class="pill">to recommend</span></p></div>
+  <div class="card"><h3>💬 Useful phrases</h3><ul>
+    <li><b>Same here!</b>: me too.</li>
+    <li><b>That was the moment I decided…</b></li>
+    <li><b>I'd rather … than …</b>: <i>I'd rather have two short lessons than one long one.</i></li>
+    <li><b>To have friends over</b>: to invite friends to your home.</li>
+    <li><b>At your convenience</b>: whenever it's good for you.</li>
+    <li><b>My English is a bit rusty.</b></li>
+  </ul></div>
+  <div class="card"><h3>⚠️ Words that sound alike</h3><table>
+    <tr><td class="said">Siri</td><td class="better">series</td><td class="why">Siri is the iPhone assistant 📱</td></tr>
+    <tr><td class="said">a play</td><td class="better">a game</td><td class="why">a play = theatre 🎭</td></tr>
+    <tr><td class="said">relation / lation</td><td class="better">lesson</td><td class="why"></td></tr>
+    <tr><td class="said">see a series</td><td class="better">watch a series</td><td class="why">watch TV, films, series</td></tr>
+  </table></div>
+</section>
+
+<section id="tips">
+  <h2>How to learn between lessons</h2>
+  <div class="card">
+    <h3>📺 1. Immerse yourself, a little every day</h3>
+    <p>In Sweden you hear Swedish all day, so it's easy. English needs a plan. Watch <b>one episode of <i>Friends</i> a day</b> (about 20 minutes) in English with English subtitles. Phoebe, Rachel, Ross, Joey, Chandler, Monica: short, funny and full of everyday English.</p>
+  </div>
+  <div class="card">
+    <h3>🃏 2. Flashcards with spaced repetition</h3>
+    <p>A flashcard has a word on the front and the meaning on the back. A spaced-repetition app remembers your answers:</p>
+    <ul>
+      <li>❌ wrong → it asks you again <b>tomorrow</b></li>
+      <li>✅ right → it asks you in <b>3 days</b>, then a week, then a month…</li>
+    </ul>
+    <p><b>Anki</b> is the most famous (free on computer and Android, paid on iPhone). There are free alternatives on iPhone. Lewis will send you the link.</p>
+    <p>👉 <a href="notes/flashcards.csv" download><b>Download your starter flashcards (CSV)</b></a>: 24 cards from our first lesson.</p>
+  </div>
+  <div class="card">
+    <h3>⏱️ 3. Lesson length</h3>
+    <p><b>50 minutes</b> is best: there's time for real conversation <i>and</i> structure (grammar, listening). If December is too busy, shorter lessons more often are fine, and we can switch to 50 minutes in January.</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2>Next Lesson</h2>
+  <div class="card">
+    <h3>What we'll do</h3>
+    <ol>
+      <li><b>Your dinner story</b> again, in the past: <i>had to, couldn't, understood, decided</i>.</li>
+      <li><b>Present perfect + for / since</b>: your life in Sweden, your job, your children's languages.</li>
+      <li><b>You interview Lewis</b> about Vietnam, the Caribbean and Oxford. Practise asking real questions!</li>
+      <li><b>Listening:</b> a short <i>Friends</i> clip.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>🏠 Homework</h3>
+    <ol>
+      <li>Write 3 sentences with <b>"I have … for …"</b> (<i>I have lived in Sweden for 15 years.</i>)</li>
+      <li>Tell the dinner story out loud for 1 minute, in the past.</li>
+      <li>Watch one episode of <i>Friends</i> and write down 5 new words.</li>
+      <li>Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="tx">
+  <h2>Transcripts</h2>
+  <p style="color:var(--muted);font-size:.9rem">Automatic transcripts: some words are wrong or missing. Read them to see what you said and how Lewis said it.</p>
+  <input class="txsearch" id="txq" placeholder="Search the transcripts… (e.g. Friends)">
+  <div id="txlist"></div>
+</section>
+
+</main>
+<footer>Made with ❤️ by Lewis · updated after every lesson</footer>
+
+<script>
+const CORR = [["I had a lot of job", "I had a lot of work", "job = a position; work = what you do (uncountable)"], ["I am economist", "I'm an economist", "jobs need a / an"], ["Approximate", "Approximately / roughly", "adverb"], ["The same for me also", "Same here! / Me too!", ""], ["the last 15 years I live in Sweden", "I have lived in Sweden for 15 years", "past → now = present perfect + for"], ["the last 15 years I study only Swedish", "for the last 15 years I've only studied Swedish", ""], ["a language that I need to my job", "a language I need for my job", ""], ["it was the peak that I decided", "that was the moment I decided", ""], ["I had some friends at the home", "I had some friends over", "have friends over = invite them home"], ["one of these was is Greek but cannot speak Swedish", "one of them is Greek and can't speak Swedish", ""], ["we must speak English", "we had to speak English", "past of must = had to"], ["I was sure that I will be tired", "I was sure I would be tired", "past → would"], ["more every day at 25 minutes than one 60 minutes", "I'd rather have several 25-minute lessons than one 60-minute lesson", ""], ["what is where your opinion", "What do you think? / What's your opinion?", ""], ["Next relation, I book 50 minutes", "Next lesson, I'll book 50 minutes", "lesson; a decision now → I'll"], ["I couldn't take energy from my children", "I got energy from my children", ""], ["Mama, why you cannot speak English?", "Mama, why can't you speak English?", "questions: verb before subject"], ["my little likes to spell to play football", "my youngest likes playing football", ""], ["my big", "my oldest / my eldest", ""], ["it's an destination", "it's a destination", "an only before a vowel sound"], ["Oh, it's better there", "Oh, is it better there?", "question word order"], ["it's not easy to learn new language", "it's not easy to learn a new language", ""], ["people can speak better language that for country they live", "people should speak the language of the country they live in", ""], ["I don't need every day", "I don't need it every day", ""], ["They have in the school", "They learn it at school", ""], ["I must I must English also", "So I have to learn English too", ""], ["I must see some only in English", "I want to watch some series only in English", "watch TV / series"], ["Siri", "series /ˈsɪəriːz/", "Siri is the iPhone assistant!"], ["It's like a play", "It's like a game", "a play = theatre"], ["It's two difference", "They're two different apps", ""]];
+const QUIZ = [{"said": "the last 15 years I live in Sweden", "q": "Choose the correct sentence:", "opts": ["I have lived in Sweden for 15 years.", "I live in Sweden since 15 years.", "The last 15 years I live in Sweden."], "hint": {"1": "From the past until now → present perfect, and 'for' with a period.", "2": "Present simple doesn't connect past and now."}, "why": "have lived + for + a period of time."}, {"said": "Mama, why you cannot speak English?", "q": "Your son asks:", "opts": ["Mama, why can't you speak English?", "Mama, why you can't speak English?", "Mama, why you cannot speak English?"], "hint": {"1": "In questions the verb comes before the subject: can't you.", "2": "Swap them: why CAN'T YOU…"}, "why": "Question: verb (can't) + subject (you)."}, {"said": "we must speak English", "q": "At the dinner, nobody spoke the same language, so we ___ speak English.", "opts": ["had to", "must", "have to"], "hint": {"1": "'must' has no past form → use 'had to'.", "2": "It happened in the past → had to."}, "why": "The past of must / have to = had to."}, {"said": "I am economist", "q": "What do you do?", "opts": ["I'm an economist.", "I'm economist.", "I'm a economist."], "hint": {"1": "Jobs need a / an.", "2": "economist starts with a vowel sound → an."}, "why": "an + vowel sound: an economist."}, {"said": "I had a lot of job", "q": "December is busy. I have ___", "opts": ["a lot of work.", "a lot of job.", "a lot of jobs."], "hint": {"1": "job = a position. For what you do, say work.", "2": "a lot of jobs = many positions, not what you mean."}, "why": "work is uncountable: a lot of work."}, {"said": "Oh, it's better there", "q": "Make it a question:", "opts": ["Is it better there?", "It's better there?", "It is better there?"], "hint": {"1": "Put 'is' before 'it'.", "2": "Put 'is' before 'it'."}, "why": "Question: Is it…?"}, {"said": "I was sure that I will be tired", "q": "Yesterday I was sure I ___ be tired tonight.", "opts": ["would", "will", "am"], "hint": {"1": "After a past verb (was sure), will → would.", "2": "We need a future-in-the-past → would."}, "why": "was sure… → would."}, {"said": "I had some friends at the home", "q": "Two weeks ago I ___", "opts": ["had some friends over.", "had some friends at the home.", "had some friends in home."], "hint": {"1": "Natural English: to have friends over.", "2": "We say 'at home' or 'had friends over'."}, "why": "to have friends over = to invite them to your home."}, {"said": "my little… my big", "q": "I have two children. My ___ is 9 and my ___ is 15.", "opts": ["youngest … oldest", "little … big", "smallest … biggest"], "hint": {"1": "For age: youngest / oldest.", "2": "smallest/biggest = size, not age."}, "why": "Age: my youngest / my oldest (eldest)."}, {"said": "I must see some only in English", "q": "I want to ___ a series in English.", "opts": ["watch", "see", "look"], "hint": {"1": "We watch TV, films and series.", "2": "look at a picture; watch a series."}, "why": "watch TV / a series / a film."}, {"said": "Siri, Siri", "q": "Friends is a famous TV ___", "opts": ["series", "Siri", "serious"], "hint": {"1": "Siri is the iPhone assistant! 📱", "2": "serious = not funny."}, "why": "series /ˈsɪəriːz/."}, {"said": "it's an destination", "q": "Vietnam is ___ destination we'd like to visit.", "opts": ["a", "an", "—"], "hint": {"1": "destination starts with a consonant sound → a.", "2": "Singular countable nouns need a / an."}, "why": "a + consonant sound."}, {"said": "It's like a play", "q": "The flashcard app is like a ___", "opts": ["game", "play", "playing"], "hint": {"1": "a play = theatre 🎭", "2": "Use the noun: a game."}, "why": "a game."}, {"said": "it's not easy to learn new language", "q": "It's not easy to learn ___", "opts": ["a new language.", "new language.", "the new language."], "hint": {"1": "language is countable → a new language.", "2": "We mean any language → a."}, "why": "a + singular countable noun."}, {"said": "Next relation, I book 50 minutes", "q": "You decide now:", "opts": ["Next lesson, I'll book 50 minutes.", "Next relation, I book 50 minutes.", "Next lesson, I booking 50 minutes."], "hint": {"1": "relation = connection between people. Here: lesson. And a decision now → I'll.", "2": "A decision now → I'll + verb."}, "why": "lesson + I'll (a decision made now)."}];
+const TX = [{"title": "Lesson 1 (trial) — 15 December 2026", "meta": "25 min", "turns": [{"who": "Maria", "time": "00:00", "text": "Hello there. Hello, hello."}, {"who": "Lewis", "time": "00:02", "text": "Hi, I'm Louis and lovely to meet you. Thank you for taking the time. And may I ask, what's your name?"}, {"who": "Maria", "time": "00:10", "text": "My name is Maria."}, {"who": "Lewis", "time": "00:12", "text": "Nice to meet you, Maria. And how are you today?"}, {"who": "Maria", "time": "00:17", "text": "Mucho que I am very tired because it's I had a lot of job. I am economist. And this December is our the month I don't know the order, I know."}, {"who": "Lewis", "time": "00:42", "text": "You're wrapping up the year. You're wrapping up the year. Finishing up budgets, getting them ready for next."}, {"who": "Maria", "time": "00:48", "text": "Year. Exactly, yes, yes, yes. So a little more job."}, {"who": "Lewis", "time": "00:57", "text": "And when do you think you will be done? When do you think you will wrap up the year?"}, {"who": "Maria", "time": "01:05", "text": "January."}, {"who": "Lewis", "time": "01:07", "text": "Oh, wow."}, {"who": "Maria", "time": "01:08", "text": "Wow. In one month. Approximate. Approximate."}, {"who": "Lewis", "time": "01:15", "text": "Yeah, approximately, approximately. Approximately. Yeah, approximately. Do you have a trans, I can hear some kind of, oh, sorry. I can hear a program running for some reason. One second. I'm just going to quickly sort out some audio problems. I can hear something in the background."}, {"who": "Maria", "time": "01:39", "text": "The same for me also."}, {"who": "Lewis", "time": "01:41", "text": "You can hear it as well. I'm going to put some noise cancelling on. Okay. Can you hear me? Can you hear me well? Yes, I can hear you."}, {"who": "Maria", "time": "02:02", "text": "Yes. Okay."}, {"who": "Lewis", "time": "02:02", "text": "Perfect. Okay, good, good, good. And you can hear me as well. Okay, so you've got a very busy December. You're wrapping things up. Yes. And so I would love to know, I'd love to know about more about yourself and I would love to know why are we here today in your own words? What are your goals? What are you hoping to achieve? Why are we here today?"}, {"who": "Maria", "time": "02:34", "text": "I decide I decided to improve my English because the last 15 years I live in Sweden I am from Greece but I live in Sweden so the last 15 years I study only Swedish So I forgot my English and English is a language that I need to my job, but also I like English. Swedish I don't like, but I need. English I like. So for example, 2 weeks ago it was the peak that I decided to begin English. Because 2 weeks ago I had some friends at the home and because one of these was is Greek but couldn't could not cannot speak Swedish the other was Swedish but couldn't speak Greek so we must speak English I understood 80% percent is in English but I didn't speak So I decided, no, I must begin."}, {"who": "Lewis", "time": "04:03", "text": "Okay, okay, oh, okay, no problem at all. So let's begin now. So I see you have a pen. I see you have a pen in your hand. Now I will show you, because we have 25 minutes, I will show you how a lesson works, okay? I will show you how a lesson works. Yes, absolutely. There's one important thing, the notes, what we look at afterwards. So I will just grab them right now. Documents. Okay. Okay, here we go. So I."}, {"who": "Maria", "time": "04:36", "text": "Believe that I must yesterday I I am not so I was not sure if I. Take a lesson 60 minutes 25 but I decide because I I am sure I was sure that I will be tired tonight today I decide to have more for example every day at 25 minutes than one 60 minutes but one lesson in the week so I decide I believe I don't know what is where your opinion I believe in my opinion I think that maybe it's better more more times in the week and so I don't know."}, {"who": "Lewis", "time": "05:35", "text": "Yeah I think I think to be honest I think 50 minutes is better because of the conversation part the conversation part so we can."}, {"who": "Maria", "time": "05:47", "text": "Do next lesson okay."}, {"who": "Lewis", "time": "05:49", "text": "So so what we have here is the notes so you can do your own notes but at the end of every lesson you get the transcript from me How."}, {"who": "Maria", "time": "06:06", "text": "Can I find?"}, {"who": "Lewis", "time": "06:08", "text": "I will give this to you. So I'm going to make you a website. So from me, you get a website, and it updates. It's your portal from me. So you only have one address, so it's easy. No, not lots of files. No, complicated."}, {"who": "Maria", "time": "06:24", "text": "Okay. Yeah."}, {"who": "Lewis", "time": "06:25", "text": "Simple. And I update it. In the, in, on the website, you can see all the lessons and what was said when, by who, and the, and explanations of the words. Okay. Explanations of the words. So now you know that, um, even if you don't write something down, you will get it still. So you don't have to worry. Plus, what you say goes into the notes. Okay. It's not recording. There's no audio file. It's just right now it's writing it down. Okay? It's not recording. There's no actual audio file. Okay. I don't need."}, {"who": "Maria", "time": "07:12", "text": "To know something."}, {"who": "Lewis", "time": "07:14", "text": "Exactly. Exactly. If."}, {"who": "Maria", "time": "07:17", "text": "I did that. You can."}, {"who": "Lewis", "time": "07:19", "text": "Still, obviously, but just. But no, it's."}, {"who": "Maria", "time": "07:22", "text": "Not. Okay."}, {"who": "Lewis", "time": "07:23", "text": "So we use that and we build on that in the future, but that's enough of that. That's enough of that. Now, there's two parts to the way I teach. There's the conversation part. So we talk a lot. Because here is where we practice everything, conversation, work, business, friends, everything. So sometimes we have to talk too much or how can I say, we have to see where the conversation goes, okay? That's why 50 minutes is better. Okay."}, {"who": "Maria", "time": "08:02", "text": "Next relation, next relation, I book 50 minutes. No, no."}, {"who": "Lewis", "time": "08:09", "text": "No, no. No, and the other part is structure, is structure, and we go through that as, as we learn, for example, hearing exercises, making sure you can hear everything, but for today, we'll start to see your level, okay, so I would love to know what is the most useful thing you bought this year? What is the most useful? Do you know the word useful? Useful."}, {"who": "Maria", "time": "08:42", "text": "Yes."}, {"who": "Lewis", "time": "08:43", "text": "Yes, yes. Useful about? The most helpful thing you have bought this year. What have you bought that's like, wow, that really helped me this year?"}, {"who": "Maria", "time": "08:56", "text": "About English or about anything?"}, {"who": "—", "time": "09:16–11:32", "text": "(A personal part of the conversation is not included here.)"}, {"who": "Lewis", "time": "11:34", "text": "Well, they're your motivation. They're your motivation, yes. Lovely, lovely. Oh, may I ask, how many children do you have?"}, {"who": "Maria", "time": "11:46", "text": "Yes, I have two children, 15 and 9 years old. Oh."}, {"who": "Lewis", "time": "11:50", "text": "Wow. They're really cool ages. And my."}, {"who": "Maria", "time": "11:53", "text": "Children said, Mama, Mama, why you cannot speak English? They asked me. So I said, okay, I do."}, {"who": "Lewis", "time": "12:07", "text": "Very good. So you will and you will and you will and how what do your children like? What are your what are your children's interests at the moment?"}, {"who": "Maria", "time": "12:23", "text": "My little."}, {"who": "Lewis", "time": "12:27", "text": "Youngest son."}, {"who": "Maria", "time": "12:30", "text": "Likes to spell to play football a lot my big big."}, {"who": "Lewis", "time": "12:39", "text": "You can say biggest oldest biggest my oldest."}, {"who": "Maria", "time": "12:43", "text": "My oldest likes to go to the gym."}, {"who": "Lewis", "time": "12:50", "text": "So."}, {"who": "Maria", "time": "12:55", "text": "This is and both has both have activity and activity Muay Thai Jiu-Jitsu."}, {"who": "Lewis", "time": "13:08", "text": "So both yes me too me too okay."}, {"who": "Maria", "time": "13:14", "text": "Yes."}, {"who": "Lewis", "time": "13:15", "text": "Yes exactly."}, {"who": "Maria", "time": "13:34", "text": "Oh Vietnam Vietnam we we would like to travel to travel I don't know where where but it's an destination that we said that we would like to travel."}, {"who": "Lewis", "time": "13:54", "text": "And Hoyan I'll put it I'll put it in the chat now Hoyan is the place to go with a family Hoyan there we go so Hoyan is the perfect place to take a family the food the beaches the the little sorry the little town it's very affordable as well and the it's very beautiful and it has everything for the family Lots of things. It's the."}, {"who": "Maria", "time": "14:27", "text": "Name of town."}, {"who": "Lewis", "time": "14:29", "text": "Yes, the name of the town is Hoyan, and it's in this, in the district. You may have heard of it, of Da Nang."}, {"who": "Maria", "time": "14:40", "text": "Amen, thank you, thank you. Oh."}, {"who": "Lewis", "time": "14:42", "text": "You're welcome, you're welcome. I've lived in Vietnam now for three years. Three years. Ah."}, {"who": "Maria", "time": "14:48", "text": "But where are you from? I'm."}, {"who": "Lewis", "time": "14:51", "text": "From Oxford, England."}, {"who": "Maria", "time": "14:53", "text": "Oh, it's better there."}, {"who": "Lewis", "time": "14:59", "text": "No, no, no. So I, before Oxford, sorry, before COVID, I had a construction company in England. I used to build rebuild town centers. I used to rebuild the town center of Oxford. I, but I do historic buildings. So very old buildings, they're 600 years old. When COVID came along, I moved to the Caribbean. So I moved to the Caribbean where I actually live. So I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was coming down, I've moved to Vietnam. And now I'm studying Vietnamese. I'm at university in Hanoi, learning Vietnamese, because I will do construction work and historical work here because the economy. The same work. Yes, because the economy, the economy here is exploding."}, {"who": "Maria", "time": "16:08", "text": "Exactly. Yes."}, {"who": "Lewis", "time": "16:10", "text": "Yes. It's true."}, {"who": "Maria", "time": "16:11", "text": "Yes, exactly. Yeah."}, {"who": "Lewis", "time": "16:13", "text": "So that's why. So I still live in England. I still live in the Caribbean. But right now I'm here. Teach properly and also study nine hours a day also."}, {"who": "Maria", "time": "16:26", "text": "You understand that it's not easy to learn new language."}, {"who": "Lewis", "time": "16:32", "text": "I understand, I understand, yes, yes. But it's good to, to practice the conversation. Exactly."}, {"who": "Maria", "time": "16:42", "text": "Yes. For example, for me, I now when it's easier to speak Swedish, I don't have problem but I believe that it is very important that people can speak better language that for country they live."}, {"who": "Lewis", "time": "17:07", "text": "From."}, {"who": "Maria", "time": "17:07", "text": "Country I can't speak Swedish because I live here I hear every day Swedish I must speak Swedish So English is international language, but I don't need every day. So it's more difficult."}, {"who": "Lewis", "time": "17:24", "text": "So, yes, you're immersed. You're immersed in Swedish. You live there. You work in Swedish. You're immersed. And so it's easier. Immersed. It means to be inside. So to be inside. Okay, so imagine a swimming pool, a swimming pool. If you're in the water, you're immersed. Immersed in water. Yes, I'll tell you. Absolutely, absolutely. Here we go, chat. Immersed. Let me just double check if I'm spelling it right. Immersed. Yeah, perfect. Immersed. Immersed in culture. Immersed in languages."}, {"who": "Maria", "time": "18:18", "text": "Okay."}, {"who": "Lewis", "time": "18:21", "text": "Yes, I, um, I didn't even learn Vietnamese before. I thought, no, I will come here and be immersed in the culture, immersed in the language. Okay."}, {"who": "Maria", "time": "18:35", "text": "Yes."}, {"who": "Lewis", "time": "18:36", "text": "Yes. And, um, and so how many languages, languages does your, do your children speak? How many languages?"}, {"who": "Maria", "time": "18:46", "text": "Both. Greek, Swedish, English, and my else."}, {"who": "Lewis", "time": "18:58", "text": "Elvis. Elvis. Elvis."}, {"who": "Maria", "time": "19:02", "text": "Elvis. Good."}, {"who": "Lewis", "time": "19:05", "text": "Elvis."}, {"who": "Maria", "time": "19:07", "text": "Spanish also. Oh."}, {"who": "Lewis", "time": "19:09", "text": "Wow. Wow. It's."}, {"who": "Maria", "time": "19:12", "text": "They have in the school. But he can he can."}, {"who": "Lewis", "time": "19:22", "text": "Oh, very nice, very nice. Very good."}, {"who": "Maria", "time": "19:24", "text": "Not like English or Swedish, but very good."}, {"who": "Lewis", "time": "19:29", "text": "Very good. So."}, {"who": "Maria", "time": "19:32", "text": "So I must I must English also."}, {"who": "Lewis", "time": "19:37", "text": "And so do you watch any English TV shows at all?"}, {"who": "Maria", "time": "19:44", "text": "Sometimes, but I decided also this, that I must see some only in English."}, {"who": "Lewis", "time": "19:55", "text": "Yes. I."}, {"who": "Maria", "time": "19:57", "text": "Think that maybe if they're friends, because I know this, Siri, Siri, Siri."}, {"who": "Lewis", "time": "20:05", "text": "Series, yes, the series. Maybe."}, {"who": "Maria", "time": "20:08", "text": "But if you have something to recommend, if you have something to recommend."}, {"who": "Lewis", "time": "20:17", "text": "Exactly. If you have something to recommend, you're correct. Yes. To recommend."}, {"who": "Maria", "time": "20:22", "text": "Me, absolutely, I can do it."}, {"who": "Lewis", "time": "20:25", "text": "Friends is a good place to start because it's good. Friends is good. I think Phoebe, Rachel, Ross and Joey, Chandler, that's it. They're actually funny. So if you like Friends, I would say continue because you're going to enjoy watching it. If you enjoy Friends, I recommend that. However, I do recommend Flashcards. Flashcards. Flashcards. Here we go. Flashcards. There we go. And flashcards are what you can look at. Oh, the word immersed. Okay. But there is a, you can get an app on your phone. It's free. And you can look at flashcards while you're, while you're at work, while you're waiting. You can just see if you remember. And."}, {"who": "Maria", "time": "21:27", "text": "What's the name of the app? I'm."}, {"who": "Lewis", "time": "21:30", "text": "Glad you asked. It's called Anki. Anki. And I will Anki. Anki."}, {"who": "Maria", "time": "21:38", "text": "Is the app."}, {"who": "Lewis", "time": "21:39", "text": "Yes, Anki is the app and it's very good. It's very good. There's other apps as well. But what's good is it remembers. It remembers if you got it right. If you got it wrong. And it remembers when. When you got it right. When you got it wrong. So it will remind you. It will remind you. It's."}, {"who": "Lewis", "time": "22:08", "text": "Good. Yes. So for example, for example, if you get it wrong, it will remind you tomorrow. It will test you again tomorrow with the flashcard. But if you get it right, it will remind you in three days. And then if you get it right in three days time, it will remind you in one week. And so on. But it's free."}, {"who": "Maria", "time": "22:08", "text": "Very."}, {"who": "Maria", "time": "22:37", "text": "I don't need to pay. Well."}, {"who": "Lewis", "time": "22:40", "text": "Do you have an iPhone or an Android? IPhone. Okay, on iPhone you have to pay, but there's alternatives. Okay, I'll just check which one. Three alternative. For Anki, on iPhone."}, {"who": "Maria", "time": "22:56", "text": "Anki and Flashcard is the Siri, the Siri."}, {"who": "Lewis", "time": "23:00", "text": "Yeah, Anki is the, um, the name. Yes, it's the app. But because of, um, how the iPhone works, oh, here we go. I will give you the link."}, {"who": "Maria", "time": "23:13", "text": "Okay. And Flashcard is the Siri. It is good for."}, {"who": "Lewis", "time": "23:18", "text": "Yeah, Flashcard is the name of the card. Of a card. Ah, so."}, {"who": "Maria", "time": "23:25", "text": "It's like a play."}, {"who": "Lewis", "time": "23:27", "text": "No, I'll show you. I'll show you what it looks like. Okay, because I have it here. I have it. Here. It."}, {"who": "Maria", "time": "23:37", "text": "Will help me with English. Yes."}, {"who": "Lewis", "time": "23:41", "text": "Yes. To improve."}, {"who": "Maria", "time": "23:41", "text": "My English. Okay, okay."}, {"who": "Lewis", "time": "23:43", "text": "Yes, yes. I'll put it in the chat. Okay."}, {"who": "Maria", "time": "23:48", "text": "So maybe I book Lation tomorrow, for tomorrow, if Yeah."}, {"who": "Lewis", "time": "23:54", "text": "No problem at all. Absolutely no problem. Alternatives for Anki. I think it's called Flashy. Yes, here we go. Okay. There we go. And it helps you remember because it says, oh, you got it wrong. We will remind you tomorrow. But if you get it right, oh, remind you in 3 days. I have words or phrases that I have that it will test me next year. Because I know it so well, it will test me next year. Okay."}, {"who": "Maria", "time": "24:37", "text": "It's very useful."}, {"who": "Lewis", "time": "24:39", "text": "It's called interval. Okay. Interval. Interval learning. It's the best. It's the best. Okay."}, {"who": "Maria", "time": "24:48", "text": "Yes. Thank you very much. It's two difference. It's two difference. Anki and Flash."}, {"who": "Lewis", "time": "24:55", "text": "Yes, Anki is the name of the technique, but Flashy is free on iPhone. It's free on iPhone. Yeah. Thank you."}, {"who": "Maria", "time": "25:04", "text": "Very much. Thank you. I believe we'll see you tomorrow or the day after."}, {"who": "Lewis", "time": "25:11", "text": "Yes, at your convenience. At your convenience. Yes, thank."}, {"who": "Maria", "time": "25:14", "text": "You very much. Thank you. Bye-bye. Goodbye."}]}];
+
+// nav
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); window.scrollTo(0,0);}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go)}});
+if(location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+
+// corrections
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelector('#corr tbody').innerHTML=CORR.map(c=>`<tr><td class="said">${esc(c[0])}</td><td class="better">${esc(c[1])}</td><td class="why">${esc(c[2]||'')}</td></tr>`).join('');
+
+// quiz
+let order=[],qi=0,score=0,tries=0,firstTry=true;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){order=shuffle(QUIZ.map((_,i)=>i));qi=0;score=0;renderQ()}
+function renderQ(){
+  const box=document.getElementById('q-box');
+  document.getElementById('q-bar').style.width=(qi/order.length*100)+'%';
+  if(qi>=order.length){
+    box.querySelector('#q-said').textContent='';
+    document.getElementById('q-prompt').innerHTML=`<b>${score} / ${order.length}</b> correct first time. ${score===order.length?'Perfect! 🎉':'Try again to get 100%!'}`;
+    document.getElementById('q-opts').innerHTML='';document.getElementById('q-fb').textContent='';
+    const n=document.getElementById('q-next');n.textContent='Start again';n.style.display='inline-block';n.onclick=startQuiz;return;}
+  const q=QUIZ[order[qi]];firstTry=true;
+  document.getElementById('q-said').textContent=q.said?`In class you said: “${q.said}”`:'';
+  document.getElementById('q-prompt').textContent=q.q;
+  document.getElementById('q-fb').textContent='';
+  const n=document.getElementById('q-next');n.style.display='none';n.textContent='Next →';n.onclick=()=>{qi++;renderQ()};
+  const opts=shuffle(q.opts.map((t,i)=>({t,i})));
+  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,fb=document.getElementById('q-fb');
+    if(i===0){b.classList.add('right');if(firstTry)score++;fb.innerHTML=`<span style="color:var(--ok)">✔ Correct!</span> ${esc(q.why)}`;
+      document.querySelectorAll('.opt').forEach(x=>x.disabled=true);n.style.display='inline-block';}
+    else{b.classList.add('wrong');b.disabled=true;firstTry=false;fb.innerHTML=`<span style="color:var(--bad)">✘ Not quite.</span> ${esc((q.hint&&q.hint[i])||'Try again!')}`;}
+  });
+}
+startQuiz();
+
+// transcripts
+function renderTx(f){
+  const re=f?new RegExp('('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'):null;
+  document.getElementById('txlist').innerHTML=TX.map((t,k)=>{
+    const turns=t.turns.filter(x=>!re||x.text.match(re));
+    if(re&&!turns.length) return '';
+    return `<details ${f||k===0?'open':''}><summary>${esc(t.title)} <span class="t">${esc(t.meta)}</span></summary><div class="tx">${
+      turns.map(x=>`<div class="turn"><span class="who ${x.who[0]}">${esc(x.who)}</span><span class="t">${esc(x.time)}</span><div>${re?esc(x.text).replace(re,'<mark>$1</mark>'):esc(x.text)}</div></div>`).join('')}</div></details>`}).join('')||'<p>No matches.</p>';
+}
+document.getElementById('txq').addEventListener('input',e=>renderTx(e.target.value.trim()));
+renderTx('');
+</script>
+</body>
+</html>

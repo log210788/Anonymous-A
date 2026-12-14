@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuria's English Notes</title>
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#2b2622;--muted:#7a6f66;--accent:#c4512f;--accent2:#1f6f78;--line:#ece3d9;--ok:#2e7d4f;--bad:#b3362b;--soft:#fdf0e9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#c4512f,#e08a3c);color:#fff;padding:28px 20px 20px}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav button{border:0;background:none;padding:8px 12px;border-radius:999px;font:inherit;font-size:.92rem;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--soft);color:var(--accent);font-weight:600}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+h2{font-size:1.35rem;margin:6px 0 14px}h3{font-size:1.08rem;margin:0 0 10px;color:var(--accent2)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+td.said{color:var(--bad)}td.better{color:var(--ok);font-weight:600}td.why{color:var(--muted);font-size:.86rem}
+.tablewrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}.stat b{display:block;color:var(--accent)}
+.pill{display:inline-block;background:#e8f3f4;color:var(--accent2);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.88rem}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+/* quiz */
+#q-box .said{font-size:.9rem;color:var(--muted)}
+#q-prompt{font-size:1.15rem;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--accent2)}
+.opt.right{border-color:var(--ok);background:#eaf6ee}.opt.wrong{border-color:var(--bad);background:#fbecea}
+#q-fb{margin-top:10px;min-height:1.5em}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--accent2);width:0;transition:width .3s}
+.btn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+/* transcripts */
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}
+.tx{padding:0 18px 16px;max-height:70vh;overflow:auto}
+.turn{margin:8px 0}.who{font-weight:700;font-size:.85rem}.who.L{color:var(--accent2)}.who.N{color:var(--accent)}
+.t{color:var(--muted);font-size:.78rem;margin-left:6px}
+.txsearch{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px}
+mark{background:#ffe3a3}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nuria's English Notes 🇬🇧</h1>
+  <p>Lessons with Lewis · notes, corrections, practice &amp; transcripts</p>
+</header>
+<nav id="nav">
+  <button data-s="home" class="on">Home</button>
+  <button data-s="l1214">Lesson 14 Dec</button>
+  <button data-s="past">Past Tense</button>
+  <button data-s="practice">Practice ✍️</button>
+  <button data-s="vocab">Vocabulary</button>
+  <button data-s="places">Da Nang &amp; Hoi An</button>
+  <button data-s="next">Next Lesson</button>
+  <button data-s="tx">Transcripts</button>
+  <button data-s="l1030">Lesson 1 (30 Oct)</button>
+</nav>
+<main>
+
+<section id="home" class="on">
+  <div class="card">
+    <h2>Hola Nuria! 👋</h2>
+    <p>This is your personal English page. After every lesson I'll add your notes, corrections and a transcript, and new practice questions made from <b>your own sentences</b>.</p>
+    <div class="grid">
+      <div class="stat"><b>Your goal</b>Speak English more fluently — and use it at work: presenting, persuading, emails.</div>
+      <div class="stat"><b>Your job</b>Sole representative for surgical devices — supporting surgeons in the operating theatre.</div>
+      <div class="stat"><b>Next lesson</b>Monday 28 December · 18:00 Barcelona time</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Start here</h3>
+    <ul>
+      <li>📒 Read <a href="#l1214" data-go="l1214">your notes from 14 December</a> — what you did well and 23 corrections.</li>
+      <li>⏪ Study the <a href="#past" data-go="past">Past Tense notes</a> I promised you.</li>
+      <li>✍️ Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
+      <li>🏠 Homework: a 1-minute voice note — <b>"My Christmas in Lleida"</b> — with 5+ past-simple verbs.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="l1214">
+  <h2>Lesson — 14 December 2026</h2>
+  <div class="card">
+    <h3>What we talked about</h3>
+    <ul>
+      <li><b>Your job:</b> sole representative of a company that distributes surgical devices. At the hospital by 7 am, supporting surgeons during operations — for just over a year, and you love it.</li>
+      <li><b>Your year:</b> the company gave you a car (your most useful thing!). Longest drive: Lleida → Alicante with family, 8 hours. Best day: your September trip to a Greek island.</li>
+      <li><b>Dinner with three people:</b> Shakira, your grandfather, Napoleon.</li>
+      <li><b>Biggest surprise:</b> Spain winning the World Cup — watched at a friend's house.</li>
+      <li><b>Christmas:</b> home to Lleida to relax with family.</li>
+      <li><b>2027 resolutions:</b> more gym, calmer, fewer plans, more family time, more fluent English.</li>
+      <li><b>Travel:</b> the Philippines (May/June) vs the Caribbean vs Da Nang &amp; Hoi An.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>✅ What you did well</h3>
+    <ul>
+      <li>Past simple in lots of answers: <i>I went to Greece · we went to Alicante · the company gave me a car.</i></li>
+      <li>Great work words: <span class="pill">sole representative</span><span class="pill">surgical devices</span><span class="pill">surgeons</span><span class="pill">support</span></li>
+      <li>You asked questions back — <i>"Did you live there?" "Do you recommend…?"</i> That's real conversation!</li>
+      <li>A correct conditional: <i>"If you go there, you have to rent a boat."</i></li>
+      <li>You corrected yourself: <i>"I didn't think about it yet" → "I haven't … yet"</i> 👏</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>✏️ Corrections</h3>
+    <div class="tablewrap"><table id="corr"><thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section id="past">
+  <h2>Past Tense Notes ⏪</h2>
+  <div class="card">
+    <h3>1. Past simple — finished time</h3>
+    <p><i>yesterday · last weekend · in September · two years ago</i></p>
+    <p><b>Regular → -ed:</b> pass → <b>passed</b> (<i>My grandfather passed away two years ago.</i>) · watch → <b>watched</b> · travel → <b>travelled</b> · stay → <b>stayed</b></p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Base</th><th>Past</th><th>Your sentence</th></tr></thead>
+      <tbody>
+        <tr><td>go</td><td class="better">went</td><td>I went to Greece in September.</td></tr>
+        <tr><td>eat</td><td class="better">ate</td><td>I went home and ate chicken.</td></tr>
+        <tr><td>buy</td><td class="better">bought</td><td>I bought a mug for my mother.</td></tr>
+        <tr><td>have</td><td class="better">had</td><td>We had a great time.</td></tr>
+        <tr><td>give</td><td class="better">gave</td><td>The company gave me a car.</td></tr>
+        <tr><td>drive</td><td class="better">drove</td><td>We drove to Alicante — eight hours!</td></tr>
+        <tr><td>fly</td><td class="better">flew</td><td>I flew to Mallorca.</td></tr>
+        <tr><td>be</td><td class="better">was / were</td><td>I was on the beach all the time.</td></tr>
+        <tr><td>see</td><td class="better">saw</td><td>I saw beautiful beaches.</td></tr>
+        <tr><td>think</td><td class="better">thought</td><td>I thought it was amazing.</td></tr>
+      </tbody></table></div>
+    <div class="tip"><b>Questions &amp; negatives:</b> did + base verb → <i>What <b>did</b> you <b>buy</b>?</i> · <i>I <b>didn't go</b> to the gym.</i></div>
+    <div class="tip">No <b>to</b> before home: <i>I went home.</i> · No <b>the</b>: <i>last weekend, last year.</i></div>
+  </div>
+  <div class="card">
+    <h3>2. Present perfect — this year · ever · yet</h3>
+    <ul>
+      <li><i>What's the most useful thing you <b>have bought</b> this year?</i></li>
+      <li><i>What's the furthest you <b>have</b> ever <b>driven</b>?</i> → <i>I've driven from Lleida to Alicante.</i></li>
+      <li><i>I <b>haven't thought</b> about it <b>yet</b>.</i></li>
+      <li><i>How long <b>have you been doing</b> this job?</i> → <i>I've been doing it <b>for</b> a year and two months.</i></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>3. The quick rule</h3>
+    <table>
+      <tr><td>finished time (<i>yesterday, in September, 2 years ago</i>)</td><td class="better">past simple — I went</td></tr>
+      <tr><td><i>this year, ever, never, yet, already, just</i></td><td class="better">present perfect — I've been</td></tr>
+      <tr><td><i>How long…? (until now)</i></td><td class="better">have been + -ing — I've been working</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>4. "The most…" — superlatives</h3>
+    <p>far → further → <b>the furthest</b> · good → better → <b>the best</b> · rich → richer → <b>the richest</b> · useful → <b>the most useful</b></p>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice ✍️</h2>
+  <div class="card" id="q-box">
+    <div class="bar"><i id="q-bar"></i></div>
+    <div class="said" id="q-said"></div>
+    <div id="q-prompt"></div>
+    <div id="q-opts"></div>
+    <div id="q-fb"></div>
+    <p><button class="btn" id="q-next" style="display:none">Next →</button></p>
+  </div>
+</section>
+
+<section id="vocab">
+  <h2>Vocabulary</h2>
+  <div class="card"><h3>💼 Work</h3><p>
+    <span class="pill">sole representative</span><span class="pill">surgical devices</span><span class="pill">surgeon</span><span class="pill">operating theatre</span><span class="pill">to provide support</span><span class="pill">company car</span><span class="pill">emergency</span><span class="pill">a work trip</span></p></div>
+  <div class="card"><h3>✈️ Travel</h3><p>
+    <span class="pill">destination</span><span class="pill">trip (not "travel")</span><span class="pill">round trip</span><span class="pill">to rent a motorbike</span><span class="pill">beach bar</span><span class="pill">polluted / pollution</span><span class="pill">rubbish (UK) / trash (US)</span><span class="pill">hurricane season</span><span class="pill">breeze</span><span class="pill">island life</span></p></div>
+  <div class="card"><h3>🍜 Food</h3><p>
+    <span class="pill">crab soup (bánh canh cua)</span><span class="pill">pho — beef noodle soup</span><span class="pill">light and refreshing</span><span class="pill">tapas</span><span class="pill">mug</span></p></div>
+  <div class="card"><h3>💬 Useful phrases</h3><ul>
+    <li><b>It's not for me. / I'm not a big fan.</b> — polite "I don't like it".</li>
+    <li><b>…in a good way.</b> — <i>It's touristy in a good way.</i></li>
+    <li><b>The pictures don't do it justice.</b> — it's even better in real life.</li>
+    <li><b>I'm thinking of going to…</b> — a plan that isn't fixed yet.</li>
+    <li><b>Would you recommend going…?</b></li>
+  </ul></div>
+  <div class="card"><h3>⚠️ False friends</h3><table>
+    <tr><td class="said">puntual travels</td><td class="better">the occasional trip</td><td class="why">punctual = on time</td></tr>
+    <tr><td class="said">electrodoméstico</td><td class="better">home appliance</td><td></td></tr>
+    <tr><td class="said">a bug</td><td class="better">a bag</td><td class="why">bug = insect 🐛</td></tr>
+    <tr><td class="said">Filipinas</td><td class="better">the Philippines</td><td></td></tr>
+  </table></div>
+</section>
+
+<section id="places">
+  <h2>Da Nang &amp; Hoi An 🇻🇳</h2>
+  <div class="card">
+    <p>For you and your friends — an alternative (or addition!) to the Philippines.</p>
+    <h3>Da Nang — where you play</h3>
+    <ul>
+      <li>A beach city in central Vietnam — only <b>15 minutes</b> from the airport to the beach.</li>
+      <li>Very cheap: a good hotel room from about <b>$15 a night</b>, a villa about $30, a 90-minute massage about $15.</li>
+      <li>Beach bars, restaurants, shopping, and the <b>night market</b> — lobster, oysters, everything cooked in front of you.</li>
+    </ul>
+    <h3>Hoi An — where you adventure</h3>
+    <ul>
+      <li>An ancient trading town south of Da Nang — lanterns at night, it's magical.</li>
+      <li>Get <b>clothes made</b> by a tailor, eat, drink, take photos.</li>
+      <li>Rent a <b>motorbike</b> (about $6 a day) and ride through the rice fields.</li>
+    </ul>
+    <div class="tip"><b>When?</b> May–June — great weather. <b>Try:</b> bánh canh cua (crab soup) and pho. Driving in Da Nang &amp; Hoi An is easy — Hanoi is crazy!</div>
+    <p>Lewis lived in Da Nang for a year — ask him anything (hotels, tailors, food…).</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2>Next Lesson — Monday 28 December</h2>
+  <div class="card">
+    <h3>What we'll do</h3>
+    <ol>
+      <li><b>Warm-up:</b> your Christmas in Lleida (past simple).</li>
+      <li><b>Past simple vs present perfect</b> with your own sentences.</li>
+      <li><b>Persuasion role-play #1</b> — the business practice we planned in your first lesson: <i>"I'm the head surgeon. Persuade me to try your new device."</i></li>
+      <li>Feedback + your 2027 English goals.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>🏠 Homework</h3>
+    <ol>
+      <li>Record a 1-minute voice note: <b>"My Christmas in Lleida"</b> — 5+ past-simple verbs (went, ate, saw, gave, had…).</li>
+      <li>Write 3 sentences with <b>"I haven't … yet"</b> about your plans for 2027.</li>
+      <li>Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Power phrases for persuading (preview)</h3>
+    <ul>
+      <li><i>It would save you time in theatre.</i></li>
+      <li><i>Have you considered…?</i></li>
+      <li><i>What if we tried it in just one operation?</i></li>
+      <li><i>I'd be happy to show you how it works.</i></li>
+    </ul>
+  </div>
+</section>
+
+<section id="tx">
+  <h2>Transcripts</h2>
+  <p style="color:var(--muted);font-size:.9rem">Automatic transcripts — some words are wrong or missing. Use them to listen back in your head to what you said.</p>
+  <input class="txsearch" id="txq" placeholder="Search the transcripts… (e.g. Greece)">
+  <div id="txlist"></div>
+</section>
+
+<section id="l1030">
+  <h2>Lesson 1 (trial) — 30 October 2026</h2>
+  <div class="card">
+    <h3>Words we found</h3>
+    <p><span class="pill">vet</span><span class="pill">sailor</span><span class="pill">fisherman</span><span class="pill">referee</span><span class="pill">difficult</span><span class="pill">impatient</span></p>
+    <div class="tip"><b>uneasy</b> = nervous, worried — not the opposite of easy. The opposite of easy is <b>difficult / hard</b>.</div>
+  </div>
+  <div class="card">
+    <h3>Your goals &amp; our plan</h3>
+    <ul>
+      <li>Business English for your job — presenting and <b>persuading</b>.</li>
+      <li><b>Persuasion role-plays:</b> "I'm your boss — persuade me…"</li>
+      <li><b>Emails:</b> real English examples, direct and indirect, and how to persuade by email.</li>
+    </ul>
+    <div class="tip">💡 A <b>recurring weekly lesson</b> keeps your time slot — nobody else can book it.</div>
+  </div>
+</section>
+
+</main>
+<footer>Made with ❤️ by Lewis · updated after every lesson</footer>
+
+<script>
+const CORR = __CORR__;
+const QUIZ = __QUIZ__;
+const TX = __TX__;
+
+// nav
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); window.scrollTo(0,0);}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go)}});
+if(location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+
+// corrections
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.querySelector('#corr tbody').innerHTML=CORR.map(c=>`<tr><td class="said">${esc(c[0])}</td><td class="better">${esc(c[1])}</td><td class="why">${esc(c[2]||'')}</td></tr>`).join('');
+
+// quiz
+let order=[],qi=0,score=0,tries=0,firstTry=true;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){order=shuffle(QUIZ.map((_,i)=>i));qi=0;score=0;renderQ()}
+function renderQ(){
+  const box=document.getElementById('q-box');
+  document.getElementById('q-bar').style.width=(qi/order.length*100)+'%';
+  if(qi>=order.length){
+    box.querySelector('#q-said').textContent='';
+    document.getElementById('q-prompt').innerHTML=`<b>${score} / ${order.length}</b> correct first time. ${score===order.length?'Perfect! 🎉':'Try again to get 100%!'}`;
+    document.getElementById('q-opts').innerHTML='';document.getElementById('q-fb').textContent='';
+    const n=document.getElementById('q-next');n.textContent='Start again';n.style.display='inline-block';n.onclick=startQuiz;return;}
+  const q=QUIZ[order[qi]];firstTry=true;
+  document.getElementById('q-said').textContent=q.said?`In class you said: “${q.said}”`:'';
+  document.getElementById('q-prompt').textContent=q.q;
+  document.getElementById('q-fb').textContent='';
+  const n=document.getElementById('q-next');n.style.display='none';n.textContent='Next →';n.onclick=()=>{qi++;renderQ()};
+  const opts=shuffle(q.opts.map((t,i)=>({t,i})));
+  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join('');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,fb=document.getElementById('q-fb');
+    if(i===0){b.classList.add('right');if(firstTry)score++;fb.innerHTML=`<span style="color:var(--ok)">✔ Correct!</span> ${esc(q.why)}`;
+      document.querySelectorAll('.opt').forEach(x=>x.disabled=true);n.style.display='inline-block';}
+    else{b.classList.add('wrong');b.disabled=true;firstTry=false;fb.innerHTML=`<span style="color:var(--bad)">✘ Not quite.</span> ${esc((q.hint&&q.hint[i])||'Try again!')}`;}
+  });
+}
+startQuiz();
+
+// transcripts
+function renderTx(f){
+  const re=f?new RegExp('('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'):null;
+  document.getElementById('txlist').innerHTML=TX.map((t,k)=>{
+    const turns=t.turns.filter(x=>!re||x.text.match(re));
+    if(re&&!turns.length) return '';
+    return `<details ${f||k===0?'open':''}><summary>${esc(t.title)} <span class="t">${esc(t.meta)}</span></summary><div class="tx">${
+      turns.map(x=>`<div class="turn"><span class="who ${x.who[0]}">${esc(x.who)}</span><span class="t">${esc(x.time)}</span><div>${re?esc(x.text).replace(re,'<mark>$1</mark>'):esc(x.text)}</div></div>`).join('')}</div></details>`}).join('')||'<p>No matches.</p>';
+}
+document.getElementById('txq').addEventListener('input',e=>renderTx(e.target.value.trim()));
+renderTx('');
+</script>
+</body>
+</html>
