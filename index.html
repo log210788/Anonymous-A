@@ -1,304 +1,2549 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maria's English Notes</title>
-<style>
-:root{--bg:#fbf7f2;--card:#fff;--ink:#2b2622;--muted:#7a6f66;--accent:#c4512f;--accent2:#1f6f78;--line:#ece3d9;--ok:#2e7d4f;--bad:#b3362b;--soft:#fdf0e9}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(135deg,#c4512f,#e08a3c);color:#fff;padding:28px 20px 20px}
-header h1{margin:0 0 4px;font-size:1.7rem}
-header p{margin:0;opacity:.9}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
-nav button{border:0;background:none;padding:8px 12px;border-radius:999px;font:inherit;font-size:.92rem;color:var(--muted);cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--soft);color:var(--accent);font-weight:600}
-main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
-h2{font-size:1.35rem;margin:6px 0 14px}h3{font-size:1.08rem;margin:0 0 10px;color:var(--accent2)}
-ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
-table{width:100%;border-collapse:collapse;font-size:.93rem}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
-td.said{color:var(--bad)}td.better{color:var(--ok);font-weight:600}td.why{color:var(--muted);font-size:.86rem}
-.tablewrap{overflow-x:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.stat{background:var(--soft);border-radius:12px;padding:12px 14px}.stat b{display:block;color:var(--accent)}
-.pill{display:inline-block;background:#e8f3f4;color:var(--accent2);border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.88rem}
-.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
-/* quiz */
-#q-box .said{font-size:.9rem;color:var(--muted)}
-#q-prompt{font-size:1.15rem;margin:6px 0 14px}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer}
-.opt:hover{border-color:var(--accent2)}
-.opt.right{border-color:var(--ok);background:#eaf6ee}.opt.wrong{border-color:var(--bad);background:#fbecea}
-#q-fb{margin-top:10px;min-height:1.5em}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--accent2);width:0;transition:width .3s}
-.btn{border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
-/* transcripts */
-details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px}
-summary{cursor:pointer;padding:14px 18px;font-weight:600}
-.tx{padding:0 18px 16px;max-height:70vh;overflow:auto}
-.turn{margin:8px 0}.who{font-weight:700;font-size:.85rem}.who.L{color:var(--accent2)}.who.N,.who.M{color:var(--accent)}
-.t{color:var(--muted);font-size:.78rem;margin-left:6px}
-.txsearch{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:12px}
-mark{background:#ffe3a3}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Student's Peaceful English Sanctuary | Lesson Transcript & Vocabulary</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            parchment: {
+              50: '#fbf9f5',
+              100: '#f6f1e7',
+              200: '#ede3d1',
+              300: '#dfd0b5',
+              400: '#cbb38e',
+              500: '#b6966b',
+            },
+            autumn: {
+              50: '#fcf6f0',
+              100: '#f7e9db',
+              200: '#eed0b5',
+              300: '#e2b086',
+              400: '#d38c57',
+              500: '#be6f38',
+              600: '#a3582b',
+              700: '#854524',
+              800: '#6c3921',
+            },
+            sage: {
+              50: '#f4f7f5',
+              100: '#e4ece7',
+              200: '#cadad1',
+              300: '#a5bfb1',
+              400: '#7b9f8d',
+              500: '#5b826f',
+              600: '#476858',
+              700: '#3a5448',
+              800: '#30443b',
+            },
+            slatewarm: {
+              700: '#3d4441',
+              800: '#2b312e',
+              900: '#1e2321',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- GSAP for Gentle Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
+  <script src="https://unpkg.com/@popperjs/core@2"></script>
+  <script src="https://unpkg.com/tippy.js@6"></script>
+  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
+
+  <!-- Canvas Confetti for Gentle Practice Encouragement -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #f9f6f0;
+      --bg-card: rgba(255, 253, 249, 0.90);
+      --bg-subcard: rgba(255, 255, 255, 0.94);
+      --border-soft: #e6decb;
+      --border-accent: #d9c8b0;
+      --text-main: #2b312e;
+      --text-muted: #5c6660;
+      --grad-1: rgba(238, 208, 181, 0.42);
+      --grad-2: rgba(202, 218, 209, 0.48);
+      --grad-3: rgba(246, 241, 231, 0.70);
+    }
+
+    body[data-theme="winchester"] {
+      --bg-base: #f3f6f5;
+      --bg-card: rgba(252, 254, 253, 0.91);
+      --bg-subcard: rgba(255, 255, 255, 0.95);
+      --border-soft: #d7e2dc;
+      --border-accent: #b8ccc2;
+      --text-main: #26312d;
+      --text-muted: #52635c;
+      --grad-1: rgba(202, 218, 209, 0.50);
+      --grad-2: rgba(219, 228, 238, 0.48);
+      --grad-3: rgba(244, 240, 230, 0.55);
+    }
+
+    body[data-theme="twilight"] {
+      --bg-base: #f5efe6;
+      --bg-card: rgba(253, 249, 242, 0.92);
+      --bg-subcard: rgba(255, 252, 247, 0.96);
+      --border-soft: #e2d2be;
+      --border-accent: #cfaea0;
+      --text-main: #2d2622;
+      --text-muted: #665850;
+      --grad-1: rgba(226, 176, 134, 0.36);
+      --grad-2: rgba(214, 196, 176, 0.42);
+      --grad-3: rgba(235, 220, 202, 0.55);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
+        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
+        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background-color 0.5s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .sanctuary-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sanctuary-subcard {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    /* Inline Vocabulary Highlight in Transcript */
+    .vocab-mark {
+      display: inline-block;
+      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
+      border-bottom: 2px dashed #a3582b;
+      color: #5b3216;
+      font-weight: 600;
+      padding: 0px 5px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .vocab-mark:hover, .vocab-mark.active-vocab {
+      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
+      border-bottom-style: solid;
+      border-bottom-color: #476858;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
+    }
+
+    body.hide-vocab-highlights .vocab-mark {
+      background: transparent !important;
+      border-bottom: none !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Note-taker fix badge */
+    .asr-fix-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7f5;
+      color: #476858;
+      border: 1px solid #cadad1;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.hide-asr-fixes .asr-fix-pill {
+      display: none !important;
+    }
+
+    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
+    .tippy-box[data-theme~='autumn-sanctuary'] {
+      background-color: #fffdf9;
+      color: #2b312e;
+      border: 1px solid #dfd0b5;
+      border-radius: 1rem;
+      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
+      padding: 0.35rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
+      border-top-color: #dfd0b5;
+    }
+    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
+      border-bottom-color: #dfd0b5;
+    }
+
+    /* Highlight pulse when jumping to a transcript line */
+    @keyframes gentleGlow {
+      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
+      50% { background-color: rgba(165, 191, 177, 0.38); }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+    .turn-highlight-flash {
+      animation: gentleGlow 2.8s ease-out;
+    }
+
+    @media print {
+      .no-print, #autumn-breeze-canvas { display: none !important; }
+      body { background: #fff !important; }
+      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
 </head>
-<body>
-<header>
-  <h1>Maria's English Notes 🇬🇧</h1>
-  <p>Lessons with Lewis · notes, corrections, practice &amp; transcripts</p>
-</header>
-<nav id="nav">
-  <button data-s="home" class="on">Home</button>
-  <button data-s="l1">Lesson 1 · 15 Dec</button>
-  <button data-s="grammar">Grammar</button>
-  <button data-s="practice">Practice ✍️</button>
-  <button data-s="vocab">Vocabulary</button>
-  <button data-s="tips">How to learn</button>
-  <button data-s="next">Next Lesson</button>
-  <button data-s="tx">Transcripts</button>
-</nav>
-<main>
+<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
 
-<section id="home" class="on">
-  <div class="card">
-    <h2>Hello Maria! 👋</h2>
-    <p>This is your personal English page — the <b>one address</b> you need. After every lesson I'll add your notes, corrections, new words, the transcript, and new practice questions made from <b>your own sentences</b>.</p>
-    <div class="grid">
-      <div class="stat"><b>Your goal</b>Speak English with confidence — with friends, for your job, and with your children!</div>
-      <div class="stat"><b>About you</b>Greek 🇬🇷 · living in Sweden 🇸🇪 for 15 years · economist</div>
-      <div class="stat"><b>Next lesson</b>Book a 50-minute lesson on Preply whenever suits you.</div>
+  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
+  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+
+  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
+  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
+          S
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Student's Peaceful English Sanctuary</span>
+            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
+              Lesson 01 • Conversation & Vocabulary
+            </span>
+          </div>
+          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
+        </div>
+      </div>
+
+      <!-- Calming Atmosphere Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
+          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
+            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
+            <span id="soundscape-label">London Breeze Audio: Off</span>
+          </button>
+          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
+            <option value="breeze">🍂 Kensington Breeze</option>
+            <option value="rain">🌧️ Soft London Rain</option>
+            <option value="study">🕯️ Warm Study Hearth</option>
+          </select>
+          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
+        </div>
+
+        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
+          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
+        </button>
+
+        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
+          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
+          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
+          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
+          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="card">
-    <h3>Start here</h3>
-    <ul>
-      <li>📒 Read <a href="#l1" data-go="l1">your notes from our first lesson</a>: what you did well, plus 30 corrections.</li>
-      <li>📐 Study the <a href="#grammar" data-go="grammar">3 grammar points</a> that will help you most.</li>
-      <li>✍️ Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
-      <li>🃏 Download your <a href="notes/flashcards.csv" download>flashcards (CSV)</a> and import them into your flashcard app.</li>
-    </ul>
-  </div>
-</section>
+  </header>
 
-<section id="l1">
-  <h2>Lesson 1 — 15 December 2026</h2>
-  <div class="card">
-    <h3>What we talked about</h3>
-    <ul>
-      <li><b>You:</b> from Greece, living in Sweden for 15 years, an <b>economist</b>. December is busy: you're <b>wrapping up the year</b> until about January.</li>
-      <li><b>Why English now:</b> 15 years of only Swedish made your English <b>rusty</b>. Two weeks ago you had friends over: a Greek friend with no Swedish and a Swedish friend with no Greek, so you all <b>had to</b> speak English. You understood about 80% but couldn't speak. <i>That was the moment you decided.</i></li>
-      <li><b>Your family:</b> your husband and your two children (15 and 9). Your youngest loves football, your oldest goes to the gym, and both do Muay Thai and jiu-jitsu. They speak Greek, Swedish, English <i>and</i> Spanish, and they asked you: <i>"Mama, why can't you speak English?"</i> 😄</li>
-      <li><b>Travel:</b> your family would like to visit Vietnam. <b>Hoi An</b>, near Da Nang, is perfect for families: great food, beaches, a beautiful old town, and it's affordable.</li>
-      <li><b>Lewis:</b> from Oxford. He rebuilt historic buildings in England, then moved to the Caribbean, and now studies Vietnamese at university in Hanoi.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>✅ What you did well</h3>
-    <ul>
-      <li>You told a long, real story (the dinner with your friends). That's the hardest thing to do in a new language!</li>
-      <li>You corrected yourself: <i>decide → decided · both has → both have · couldn't → can't</i>.</li>
-      <li>Your understanding is very good. You followed almost everything.</li>
-      <li><i>"If you have something to recommend…"</i> was a perfect sentence.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>✏️ Corrections</h3>
-    <div class="tablewrap"><table id="corr"><thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead><tbody></tbody></table></div>
-  </div>
-</section>
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
 
-<section id="grammar">
-  <h2>Your 3 Grammar Points 📐</h2>
-  <div class="card">
-    <h3>1. Present perfect + for: your life until now</h3>
-    <p>Swedish says <i>Jag har bott i Sverige i 15 år</i>. English is the same idea: <b>have + past participle + for</b>.</p>
-    <table>
-      <tr><td class="said">The last 15 years I live in Sweden.</td><td class="better">I have lived in Sweden for 15 years.</td></tr>
-      <tr><td class="said">I am economist since…</td><td class="better">I've been an economist for … years / since 20…</td></tr>
-      <tr><td class="said">My children speak Spanish since…</td><td class="better">They've studied Spanish since they started school.</td></tr>
-    </table>
-    <div class="tip"><b>for</b> + a period (15 years, 3 months) · <b>since</b> + a start point (2011, January)<br>Question: <i>How long <b>have you lived</b> in Sweden?</i></div>
-  </div>
-  <div class="card">
-    <h3>2. Questions: put the verb before the subject</h3>
-    <table>
-      <tr><td class="said">Why you cannot speak English?</td><td class="better">Why <b>can't you</b> speak English?</td></tr>
-      <tr><td class="said">It's better there?</td><td class="better"><b>Is it</b> better there?</td></tr>
-      <tr><td class="said">Where you are from?</td><td class="better">Where <b>are you</b> from?</td></tr>
-      <tr><td class="said">What you think?</td><td class="better">What <b>do you</b> think?</td></tr>
-    </table>
-    <div class="tip">Just like Swedish: <i>Varför <b>kan du</b> inte…?</i> The verb comes first!</div>
-  </div>
-  <div class="card">
-    <h3>3. Talking about the past: had to, couldn't, would</h3>
-    <table>
-      <tr><th>Now</th><th>Past</th><th>Your story</th></tr>
-      <tr><td>must / have to</td><td class="better">had to</td><td>We <b>had to</b> speak English.</td></tr>
-      <tr><td>can't</td><td class="better">couldn't</td><td>My friend <b>couldn't</b> speak Swedish.</td></tr>
-      <tr><td>will</td><td class="better">would</td><td>I was sure I <b>would</b> be tired.</td></tr>
-      <tr><td>understand</td><td class="better">understood</td><td>I <b>understood</b> 80%.</td></tr>
-      <tr><td>decide</td><td class="better">decided</td><td>That was the moment I <b>decided</b> to start.</td></tr>
-    </table>
-  </div>
-  <div class="card">
-    <h3>Bonus: a / an</h3>
-    <p>Jobs need <b>a / an</b>: <i>I'm <b>an</b> economist. She's <b>a</b> teacher.</i><br>
-    <b>an</b> only before a vowel <i>sound</i>: <i>an economist, an hour</i>, but <i><b>a</b> destination, <b>a</b> university</i>.</p>
-  </div>
-</section>
+    <!-- HERO BANNER -->
+    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-8 space-y-3.5">
+          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
+          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
+          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
+        </div>
 
-<section id="practice">
-  <h2>Practice ✍️</h2>
-  <div class="card" id="q-box">
-    <div class="bar"><i id="q-bar"></i></div>
-    <div class="said" id="q-said"></div>
-    <div id="q-prompt"></div>
-    <div id="q-opts"></div>
-    <div id="q-fb"></div>
-    <p><button class="btn" id="q-next" style="display:none">Next →</button></p>
-  </div>
-</section>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Audio Log</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
+          </div>
+          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">Flagged Words</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & translations</p>
+          </div>
+          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">Cleaned Up</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Sorted spelling errors & gentle phrasing tips</p>
+          </div>
+          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
+            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Topics & Review</div>
+            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Places & Practice</div>
+            <p class="text-[11px] text-stone-600 mt-0.5">Cultural notes, flashcards & gentle quiz</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="vocab">
-  <h2>Vocabulary</h2>
-  <div class="card"><h3>💼 Work</h3><p>
-    <span class="pill">economist</span><span class="pill">budget</span><span class="pill">to wrap up the year</span><span class="pill">year-end</span><span class="pill">a busy period</span><span class="pill">deadline</span><span class="pill">a lot of work (not "job")</span></p></div>
-  <div class="card"><h3>👨‍👩‍👦‍👦 Family</h3><p>
-    <span class="pill">my youngest</span><span class="pill">my oldest / eldest</span><span class="pill">husband</span><span class="pill">motivation</span><span class="pill">support</span><span class="pill">martial arts</span><span class="pill">Muay Thai</span><span class="pill">jiu-jitsu</span></p></div>
-  <div class="card"><h3>📚 Learning</h3><p>
-    <span class="pill">immersed (in a language)</span><span class="pill">rusty</span><span class="pill">flashcards</span><span class="pill">spaced repetition</span><span class="pill">a series /ˈsɪəriːz/</span><span class="pill">to watch</span><span class="pill">to recommend</span></p></div>
-  <div class="card"><h3>💬 Useful phrases</h3><ul>
-    <li><b>Same here!</b>: me too.</li>
-    <li><b>That was the moment I decided…</b></li>
-    <li><b>I'd rather … than …</b>: <i>I'd rather have two short lessons than one long one.</i></li>
-    <li><b>To have friends over</b>: to invite friends to your home.</li>
-    <li><b>At your convenience</b>: whenever it's good for you.</li>
-    <li><b>My English is a bit rusty.</b></li>
-  </ul></div>
-  <div class="card"><h3>⚠️ Words that sound alike</h3><table>
-    <tr><td class="said">Siri</td><td class="better">series</td><td class="why">Siri is the iPhone assistant 📱</td></tr>
-    <tr><td class="said">a play</td><td class="better">a game</td><td class="why">a play = theatre 🎭</td></tr>
-    <tr><td class="said">relation / lation</td><td class="better">lesson</td><td class="why"></td></tr>
-    <tr><td class="said">see a series</td><td class="better">watch a series</td><td class="why">watch TV, films, series</td></tr>
-  </table></div>
-</section>
+    <!-- 5-TAB NAVIGATION BAR -->
+    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
+      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
+        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
+          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
+          <span>1. Lesson Transcript & Inline Vocab</span>
+        </button>
+        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
+          <span>2. Vocabulary Dictionary</span>
+        </button>
+        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+          <span>3. Note-Taker Fixes & Gentle Notes</span>
+        </button>
+        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
+          <span>4. Cultural Places & Prompts</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
+          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
+          <span>5. Peaceful Practice</span>
+        </button>
+      </div>
+    </nav>
 
-<section id="tips">
-  <h2>How to learn between lessons</h2>
-  <div class="card">
-    <h3>📺 1. Immerse yourself, a little every day</h3>
-    <p>In Sweden you hear Swedish all day, so it's easy. English needs a plan. Watch <b>one episode of <i>Friends</i> a day</b> (about 20 minutes) in English with English subtitles. Phoebe, Rachel, Ross, Joey, Chandler, Monica: short, funny and full of everyday English.</p>
-  </div>
-  <div class="card">
-    <h3>🃏 2. Flashcards with spaced repetition</h3>
-    <p>A flashcard has a word on the front and the meaning on the back. A spaced-repetition app remembers your answers:</p>
-    <ul>
-      <li>❌ wrong → it asks you again <b>tomorrow</b></li>
-      <li>✅ right → it asks you in <b>3 days</b>, then a week, then a month…</li>
-    </ul>
-    <p><b>Anki</b> is the most famous (free on computer and Android, paid on iPhone). There are free alternatives on iPhone. Lewis will send you the link.</p>
-    <p>👉 <a href="notes/flashcards.csv" download><b>Download your starter flashcards (CSV)</b></a>: 24 cards from our first lesson.</p>
-  </div>
-  <div class="card">
-    <h3>⏱️ 3. Lesson length</h3>
-    <p><b>50 minutes</b> is best: there's time for real conversation <i>and</i> structure (grammar, listening). If December is too busy, shorter lessons more often are fine, and we can switch to 50 minutes in January.</p>
-  </div>
-</section>
+    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
+    <section id="tab-panel-transcript" class="tab-panel space-y-6">
+      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
+              Our Conversation — With Vocabulary Explained Right Where We Said It
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
+            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">Both Speakers</option>
+              <option value="student" id="opt-student-speaker">Student Only</option>
+              <option value="Louie">Louie Only</option>
+            </select>
+            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
+              <span>Vocab Highlights: On</span>
+            </button>
+            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
+              <span>Note-Taker Fixes: Visible</span>
+            </button>
+          </div>
+        </div>
+        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+      </div>
 
-<section id="next">
-  <h2>Next Lesson</h2>
-  <div class="card">
-    <h3>What we'll do</h3>
-    <ol>
-      <li><b>Your dinner story</b> again, in the past: <i>had to, couldn't, understood, decided</i>.</li>
-      <li><b>Present perfect + for / since</b>: your life in Sweden, your job, your children's languages.</li>
-      <li><b>You interview Lewis</b> about Vietnam, the Caribbean and Oxford. Practise asking real questions!</li>
-      <li><b>Listening:</b> a short <i>Friends</i> clip.</li>
-    </ol>
-  </div>
-  <div class="card">
-    <h3>🏠 Homework</h3>
-    <ol>
-      <li>Write 3 sentences with <b>"I have … for …"</b> (<i>I have lived in Sweden for 15 years.</i>)</li>
-      <li>Tell the dinner story out loud for 1 minute, in the past.</li>
-      <li>Watch one episode of <i>Friends</i> and write down 5 new words.</li>
-      <li>Do the <a href="#practice" data-go="practice">Practice</a> until you get 100%.</li>
-    </ol>
-  </div>
-</section>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4" id="vocab-inspector-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold">Vocabulary Spotlight</span>
+              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
+                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
+                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
+                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
+              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
+              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
+              <span class="text-stone-500" id="insp-l1-label">Translation:</span>
+              <span id="insp-l1" class="font-semibold text-sage-800"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-<section id="tx">
-  <h2>Transcripts</h2>
-  <p style="color:var(--muted);font-size:.9rem">Automatic transcripts: some words are wrong or missing. Read them to see what you said and how Lewis said it.</p>
-  <input class="txsearch" id="txq" placeholder="Search the transcripts… (e.g. Friends)">
-  <div id="txlist"></div>
-</section>
+    <!-- TAB 2: VOCABULARY DICTIONARY -->
+    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
+            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
+              <option value="all">All Levels (B2–C2)</option>
+              <option value="C2">C2 Mastery</option>
+              <option value="C1">C1 Advanced</option>
+              <option value="B2">B2 Upper-Intermediate</option>
+            </select>
+          </div>
+        </div>
+        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+      </div>
+    </section>
 
-</main>
-<footer>Made with ❤️ by Lewis · updated after every lesson</footer>
+    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
+    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
+        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
+          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
+          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
+      </div>
 
-<script>
-const CORR = [["I had a lot of job", "I had a lot of work", "job = a position; work = what you do (uncountable)"], ["I am economist", "I'm an economist", "jobs need a / an"], ["Approximate", "Approximately / roughly", "adverb"], ["The same for me also", "Same here! / Me too!", ""], ["the last 15 years I live in Sweden", "I have lived in Sweden for 15 years", "past → now = present perfect + for"], ["the last 15 years I study only Swedish", "for the last 15 years I've only studied Swedish", ""], ["a language that I need to my job", "a language I need for my job", ""], ["it was the peak that I decided", "that was the moment I decided", ""], ["I had some friends at the home", "I had some friends over", "have friends over = invite them home"], ["one of these was is Greek but cannot speak Swedish", "one of them is Greek and can't speak Swedish", ""], ["we must speak English", "we had to speak English", "past of must = had to"], ["I was sure that I will be tired", "I was sure I would be tired", "past → would"], ["more every day at 25 minutes than one 60 minutes", "I'd rather have several 25-minute lessons than one 60-minute lesson", ""], ["what is where your opinion", "What do you think? / What's your opinion?", ""], ["Next relation, I book 50 minutes", "Next lesson, I'll book 50 minutes", "lesson; a decision now → I'll"], ["I couldn't take energy from my children", "I got energy from my children", ""], ["Mama, why you cannot speak English?", "Mama, why can't you speak English?", "questions: verb before subject"], ["my little likes to spell to play football", "my youngest likes playing football", ""], ["my big", "my oldest / my eldest", ""], ["it's an destination", "it's a destination", "an only before a vowel sound"], ["Oh, it's better there", "Oh, is it better there?", "question word order"], ["it's not easy to learn new language", "it's not easy to learn a new language", ""], ["people can speak better language that for country they live", "people should speak the language of the country they live in", ""], ["I don't need every day", "I don't need it every day", ""], ["They have in the school", "They learn it at school", ""], ["I must I must English also", "So I have to learn English too", ""], ["I must see some only in English", "I want to watch some series only in English", "watch TV / series"], ["Siri", "series /ˈsɪəriːz/", "Siri is the iPhone assistant!"], ["It's like a play", "It's like a game", "a play = theatre"], ["It's two difference", "They're two different apps", ""]];
-const QUIZ = [{"said": "the last 15 years I live in Sweden", "q": "Choose the correct sentence:", "opts": ["I have lived in Sweden for 15 years.", "I live in Sweden since 15 years.", "The last 15 years I live in Sweden."], "hint": {"1": "From the past until now → present perfect, and 'for' with a period.", "2": "Present simple doesn't connect past and now."}, "why": "have lived + for + a period of time."}, {"said": "Mama, why you cannot speak English?", "q": "Your son asks:", "opts": ["Mama, why can't you speak English?", "Mama, why you can't speak English?", "Mama, why you cannot speak English?"], "hint": {"1": "In questions the verb comes before the subject: can't you.", "2": "Swap them: why CAN'T YOU…"}, "why": "Question: verb (can't) + subject (you)."}, {"said": "we must speak English", "q": "At the dinner, nobody spoke the same language, so we ___ speak English.", "opts": ["had to", "must", "have to"], "hint": {"1": "'must' has no past form → use 'had to'.", "2": "It happened in the past → had to."}, "why": "The past of must / have to = had to."}, {"said": "I am economist", "q": "What do you do?", "opts": ["I'm an economist.", "I'm economist.", "I'm a economist."], "hint": {"1": "Jobs need a / an.", "2": "economist starts with a vowel sound → an."}, "why": "an + vowel sound: an economist."}, {"said": "I had a lot of job", "q": "December is busy. I have ___", "opts": ["a lot of work.", "a lot of job.", "a lot of jobs."], "hint": {"1": "job = a position. For what you do, say work.", "2": "a lot of jobs = many positions, not what you mean."}, "why": "work is uncountable: a lot of work."}, {"said": "Oh, it's better there", "q": "Make it a question:", "opts": ["Is it better there?", "It's better there?", "It is better there?"], "hint": {"1": "Put 'is' before 'it'.", "2": "Put 'is' before 'it'."}, "why": "Question: Is it…?"}, {"said": "I was sure that I will be tired", "q": "Yesterday I was sure I ___ be tired tonight.", "opts": ["would", "will", "am"], "hint": {"1": "After a past verb (was sure), will → would.", "2": "We need a future-in-the-past → would."}, "why": "was sure… → would."}, {"said": "I had some friends at the home", "q": "Two weeks ago I ___", "opts": ["had some friends over.", "had some friends at the home.", "had some friends in home."], "hint": {"1": "Natural English: to have friends over.", "2": "We say 'at home' or 'had friends over'."}, "why": "to have friends over = to invite them to your home."}, {"said": "my little… my big", "q": "I have two children. My ___ is 9 and my ___ is 15.", "opts": ["youngest … oldest", "little … big", "smallest … biggest"], "hint": {"1": "For age: youngest / oldest.", "2": "smallest/biggest = size, not age."}, "why": "Age: my youngest / my oldest (eldest)."}, {"said": "I must see some only in English", "q": "I want to ___ a series in English.", "opts": ["watch", "see", "look"], "hint": {"1": "We watch TV, films and series.", "2": "look at a picture; watch a series."}, "why": "watch TV / a series / a film."}, {"said": "Siri, Siri", "q": "Friends is a famous TV ___", "opts": ["series", "Siri", "serious"], "hint": {"1": "Siri is the iPhone assistant! 📱", "2": "serious = not funny."}, "why": "series /ˈsɪəriːz/."}, {"said": "it's an destination", "q": "Vietnam is ___ destination we'd like to visit.", "opts": ["a", "an", "—"], "hint": {"1": "destination starts with a consonant sound → a.", "2": "Singular countable nouns need a / an."}, "why": "a + consonant sound."}, {"said": "It's like a play", "q": "The flashcard app is like a ___", "opts": ["game", "play", "playing"], "hint": {"1": "a play = theatre 🎭", "2": "Use the noun: a game."}, "why": "a game."}, {"said": "it's not easy to learn new language", "q": "It's not easy to learn ___", "opts": ["a new language.", "new language.", "the new language."], "hint": {"1": "language is countable → a new language.", "2": "We mean any language → a."}, "why": "a + singular countable noun."}, {"said": "Next relation, I book 50 minutes", "q": "You decide now:", "opts": ["Next lesson, I'll book 50 minutes.", "Next relation, I book 50 minutes.", "Next lesson, I booking 50 minutes."], "hint": {"1": "relation = connection between people. Here: lesson. And a decision now → I'll.", "2": "A decision now → I'll + verb."}, "why": "lesson + I'll (a decision made now)."}];
-const TX = [{"title": "Lesson 1 (trial) — 15 December 2026", "meta": "25 min", "turns": [{"who": "Maria", "time": "00:00", "text": "Hello there. Hello, hello."}, {"who": "Lewis", "time": "00:02", "text": "Hi, I'm Louis and lovely to meet you. Thank you for taking the time. And may I ask, what's your name?"}, {"who": "Maria", "time": "00:10", "text": "My name is Maria."}, {"who": "Lewis", "time": "00:12", "text": "Nice to meet you, Maria. And how are you today?"}, {"who": "Maria", "time": "00:17", "text": "Mucho que I am very tired because it's I had a lot of job. I am economist. And this December is our the month I don't know the order, I know."}, {"who": "Lewis", "time": "00:42", "text": "You're wrapping up the year. You're wrapping up the year. Finishing up budgets, getting them ready for next."}, {"who": "Maria", "time": "00:48", "text": "Year. Exactly, yes, yes, yes. So a little more job."}, {"who": "Lewis", "time": "00:57", "text": "And when do you think you will be done? When do you think you will wrap up the year?"}, {"who": "Maria", "time": "01:05", "text": "January."}, {"who": "Lewis", "time": "01:07", "text": "Oh, wow."}, {"who": "Maria", "time": "01:08", "text": "Wow. In one month. Approximate. Approximate."}, {"who": "Lewis", "time": "01:15", "text": "Yeah, approximately, approximately. Approximately. Yeah, approximately. Do you have a trans, I can hear some kind of, oh, sorry. I can hear a program running for some reason. One second. I'm just going to quickly sort out some audio problems. I can hear something in the background."}, {"who": "Maria", "time": "01:39", "text": "The same for me also."}, {"who": "Lewis", "time": "01:41", "text": "You can hear it as well. I'm going to put some noise cancelling on. Okay. Can you hear me? Can you hear me well? Yes, I can hear you."}, {"who": "Maria", "time": "02:02", "text": "Yes. Okay."}, {"who": "Lewis", "time": "02:02", "text": "Perfect. Okay, good, good, good. And you can hear me as well. Okay, so you've got a very busy December. You're wrapping things up. Yes. And so I would love to know, I'd love to know about more about yourself and I would love to know why are we here today in your own words? What are your goals? What are you hoping to achieve? Why are we here today?"}, {"who": "Maria", "time": "02:34", "text": "I decide I decided to improve my English because the last 15 years I live in Sweden I am from Greece but I live in Sweden so the last 15 years I study only Swedish So I forgot my English and English is a language that I need to my job, but also I like English. Swedish I don't like, but I need. English I like. So for example, 2 weeks ago it was the peak that I decided to begin English. Because 2 weeks ago I had some friends at the home and because one of these was is Greek but couldn't could not cannot speak Swedish the other was Swedish but couldn't speak Greek so we must speak English I understood 80% percent is in English but I didn't speak So I decided, no, I must begin."}, {"who": "Lewis", "time": "04:03", "text": "Okay, okay, oh, okay, no problem at all. So let's begin now. So I see you have a pen. I see you have a pen in your hand. Now I will show you, because we have 25 minutes, I will show you how a lesson works, okay? I will show you how a lesson works. Yes, absolutely. There's one important thing, the notes, what we look at afterwards. So I will just grab them right now. Documents. Okay. Okay, here we go. So I."}, {"who": "Maria", "time": "04:36", "text": "Believe that I must yesterday I I am not so I was not sure if I. Take a lesson 60 minutes 25 but I decide because I I am sure I was sure that I will be tired tonight today I decide to have more for example every day at 25 minutes than one 60 minutes but one lesson in the week so I decide I believe I don't know what is where your opinion I believe in my opinion I think that maybe it's better more more times in the week and so I don't know."}, {"who": "Lewis", "time": "05:35", "text": "Yeah I think I think to be honest I think 50 minutes is better because of the conversation part the conversation part so we can."}, {"who": "Maria", "time": "05:47", "text": "Do next lesson okay."}, {"who": "Lewis", "time": "05:49", "text": "So so what we have here is the notes so you can do your own notes but at the end of every lesson you get the transcript from me How."}, {"who": "Maria", "time": "06:06", "text": "Can I find?"}, {"who": "Lewis", "time": "06:08", "text": "I will give this to you. So I'm going to make you a website. So from me, you get a website, and it updates. It's your portal from me. So you only have one address, so it's easy. No, not lots of files. No, complicated."}, {"who": "Maria", "time": "06:24", "text": "Okay. Yeah."}, {"who": "Lewis", "time": "06:25", "text": "Simple. And I update it. In the, in, on the website, you can see all the lessons and what was said when, by who, and the, and explanations of the words. Okay. Explanations of the words. So now you know that, um, even if you don't write something down, you will get it still. So you don't have to worry. Plus, what you say goes into the notes. Okay. It's not recording. There's no audio file. It's just right now it's writing it down. Okay? It's not recording. There's no actual audio file. Okay. I don't need."}, {"who": "Maria", "time": "07:12", "text": "To know something."}, {"who": "Lewis", "time": "07:14", "text": "Exactly. Exactly. If."}, {"who": "Maria", "time": "07:17", "text": "I did that. You can."}, {"who": "Lewis", "time": "07:19", "text": "Still, obviously, but just. But no, it's."}, {"who": "Maria", "time": "07:22", "text": "Not. Okay."}, {"who": "Lewis", "time": "07:23", "text": "So we use that and we build on that in the future, but that's enough of that. That's enough of that. Now, there's two parts to the way I teach. There's the conversation part. So we talk a lot. Because here is where we practice everything, conversation, work, business, friends, everything. So sometimes we have to talk too much or how can I say, we have to see where the conversation goes, okay? That's why 50 minutes is better. Okay."}, {"who": "Maria", "time": "08:02", "text": "Next relation, next relation, I book 50 minutes. No, no."}, {"who": "Lewis", "time": "08:09", "text": "No, no. No, and the other part is structure, is structure, and we go through that as, as we learn, for example, hearing exercises, making sure you can hear everything, but for today, we'll start to see your level, okay, so I would love to know what is the most useful thing you bought this year? What is the most useful? Do you know the word useful? Useful."}, {"who": "Maria", "time": "08:42", "text": "Yes."}, {"who": "Lewis", "time": "08:43", "text": "Yes, yes. Useful about? The most helpful thing you have bought this year. What have you bought that's like, wow, that really helped me this year?"}, {"who": "Maria", "time": "08:56", "text": "About English or about anything?"}, {"who": "—", "time": "09:16–11:32", "text": "(A personal part of the conversation is not included here.)"}, {"who": "Lewis", "time": "11:34", "text": "Well, they're your motivation. They're your motivation, yes. Lovely, lovely. Oh, may I ask, how many children do you have?"}, {"who": "Maria", "time": "11:46", "text": "Yes, I have two children, 15 and 9 years old. Oh."}, {"who": "Lewis", "time": "11:50", "text": "Wow. They're really cool ages. And my."}, {"who": "Maria", "time": "11:53", "text": "Children said, Mama, Mama, why you cannot speak English? They asked me. So I said, okay, I do."}, {"who": "Lewis", "time": "12:07", "text": "Very good. So you will and you will and you will and how what do your children like? What are your what are your children's interests at the moment?"}, {"who": "Maria", "time": "12:23", "text": "My little."}, {"who": "Lewis", "time": "12:27", "text": "Youngest son."}, {"who": "Maria", "time": "12:30", "text": "Likes to spell to play football a lot my big big."}, {"who": "Lewis", "time": "12:39", "text": "You can say biggest oldest biggest my oldest."}, {"who": "Maria", "time": "12:43", "text": "My oldest likes to go to the gym."}, {"who": "Lewis", "time": "12:50", "text": "So."}, {"who": "Maria", "time": "12:55", "text": "This is and both has both have activity and activity Muay Thai Jiu-Jitsu."}, {"who": "Lewis", "time": "13:08", "text": "So both yes me too me too okay."}, {"who": "Maria", "time": "13:14", "text": "Yes."}, {"who": "Lewis", "time": "13:15", "text": "Yes exactly."}, {"who": "Maria", "time": "13:34", "text": "Oh Vietnam Vietnam we we would like to travel to travel I don't know where where but it's an destination that we said that we would like to travel."}, {"who": "Lewis", "time": "13:54", "text": "And Hoyan I'll put it I'll put it in the chat now Hoyan is the place to go with a family Hoyan there we go so Hoyan is the perfect place to take a family the food the beaches the the little sorry the little town it's very affordable as well and the it's very beautiful and it has everything for the family Lots of things. It's the."}, {"who": "Maria", "time": "14:27", "text": "Name of town."}, {"who": "Lewis", "time": "14:29", "text": "Yes, the name of the town is Hoyan, and it's in this, in the district. You may have heard of it, of Da Nang."}, {"who": "Maria", "time": "14:40", "text": "Amen, thank you, thank you. Oh."}, {"who": "Lewis", "time": "14:42", "text": "You're welcome, you're welcome. I've lived in Vietnam now for three years. Three years. Ah."}, {"who": "Maria", "time": "14:48", "text": "But where are you from? I'm."}, {"who": "Lewis", "time": "14:51", "text": "From Oxford, England."}, {"who": "Maria", "time": "14:53", "text": "Oh, it's better there."}, {"who": "Lewis", "time": "14:59", "text": "No, no, no. So I, before Oxford, sorry, before COVID, I had a construction company in England. I used to build rebuild town centers. I used to rebuild the town center of Oxford. I, but I do historic buildings. So very old buildings, they're 600 years old. When COVID came along, I moved to the Caribbean. So I moved to the Caribbean where I actually live. So I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was coming down, I've moved to Vietnam. And now I'm studying Vietnamese. I'm at university in Hanoi, learning Vietnamese, because I will do construction work and historical work here because the economy. The same work. Yes, because the economy, the economy here is exploding."}, {"who": "Maria", "time": "16:08", "text": "Exactly. Yes."}, {"who": "Lewis", "time": "16:10", "text": "Yes. It's true."}, {"who": "Maria", "time": "16:11", "text": "Yes, exactly. Yeah."}, {"who": "Lewis", "time": "16:13", "text": "So that's why. So I still live in England. I still live in the Caribbean. But right now I'm here. Teach properly and also study nine hours a day also."}, {"who": "Maria", "time": "16:26", "text": "You understand that it's not easy to learn new language."}, {"who": "Lewis", "time": "16:32", "text": "I understand, I understand, yes, yes. But it's good to, to practice the conversation. Exactly."}, {"who": "Maria", "time": "16:42", "text": "Yes. For example, for me, I now when it's easier to speak Swedish, I don't have problem but I believe that it is very important that people can speak better language that for country they live."}, {"who": "Lewis", "time": "17:07", "text": "From."}, {"who": "Maria", "time": "17:07", "text": "Country I can't speak Swedish because I live here I hear every day Swedish I must speak Swedish So English is international language, but I don't need every day. So it's more difficult."}, {"who": "Lewis", "time": "17:24", "text": "So, yes, you're immersed. You're immersed in Swedish. You live there. You work in Swedish. You're immersed. And so it's easier. Immersed. It means to be inside. So to be inside. Okay, so imagine a swimming pool, a swimming pool. If you're in the water, you're immersed. Immersed in water. Yes, I'll tell you. Absolutely, absolutely. Here we go, chat. Immersed. Let me just double check if I'm spelling it right. Immersed. Yeah, perfect. Immersed. Immersed in culture. Immersed in languages."}, {"who": "Maria", "time": "18:18", "text": "Okay."}, {"who": "Lewis", "time": "18:21", "text": "Yes, I, um, I didn't even learn Vietnamese before. I thought, no, I will come here and be immersed in the culture, immersed in the language. Okay."}, {"who": "Maria", "time": "18:35", "text": "Yes."}, {"who": "Lewis", "time": "18:36", "text": "Yes. And, um, and so how many languages, languages does your, do your children speak? How many languages?"}, {"who": "Maria", "time": "18:46", "text": "Both. Greek, Swedish, English, and my else."}, {"who": "Lewis", "time": "18:58", "text": "Elvis. Elvis. Elvis."}, {"who": "Maria", "time": "19:02", "text": "Elvis. Good."}, {"who": "Lewis", "time": "19:05", "text": "Elvis."}, {"who": "Maria", "time": "19:07", "text": "Spanish also. Oh."}, {"who": "Lewis", "time": "19:09", "text": "Wow. Wow. It's."}, {"who": "Maria", "time": "19:12", "text": "They have in the school. But he can he can."}, {"who": "Lewis", "time": "19:22", "text": "Oh, very nice, very nice. Very good."}, {"who": "Maria", "time": "19:24", "text": "Not like English or Swedish, but very good."}, {"who": "Lewis", "time": "19:29", "text": "Very good. So."}, {"who": "Maria", "time": "19:32", "text": "So I must I must English also."}, {"who": "Lewis", "time": "19:37", "text": "And so do you watch any English TV shows at all?"}, {"who": "Maria", "time": "19:44", "text": "Sometimes, but I decided also this, that I must see some only in English."}, {"who": "Lewis", "time": "19:55", "text": "Yes. I."}, {"who": "Maria", "time": "19:57", "text": "Think that maybe if they're friends, because I know this, Siri, Siri, Siri."}, {"who": "Lewis", "time": "20:05", "text": "Series, yes, the series. Maybe."}, {"who": "Maria", "time": "20:08", "text": "But if you have something to recommend, if you have something to recommend."}, {"who": "Lewis", "time": "20:17", "text": "Exactly. If you have something to recommend, you're correct. Yes. To recommend."}, {"who": "Maria", "time": "20:22", "text": "Me, absolutely, I can do it."}, {"who": "Lewis", "time": "20:25", "text": "Friends is a good place to start because it's good. Friends is good. I think Phoebe, Rachel, Ross and Joey, Chandler, that's it. They're actually funny. So if you like Friends, I would say continue because you're going to enjoy watching it. If you enjoy Friends, I recommend that. However, I do recommend Flashcards. Flashcards. Flashcards. Here we go. Flashcards. There we go. And flashcards are what you can look at. Oh, the word immersed. Okay. But there is a, you can get an app on your phone. It's free. And you can look at flashcards while you're, while you're at work, while you're waiting. You can just see if you remember. And."}, {"who": "Maria", "time": "21:27", "text": "What's the name of the app? I'm."}, {"who": "Lewis", "time": "21:30", "text": "Glad you asked. It's called Anki. Anki. And I will Anki. Anki."}, {"who": "Maria", "time": "21:38", "text": "Is the app."}, {"who": "Lewis", "time": "21:39", "text": "Yes, Anki is the app and it's very good. It's very good. There's other apps as well. But what's good is it remembers. It remembers if you got it right. If you got it wrong. And it remembers when. When you got it right. When you got it wrong. So it will remind you. It will remind you. It's."}, {"who": "Lewis", "time": "22:08", "text": "Good. Yes. So for example, for example, if you get it wrong, it will remind you tomorrow. It will test you again tomorrow with the flashcard. But if you get it right, it will remind you in three days. And then if you get it right in three days time, it will remind you in one week. And so on. But it's free."}, {"who": "Maria", "time": "22:08", "text": "Very."}, {"who": "Maria", "time": "22:37", "text": "I don't need to pay. Well."}, {"who": "Lewis", "time": "22:40", "text": "Do you have an iPhone or an Android? IPhone. Okay, on iPhone you have to pay, but there's alternatives. Okay, I'll just check which one. Three alternative. For Anki, on iPhone."}, {"who": "Maria", "time": "22:56", "text": "Anki and Flashcard is the Siri, the Siri."}, {"who": "Lewis", "time": "23:00", "text": "Yeah, Anki is the, um, the name. Yes, it's the app. But because of, um, how the iPhone works, oh, here we go. I will give you the link."}, {"who": "Maria", "time": "23:13", "text": "Okay. And Flashcard is the Siri. It is good for."}, {"who": "Lewis", "time": "23:18", "text": "Yeah, Flashcard is the name of the card. Of a card. Ah, so."}, {"who": "Maria", "time": "23:25", "text": "It's like a play."}, {"who": "Lewis", "time": "23:27", "text": "No, I'll show you. I'll show you what it looks like. Okay, because I have it here. I have it. Here. It."}, {"who": "Maria", "time": "23:37", "text": "Will help me with English. Yes."}, {"who": "Lewis", "time": "23:41", "text": "Yes. To improve."}, {"who": "Maria", "time": "23:41", "text": "My English. Okay, okay."}, {"who": "Lewis", "time": "23:43", "text": "Yes, yes. I'll put it in the chat. Okay."}, {"who": "Maria", "time": "23:48", "text": "So maybe I book Lation tomorrow, for tomorrow, if Yeah."}, {"who": "Lewis", "time": "23:54", "text": "No problem at all. Absolutely no problem. Alternatives for Anki. I think it's called Flashy. Yes, here we go. Okay. There we go. And it helps you remember because it says, oh, you got it wrong. We will remind you tomorrow. But if you get it right, oh, remind you in 3 days. I have words or phrases that I have that it will test me next year. Because I know it so well, it will test me next year. Okay."}, {"who": "Maria", "time": "24:37", "text": "It's very useful."}, {"who": "Lewis", "time": "24:39", "text": "It's called interval. Okay. Interval. Interval learning. It's the best. It's the best. Okay."}, {"who": "Maria", "time": "24:48", "text": "Yes. Thank you very much. It's two difference. It's two difference. Anki and Flash."}, {"who": "Lewis", "time": "24:55", "text": "Yes, Anki is the name of the technique, but Flashy is free on iPhone. It's free on iPhone. Yeah. Thank you."}, {"who": "Maria", "time": "25:04", "text": "Very much. Thank you. I believe we'll see you tomorrow or the day after."}, {"who": "Lewis", "time": "25:11", "text": "Yes, at your convenience. At your convenience. Yes, thank."}, {"who": "Maria", "time": "25:14", "text": "You very much. Thank you. Bye-bye. Goodbye."}]}];
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
+      </div>
+    </section>
 
-// nav
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
-  if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); window.scrollTo(0,0);}
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go)}});
-if(location.hash && document.getElementById(location.hash.slice(1))) show(location.hash.slice(1));
+    <!-- TAB 4: CULTURAL PLACES & PROMPTS -->
+    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Places, Topics & Visual Prompts from Our Conversation</h2>
+        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
 
-// corrections
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.querySelector('#corr tbody').innerHTML=CORR.map(c=>`<tr><td class="said">${esc(c[0])}</td><td class="better">${esc(c[1])}</td><td class="why">${esc(c[2]||'')}</td></tr>`).join('');
+    <!-- TAB 5: PEACEFUL PRACTICE -->
+    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
+            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
+          </div>
+          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
+            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
+            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
+            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
+            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
+              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
+              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 text-xs font-semibold text-stone-700">← Previous</button>
+            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 text-xs font-semibold text-sage-800">🔊 Listen (UK)</button>
+            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 text-xs font-semibold text-white">Next →</button>
+          </div>
+        </div>
 
-// quiz
-let order=[],qi=0,score=0,tries=0,firstTry=true;
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startQuiz(){order=shuffle(QUIZ.map((_,i)=>i));qi=0;score=0;renderQ()}
-function renderQ(){
-  const box=document.getElementById('q-box');
-  document.getElementById('q-bar').style.width=(qi/order.length*100)+'%';
-  if(qi>=order.length){
-    box.querySelector('#q-said').textContent='';
-    document.getElementById('q-prompt').innerHTML=`<b>${score} / ${order.length}</b> correct first time. ${score===order.length?'Perfect! 🎉':'Try again to get 100%!'}`;
-    document.getElementById('q-opts').innerHTML='';document.getElementById('q-fb').textContent='';
-    const n=document.getElementById('q-next');n.textContent='Start again';n.style.display='inline-block';n.onclick=startQuiz;return;}
-  const q=QUIZ[order[qi]];firstTry=true;
-  document.getElementById('q-said').textContent=q.said?`In class you said: “${q.said}”`:'';
-  document.getElementById('q-prompt').textContent=q.q;
-  document.getElementById('q-fb').textContent='';
-  const n=document.getElementById('q-next');n.style.display='none';n.textContent='Next →';n.onclick=()=>{qi++;renderQ()};
-  const opts=shuffle(q.opts.map((t,i)=>({t,i})));
-  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join('');
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,fb=document.getElementById('q-fb');
-    if(i===0){b.classList.add('right');if(firstTry)score++;fb.innerHTML=`<span style="color:var(--ok)">✔ Correct!</span> ${esc(q.why)}`;
-      document.querySelectorAll('.opt').forEach(x=>x.disabled=true);n.style.display='inline-block';}
-    else{b.classList.add('wrong');b.disabled=true;firstTry=false;fb.innerHTML=`<span style="color:var(--bad)">✘ Not quite.</span> ${esc((q.hint&&q.hint[i])||'Try again!')}`;}
-  });
-}
-startQuiz();
+        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Word to Our Conversation</h3>
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
+          </div>
+          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    
+      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Next Lesson, Homework &amp; Your Flashcards</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-stone-700 leading-relaxed">
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">📅 Next lesson (50 min)</p>
+            <p>1. Your dinner story again, in the past.<br>2. <b>I have lived… for…</b> (present perfect).<br>3. You interview Louie: real questions!<br>4. A short <i>Friends</i> clip.</p></div>
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🏠 Homework</p>
+            <p>1. Write 3 sentences: <b>I have … for …</b><br>2. Tell the dinner story out loud for 1 minute.<br>3. Watch one episode of <i>Friends</i> and note 5 new words.</p></div>
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🃏 Flashcards to download</p>
+            <p>24 cards from this lesson, ready for your flashcard app:<br><a class="font-semibold text-autumn-700 underline" href="notes/flashcards.csv" download>Download flashcards.csv</a></p></div>
+        </div>
+      </div>
+    </section>
 
-// transcripts
-function renderTx(f){
-  const re=f?new RegExp('('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'):null;
-  document.getElementById('txlist').innerHTML=TX.map((t,k)=>{
-    const turns=t.turns.filter(x=>!re||x.text.match(re));
-    if(re&&!turns.length) return '';
-    return `<details ${f||k===0?'open':''}><summary>${esc(t.title)} <span class="t">${esc(t.meta)}</span></summary><div class="tx">${
-      turns.map(x=>`<div class="turn"><span class="who ${x.who[0]}">${esc(x.who)}</span><span class="t">${esc(x.time)}</span><div>${re?esc(x.text).replace(re,'<mark>$1</mark>'):esc(x.text)}</div></div>`).join('')}</div></details>`}).join('')||'<p>No matches.</p>';
-}
-document.getElementById('txq').addEventListener('input',e=>renderTx(e.target.value.trim()));
-renderTx('');
-</script>
+  </main>
+
+  <script>
+    // =========================================================================
+    // TODO FOR AI MODEL: POPULATE LESSON_CONFIG AND THE DATA OBJECTS BELOW
+    // =========================================================================
+    const LESSON_CONFIG = {
+ "studentName": "Maria",
+ "lessonNumber": "Lesson 01",
+ "lessonDate": "15 December 2026",
+ "lessonSubtitle": "First Lesson (Trial) • Getting to Know You",
+ "l1FlagAndLabel": "🇬🇷 Ελληνικά · 🇸🇪 Svenska:",
+ "heroHeadingHtml": "Welcome, Maria — Your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span> for English",
+ "heroIntroText": "Here is your tidy transcript from our first lesson, with timestamps. Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Greek and Swedish. The note-taker's hearing mistakes are fixed for you.",
+ "defaultSpotlightKey": "immersed"
+};
+
+    const VOCAB_DB = {
+ "wrap-up": {
+  "word": "wrap up (the year)",
+  "ipa": "/ræp ˈʌp/",
+  "pos": "phrasal verb",
+  "level": "B2",
+  "time": "00:42",
+  "turnId": "turn-6",
+  "cat": "work",
+  "def": "To finish something completely, e.g. close all the budgets at the end of the year.",
+  "quote": "Louie (00:42): \"…You're wrapping up the year. You're wrapping up the year. Finishing up budgets…\"",
+  "l1": "🇬🇷 κλείνω / ολοκληρώνω  ·  🇸🇪 avsluta / runda av"
+ },
+ "economist": {
+  "word": "economist",
+  "ipa": "/ɪˈkɒn.ə.mɪst/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "00:17",
+  "turnId": "turn-5",
+  "cat": "work",
+  "def": "A person whose job is to study money, budgets and the economy. Remember: I'm AN economist.",
+  "quote": "Maria (00:17): \"…very tired because it's I had a lot of job. I am economist. And this December is our the month I don't know the order,…\"",
+  "l1": "🇬🇷 οικονομολόγος  ·  🇸🇪 ekonom"
+ },
+ "budget": {
+  "word": "budget",
+  "ipa": "/ˈbʌdʒ.ɪt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "00:42",
+  "turnId": "turn-6",
+  "cat": "work",
+  "def": "A plan of how much money you can spend.",
+  "quote": "Louie (00:42): \"…ping up the year. You're wrapping up the year. Finishing up budgets, getting them ready for next year.…\"",
+  "l1": "🇬🇷 προϋπολογισμός  ·  🇸🇪 budget"
+ },
+ "approximately": {
+  "word": "approximately",
+  "ipa": "/əˈprɒk.sɪ.mət.li/",
+  "pos": "adverb",
+  "level": "B1",
+  "time": "01:15",
+  "turnId": "turn-12",
+  "cat": "everyday",
+  "def": "Not exactly, but close. Also: about, roughly.",
+  "quote": "Louie (01:15): \"…Yeah, approximately, approximately. Approximately. Yeah, approximately.  I can…\"",
+  "l1": "🇬🇷 περίπου  ·  🇸🇪 ungefär"
+ },
+ "in-the-background": {
+  "word": "in the background",
+  "ipa": "/ɪn ðə ˈbæk.ɡraʊnd/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "01:15",
+  "turnId": "turn-12",
+  "cat": "everyday",
+  "def": "Behind the main sound or picture; not the main thing.",
+  "quote": "Louie (01:15): \"…quickly sort out some audio problems. I can hear something in the background.…\"",
+  "l1": "🇬🇷 στο βάθος  ·  🇸🇪 i bakgrunden"
+ },
+ "noise-cancelling": {
+  "word": "noise cancelling",
+  "ipa": "/ˈnɔɪz ˌkæn.səl.ɪŋ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "01:41",
+  "turnId": "turn-14",
+  "cat": "everyday",
+  "def": "Technology in headphones that removes background noise.",
+  "quote": "Louie (01:41): \"…You can hear it as well. I'm going to put some noise cancelling on. Okay. Can you hear me? Can you hear me well? Yes, I can…\"",
+  "l1": "🇬🇷 ακύρωση θορύβου  ·  🇸🇪 brusreducering"
+ },
+ "in-your-own-words": {
+  "word": "in your own words",
+  "ipa": "/ɪn jɔːr əʊn wɜːdz/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "02:02",
+  "turnId": "turn-16",
+  "cat": "phrases",
+  "def": "Say it your way, not by repeating someone else.",
+  "quote": "Louie (02:02): \"…out yourself and I would love to know why are we here today in your own words? What are your goals? What are you hoping to achieve? Why a…\"",
+  "l1": "🇬🇷 με τα δικά σου λόγια  ·  🇸🇪 med egna ord"
+ },
+ "achieve": {
+  "word": "achieve",
+  "ipa": "/əˈtʃiːv/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "02:02",
+  "turnId": "turn-16",
+  "cat": "learning",
+  "def": "To reach a goal after effort.",
+  "quote": "Louie (02:02): \"…your own words? What are your goals? What are you hoping to achieve? Why are we here today?…\"",
+  "l1": "🇬🇷 πετυχαίνω  ·  🇸🇪 uppnå"
+ },
+ "peak": {
+  "word": "peak",
+  "ipa": "/piːk/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "02:34",
+  "turnId": "turn-17",
+  "cat": "everyday",
+  "def": "The highest point. For a decision, say: 'that was the moment I decided'.",
+  "quote": "Maria (02:34): \"…eed. English I like. So for example, 2 weeks ago it was the peak that I decided to begin English. Because 2 weeks ago I had…\"",
+  "l1": "🇬🇷 κορύφωση  ·  🇸🇪 topp / höjdpunkt"
+ },
+ "international-language": {
+  "word": "international language",
+  "ipa": "/ˌɪn.təˈnæʃ.ən.əl ˈlæŋ.ɡwɪdʒ/",
+  "pos": "noun phrase",
+  "level": "B1",
+  "time": "17:07",
+  "turnId": "turn-71",
+  "cat": "learning",
+  "def": "A language that people from many countries use together.",
+  "quote": "Maria (17:07): \"…I hear every day Swedish I must speak Swedish So English is international language, but I don't need every day. So it's more difficult.…\"",
+  "l1": "🇬🇷 διεθνής γλώσσα  ·  🇸🇪 internationellt språk"
+ },
+ "grab": {
+  "word": "grab",
+  "ipa": "/ɡræb/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "04:03",
+  "turnId": "turn-18",
+  "cat": "everyday",
+  "def": "(informal) To take or get something quickly.",
+  "quote": "Louie (04:03): \"…hing: the notes, what we look at afterwards. So I will just grab them right now. Okay, here we go. So……\"",
+  "l1": "🇬🇷 πιάνω / παίρνω γρήγορα  ·  🇸🇪 ta / hämta snabbt"
+ },
+ "to-be-honest": {
+  "word": "to be honest",
+  "ipa": "/tə bi ˈɒn.ɪst/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "05:35",
+  "turnId": "turn-20",
+  "cat": "phrases",
+  "def": "Used before saying what you really think.",
+  "quote": "Louie (05:35): \"…Yeah, I think, to be honest, I think 50 minutes is better because of the conversation p…\"",
+  "l1": "🇬🇷 για να είμαι ειλικρινής  ·  🇸🇪 ärligt talat"
+ },
+ "transcript": {
+  "word": "transcript",
+  "ipa": "/ˈtræn.skrɪpt/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "05:49",
+  "turnId": "turn-22",
+  "cat": "learning",
+  "def": "A written copy of everything that was said.",
+  "quote": "Louie (05:49): \"…your own notes, but at the end of every lesson you get the transcript from me.…\"",
+  "l1": "🇬🇷 απομαγνητοφώνηση  ·  🇸🇪 transkription / utskrift"
+ },
+ "portal": {
+  "word": "portal",
+  "ipa": "/ˈpɔː.təl/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "06:08",
+  "turnId": "turn-24",
+  "cat": "learning",
+  "def": "A website that is your one entrance to everything, like this page!",
+  "quote": "Louie (06:08): \"…e. So from me, you get a website, and it updates. It's your portal from me. So you only have one address, so it's easy. No, no…\"",
+  "l1": "🇬🇷 πύλη (ιστότοπος)  ·  🇸🇪 portal"
+ },
+ "structure": {
+  "word": "structure",
+  "ipa": "/ˈstrʌk.tʃə/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "08:09",
+  "turnId": "turn-33",
+  "cat": "learning",
+  "def": "An organised plan: grammar, listening, exercises.",
+  "quote": "Louie (08:09): \"…No, no. No, and the other part is structure, is structure, and we go through that as, as we learn, for…\"",
+  "l1": "🇬🇷 δομή  ·  🇸🇪 struktur"
+ },
+ "practise": {
+  "word": "practise",
+  "ipa": "/ˈpræk.tɪs/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "07:23",
+  "turnId": "turn-31",
+  "cat": "learning",
+  "def": "To do something again and again to get better. (UK: practise = verb, practice = noun.)",
+  "quote": "Louie (07:23): \"…nversation part. So we talk a lot. Because here is where we practice everything, conversation, work, business, friends, everythi…\"",
+  "l1": "🇬🇷 εξασκούμαι  ·  🇸🇪 öva"
+ },
+ "useful": {
+  "word": "useful",
+  "ipa": "/ˈjuːs.fəl/",
+  "pos": "adjective",
+  "level": "A2",
+  "time": "08:09",
+  "turnId": "turn-33",
+  "cat": "everyday",
+  "def": "Helping you to do something.",
+  "quote": "Louie (08:09): \"…your level, okay, so I would love to know what is the most useful thing you bought this year? What is the most useful? Do you…\"",
+  "l1": "🇬🇷 χρήσιμος  ·  🇸🇪 användbar"
+ },
+ "helpful": {
+  "word": "helpful",
+  "ipa": "/ˈhelp.fəl/",
+  "pos": "adjective",
+  "level": "A2",
+  "time": "08:43",
+  "turnId": "turn-35",
+  "cat": "everyday",
+  "def": "Giving help. People can be helpful too.",
+  "quote": "Louie (08:43): \"…Yes, yes. Useful about? The most helpful thing you have bought this year. What have you bought that'…\"",
+  "l1": "🇬🇷 βοηθητικός  ·  🇸🇪 hjälpsam"
+ },
+ "motivation": {
+  "word": "motivation",
+  "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "11:34",
+  "turnId": "turn-38",
+  "cat": "family",
+  "def": "The reason or energy that makes you want to do something.",
+  "quote": "Louie (11:34): \"…Well, they're your motivation. They're your motivation, yes. Lovely, lovely. Oh, may I as…\"",
+  "l1": "🇬🇷 κίνητρο  ·  🇸🇪 motivation"
+ },
+ "youngest": {
+  "word": "youngest",
+  "ipa": "/ˈjʌŋ.ɡɪst/",
+  "pos": "adjective",
+  "level": "A2",
+  "time": "12:27",
+  "turnId": "turn-44",
+  "cat": "family",
+  "def": "The child who is the least old: my youngest (son).",
+  "quote": "Louie (12:27): \"…Youngest son.…\"",
+  "l1": "🇬🇷 ο μικρότερος  ·  🇸🇪 yngst"
+ },
+ "oldest": {
+  "word": "oldest / eldest",
+  "ipa": "/ˈəʊl.dɪst/",
+  "pos": "adjective",
+  "level": "A2",
+  "time": "12:39",
+  "turnId": "turn-46",
+  "cat": "family",
+  "def": "The child who is the most old: my oldest / my eldest.",
+  "quote": "Louie (12:39): \"…You can say biggest oldest biggest my oldest.…\"",
+  "l1": "🇬🇷 ο μεγαλύτερος  ·  🇸🇪 äldst"
+ },
+ "interests": {
+  "word": "interests",
+  "ipa": "/ˈɪn.trəsts/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "12:07",
+  "turnId": "turn-42",
+  "cat": "family",
+  "def": "Things you like doing or learning about.",
+  "quote": "Louie (12:07): \"…your children like? What are your what are your children's interests at the moment?…\"",
+  "l1": "🇬🇷 ενδιαφέροντα  ·  🇸🇪 intressen"
+ },
+ "martial-arts": {
+  "word": "Muay Thai / jiu-jitsu",
+  "ipa": "/ˌmuː.aɪ ˈtaɪ/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "12:55",
+  "turnId": "turn-49",
+  "cat": "family",
+  "def": "Martial arts: fighting sports from Thailand and Japan/Brazil.",
+  "quote": "Maria (12:55): \"…This is and both has both have activity and activity Muay Thai Jiu-Jitsu.…\"",
+  "l1": "🇬🇷 πολεμικές τέχνες  ·  🇸🇪 kampsport"
+ },
+ "destination": {
+  "word": "destination",
+  "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "13:34",
+  "turnId": "turn-53",
+  "cat": "travel",
+  "def": "The place you are travelling to. Say: A destination.",
+  "quote": "Maria (13:34): \"…ke to travel to travel I don't know where where but it's an destination that we said that we would like to travel.…\"",
+  "l1": "🇬🇷 προορισμός  ·  🇸🇪 resmål"
+ },
+ "affordable": {
+  "word": "affordable",
+  "ipa": "/əˈfɔː.də.bəl/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "13:54",
+  "turnId": "turn-54",
+  "cat": "travel",
+  "def": "Not expensive; you have enough money for it.",
+  "quote": "Louie (13:54): \"…the beaches the the little sorry the little town it's very affordable as well and the it's very beautiful and it has everything f…\"",
+  "l1": "🇬🇷 οικονομικά προσιτός  ·  🇸🇪 prisvärd"
+ },
+ "historic-buildings": {
+  "word": "historic buildings",
+  "ipa": "/hɪˈstɒr.ɪk ˈbɪl.dɪŋz/",
+  "pos": "noun phrase",
+  "level": "B1",
+  "time": "14:59",
+  "turnId": "turn-62",
+  "cat": "work",
+  "def": "Very old, important buildings.",
+  "quote": "Louie (14:59): \"…s. I used to rebuild the town center of Oxford. I, but I do historic buildings. So very old buildings, they're 600 years old. When COVID c…\"",
+  "l1": "🇬🇷 ιστορικά κτίρια  ·  🇸🇪 historiska byggnader"
+ },
+ "rebuild": {
+  "word": "rebuild",
+  "ipa": "/ˌriːˈbɪld/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "14:59",
+  "turnId": "turn-62",
+  "cat": "work",
+  "def": "To build something again.",
+  "quote": "Louie (14:59): \"…D, I had a construction company in England. I used to build rebuild town centers. I used to rebuild the town center of Oxford.…\"",
+  "l1": "🇬🇷 ξαναχτίζω  ·  🇸🇪 återuppbygga"
+ },
+ "resort": {
+  "word": "resort",
+  "ipa": "/rɪˈzɔːt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "14:59",
+  "turnId": "turn-62",
+  "cat": "travel",
+  "def": "A place with hotels where people go on holiday.",
+  "quote": "Louie (14:59): \"…live. So I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was…\"",
+  "l1": "🇬🇷 θέρετρο  ·  🇸🇪 semesterort / resort"
+ },
+ "huge": {
+  "word": "huge",
+  "ipa": "/hjuːdʒ/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "14:59",
+  "turnId": "turn-62",
+  "cat": "everyday",
+  "def": "Very, very big.",
+  "quote": "Louie (14:59): \"…I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was coming…\"",
+  "l1": "🇬🇷 τεράστιος  ·  🇸🇪 enorm"
+ },
+ "exploding": {
+  "word": "exploding (economy)",
+  "ipa": "/ɪkˈspləʊ.dɪŋ/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "14:59",
+  "turnId": "turn-62",
+  "cat": "work",
+  "def": "Here: growing very fast. 'The economy is exploding.'",
+  "quote": "Louie (14:59): \"…he same work. Yes, because the economy, the economy here is exploding.…\"",
+  "l1": "🇬🇷 εκτοξεύεται  ·  🇸🇪 exploderar / växer snabbt"
+ },
+ "immersed": {
+  "word": "immersed",
+  "ipa": "/ɪˈmɜːst/",
+  "pos": "adjective",
+  "level": "C1",
+  "time": "17:24",
+  "turnId": "turn-72",
+  "cat": "learning",
+  "def": "Completely inside a language or culture, like a swimmer in water.",
+  "quote": "Louie (17:24): \"…So, yes, you're immersed. You're immersed in Swedish. You live there. You work in Sw…\"",
+  "l1": "🇬🇷 βυθισμένος (σε)  ·  🇸🇪 fördjupad i / nedsänkt"
+ },
+ "series": {
+  "word": "series",
+  "ipa": "/ˈsɪə.riːz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "20:05",
+  "turnId": "turn-92",
+  "cat": "learning",
+  "def": "A TV show with many episodes. (Not 'Siri', the iPhone assistant!)",
+  "quote": "Louie (20:05): \"…Series, yes, the series. Maybe.…\"",
+  "l1": "🇬🇷 (τηλεοπτική) σειρά  ·  🇸🇪 tv-serie"
+ },
+ "recommend": {
+  "word": "recommend",
+  "ipa": "/ˌrek.əˈmend/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "20:08",
+  "turnId": "turn-93",
+  "cat": "learning",
+  "def": "To say something is good and someone should try it.",
+  "quote": "Maria (20:08): \"…But if you have something to recommend, if you have something to recommend.…\"",
+  "l1": "🇬🇷 προτείνω / συστήνω  ·  🇸🇪 rekommendera"
+ },
+ "flashcards": {
+  "word": "flashcards",
+  "ipa": "/ˈflæʃ.kɑːdz/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "20:25",
+  "turnId": "turn-96",
+  "cat": "learning",
+  "def": "Small cards: a word on the front, the meaning on the back.",
+  "quote": "Louie (20:25): \"…ou enjoy Friends, I recommend that. However, I do recommend Flashcards. Flashcards. Flashcards. Here we go. Flashcards. There we g…\"",
+  "l1": "🇬🇷 κάρτες μνήμης  ·  🇸🇪 minneskort / flashcards"
+ },
+ "remind": {
+  "word": "remind",
+  "ipa": "/rɪˈmaɪnd/",
+  "pos": "verb",
+  "level": "B1",
+  "time": "21:39",
+  "turnId": "turn-100",
+  "cat": "learning",
+  "def": "To help someone remember.",
+  "quote": "Louie (21:39): \"…n. When you got it right. When you got it wrong. So it will remind you. It will remind you. It's.…\"",
+  "l1": "🇬🇷 υπενθυμίζω  ·  🇸🇪 påminna"
+ },
+ "interval-learning": {
+  "word": "interval learning",
+  "ipa": "/ˈɪn.tə.vəl ˈlɜː.nɪŋ/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "24:39",
+  "turnId": "turn-116",
+  "cat": "learning",
+  "def": "Spaced repetition: you see a word again after longer and longer gaps.",
+  "quote": "Louie (24:39): \"…It's called interval. Okay. Interval. Interval learning. It's the best. It's the best. Okay.…\"",
+  "l1": "🇬🇷 επανάληψη σε διαστήματα  ·  🇸🇪 repetition med intervall"
+ },
+ "glad-you-asked": {
+  "word": "I'm glad you asked",
+  "ipa": "/aɪm ɡlæd ju ˈɑːskt/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "21:30",
+  "turnId": "turn-98",
+  "cat": "phrases",
+  "def": "A friendly way to say 'good question!'",
+  "quote": "Louie (21:30): \"…I'm glad you asked. It's called Anki. Anki.…\"",
+  "l1": "🇬🇷 χαίρομαι που ρώτησες  ·  🇸🇪 bra att du frågar"
+ },
+ "absolutely": {
+  "word": "absolutely",
+  "ipa": "/ˌæb.səˈluːt.li/",
+  "pos": "adverb",
+  "level": "B1",
+  "time": "17:24",
+  "turnId": "turn-72",
+  "cat": "phrases",
+  "def": "Completely; also a strong 'yes!'",
+  "quote": "Louie (17:24): \"…er, you're immersed. Immersed in water. Yes, I'll tell you. Absolutely, absolutely. Here we go, chat. Immersed. Let me just double…\"",
+  "l1": "🇬🇷 απολύτως  ·  🇸🇪 absolut"
+ },
+ "at-your-convenience": {
+  "word": "at your convenience",
+  "ipa": "/ət jɔː kənˈviː.ni.əns/",
+  "pos": "phrase",
+  "level": "C1",
+  "time": "25:11",
+  "turnId": "turn-120",
+  "cat": "phrases",
+  "def": "Whenever is good for you.",
+  "quote": "Louie (25:11): \"…Yes, at your convenience. At your convenience. Yes, thank you.…\"",
+  "l1": "🇬🇷 όποτε σας βολεύει  ·  🇸🇪 när det passar dig"
+ }
+};
+
+    // Rule 2: defensive helpers
+    function v(key, displayWord) {
+      const item = (typeof VOCAB_DB !== 'undefined' && VOCAB_DB[key]) ? VOCAB_DB[key] : null;
+      const label = displayWord || (item ? item.word : key);
+      return '<span class="vocab-mark" data-vkey="' + key + '" onclick="inspectVocab(\'' + key + '\')">' + label + '</span>';
+    }
+    function fixBadge(corrected, rawMistake) {
+      return '<span class="asr-fix-pill">✨ Fixed: "' + corrected + '" <span class="text-stone-400">(note-taker wrote: "' + rawMistake + '")</span></span>';
+    }
+
+    const TRANSCRIPT_TURNS = [
+ {
+  "id": "turn-1",
+  "chapterId": "chap-0000",
+  "chapterTitle": "Chapter I • Hello & a Busy December",
+  "speaker": "Maria",
+  "time": "00:00",
+  "html": "Hello there. Hello, hello."
+ },
+ {
+  "id": "turn-2",
+  "speaker": "Louie",
+  "time": "00:02",
+  "html": "Hi, I'm Louis and lovely to meet you. Thank you for taking the time. And may I ask, what's your name?"
+ },
+ {
+  "id": "turn-3",
+  "speaker": "Maria",
+  "time": "00:10",
+  "html": "My name is Maria."
+ },
+ {
+  "id": "turn-4",
+  "speaker": "Louie",
+  "time": "00:12",
+  "html": "Nice to meet you, Maria. And how are you today?"
+ },
+ {
+  "id": "turn-5",
+  "speaker": "Maria",
+  "time": "00:17",
+  "html": "Not much… I am <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Not much… I am' as 'Mucho que I am'\">✨ Fixed: \"Not much… I am\" <span class=\"text-stone-400\">(note-taker wrote: \"Mucho que I am\")<\/span><\/span> very tired because it's I had a lot of job. I am <span class=\"vocab-mark\" data-vkey=\"economist\" onclick=\"inspectVocab('economist')\">economist<\/span>. And this December is our the month I don't know the order, I know."
+ },
+ {
+  "id": "turn-6",
+  "speaker": "Louie",
+  "time": "00:42",
+  "html": "You're <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrapping up<\/span> the year. You're wrapping up the year. Finishing up <span class=\"vocab-mark\" data-vkey=\"budget\" onclick=\"inspectVocab('budget')\">budgets<\/span>, getting them ready for next year."
+ },
+ {
+  "id": "turn-7",
+  "speaker": "Maria",
+  "time": "00:48",
+  "html": "Exactly, yes, yes, yes. So a little more work."
+ },
+ {
+  "id": "turn-8",
+  "speaker": "Louie",
+  "time": "00:57",
+  "html": "And when do you think you will be done? When do you think you will <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrap up<\/span> the year?"
+ },
+ {
+  "id": "turn-9",
+  "speaker": "Maria",
+  "time": "01:05",
+  "html": "January."
+ },
+ {
+  "id": "turn-10",
+  "speaker": "Louie",
+  "time": "01:07",
+  "html": "Oh, wow."
+ },
+ {
+  "id": "turn-11",
+  "speaker": "Maria",
+  "time": "01:08",
+  "html": "Wow. In one month. Approximate. Approximate."
+ },
+ {
+  "id": "turn-12",
+  "speaker": "Louie",
+  "time": "01:15",
+  "html": "Yeah, <span class=\"vocab-mark\" data-vkey=\"approximately\" onclick=\"inspectVocab('approximately')\">approximately<\/span>, approximately. Approximately. Yeah, approximately. Do you have a… (I can hear something) <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Do you have a… (I can hear something)' as 'Do you have a trans,'\">✨ Fixed: \"Do you have a… (I can hear something)\" <span class=\"text-stone-400\">(note-taker wrote: \"Do you have a trans,\")<\/span><\/span> I can hear some kind of, oh, sorry. I can hear a program running for some reason. One second. I'm just going to quickly sort out some audio problems. I can hear something <span class=\"vocab-mark\" data-vkey=\"in-the-background\" onclick=\"inspectVocab('in-the-background')\">in the background<\/span>."
+ },
+ {
+  "id": "turn-13",
+  "speaker": "Maria",
+  "time": "01:39",
+  "html": "The same for me also."
+ },
+ {
+  "id": "turn-14",
+  "speaker": "Louie",
+  "time": "01:41",
+  "html": "You can hear it as well. I'm going to put some <span class=\"vocab-mark\" data-vkey=\"noise-cancelling\" onclick=\"inspectVocab('noise-cancelling')\">noise cancelling<\/span> on. Okay. Can you hear me? Can you hear me well? Yes, I can hear you."
+ },
+ {
+  "id": "turn-15",
+  "chapterId": "chap-0202",
+  "chapterTitle": "Chapter II • Why English, and Why Now?",
+  "speaker": "Maria",
+  "time": "02:02",
+  "html": "Yes. Okay."
+ },
+ {
+  "id": "turn-16",
+  "speaker": "Louie",
+  "time": "02:02",
+  "html": "Perfect. Okay, good, good, good. And you can hear me as well. Okay, so you've got a very busy December. You're <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrapping things up<\/span>. Yes. And so I would love to know, I'd love to know about more about yourself and I would love to know why are we here today <span class=\"vocab-mark\" data-vkey=\"in-your-own-words\" onclick=\"inspectVocab('in-your-own-words')\">in your own words<\/span>? What are your goals? What are you hoping to <span class=\"vocab-mark\" data-vkey=\"achieve\" onclick=\"inspectVocab('achieve')\">achieve<\/span>? Why are we here today?"
+ },
+ {
+  "id": "turn-17",
+  "speaker": "Maria",
+  "time": "02:34",
+  "html": "I decide I decided to improve my English because the last 15 years I live in Sweden I am from Greece but I live in Sweden so the last 15 years I study only Swedish So I forgot my English and English is a language that I need to my job, but also I like English. Swedish I don't like, but I need. English I like. So for example, 2 weeks ago it was the <span class=\"vocab-mark\" data-vkey=\"peak\" onclick=\"inspectVocab('peak')\">peak<\/span> that I decided to begin English. Because 2 weeks ago I had some friends at the home and because one of these was is Greek but couldn't could not cannot speak Swedish the other was Swedish but couldn't speak Greek so we must speak English I understood 80% percent is in English but I didn't speak So I decided, no, I must begin."
+ },
+ {
+  "id": "turn-18",
+  "chapterId": "chap-0403",
+  "chapterTitle": "Chapter III • How Our Lessons Work",
+  "speaker": "Louie",
+  "time": "04:03",
+  "html": "Okay, okay, oh, okay, no problem at all. So let's begin now. I see you have a pen in your hand. Now, because we have 25 minutes, I will show you how a lesson works, okay? There's one important thing: the notes, what we look at afterwards. So I will just <span class=\"vocab-mark\" data-vkey=\"grab\" onclick=\"inspectVocab('grab')\">grab<\/span> them right now. Okay, here we go. So…"
+ },
+ {
+  "id": "turn-19",
+  "speaker": "Maria",
+  "time": "04:36",
+  "html": "I believe that I must… yesterday I was not sure if I take a lesson of 60 minutes or 25, but I decide 25 because I was sure that I will be tired tonight. I decide to have more, for example every day 25 minutes, than one 60 minutes but one lesson in the week. I believe… what is where your opinion? In my opinion, I think that maybe it's better more times in the week, and so… I don't know."
+ },
+ {
+  "id": "turn-20",
+  "speaker": "Louie",
+  "time": "05:35",
+  "html": "Yeah, I think, <span class=\"vocab-mark\" data-vkey=\"to-be-honest\" onclick=\"inspectVocab('to-be-honest')\">to be honest<\/span>, I think 50 minutes is better because of the conversation part, so we can…"
+ },
+ {
+  "id": "turn-21",
+  "speaker": "Maria",
+  "time": "05:47",
+  "html": "Okay — next lesson."
+ },
+ {
+  "id": "turn-22",
+  "speaker": "Louie",
+  "time": "05:49",
+  "html": "So, what we have here is the notes. You can do your own notes, but at the end of every lesson you get the <span class=\"vocab-mark\" data-vkey=\"transcript\" onclick=\"inspectVocab('transcript')\">transcript<\/span> from me."
+ },
+ {
+  "id": "turn-23",
+  "speaker": "Maria",
+  "time": "06:06",
+  "html": "How can I find it?"
+ },
+ {
+  "id": "turn-24",
+  "speaker": "Louie",
+  "time": "06:08",
+  "html": "I will give this to you. So I'm going to make you a website. So from me, you get a website, and it updates. It's your <span class=\"vocab-mark\" data-vkey=\"portal\" onclick=\"inspectVocab('portal')\">portal<\/span> from me. So you only have one address, so it's easy. No, not lots of files. No, complicated."
+ },
+ {
+  "id": "turn-25",
+  "speaker": "Maria",
+  "time": "06:24",
+  "html": "Okay. Yeah."
+ },
+ {
+  "id": "turn-26",
+  "speaker": "Louie",
+  "time": "06:25",
+  "html": "Simple. And I update it. On the website you can see all the lessons and what was said, when, by who, and explanations of the words. So even if you don't write something down, you will still get it. You don't have to worry. It's not recording — there's no audio file. It's just writing it down, okay?"
+ },
+ {
+  "id": "turn-27",
+  "speaker": "Maria",
+  "time": "07:12",
+  "html": "Okay. I don't need to write everything down."
+ },
+ {
+  "id": "turn-28",
+  "speaker": "Louie",
+  "time": "07:14",
+  "html": "Exactly. Exactly. If."
+ },
+ {
+  "id": "turn-29",
+  "speaker": "Maria",
+  "time": "07:17",
+  "html": "I did that… you can still…"
+ },
+ {
+  "id": "turn-30",
+  "speaker": "Louie",
+  "time": "07:19",
+  "html": "You still can, obviously, but no, it's not necessary."
+ },
+ {
+  "id": "turn-31",
+  "speaker": "Louie",
+  "time": "07:23",
+  "html": "So we use that and we build on that in the future, but that's enough of that. That's enough of that. Now, there's two parts to the way I teach. There's the conversation part. So we talk a lot. Because here is where we <span class=\"vocab-mark\" data-vkey=\"practise\" onclick=\"inspectVocab('practise')\">practice<\/span> everything, conversation, work, business, friends, everything. So sometimes we have to talk too much or how can I say, we have to see where the conversation goes, okay? That's why 50 minutes is better. Okay."
+ },
+ {
+  "id": "turn-32",
+  "speaker": "Maria",
+  "time": "08:02",
+  "html": "Next lesson, next lesson <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Next lesson, next lesson' as 'Next relation, next relation'\">✨ Fixed: \"Next lesson, next lesson\" <span class=\"text-stone-400\">(note-taker wrote: \"Next relation, next relation\")<\/span><\/span>, I book 50 minutes. No, no."
+ },
+ {
+  "id": "turn-33",
+  "chapterId": "chap-0809",
+  "chapterTitle": "Chapter IV • Your Year & Your Family",
+  "speaker": "Louie",
+  "time": "08:09",
+  "html": "No, no. No, and the other part is <span class=\"vocab-mark\" data-vkey=\"structure\" onclick=\"inspectVocab('structure')\">structure<\/span>, is structure, and we go through that as, as we learn, for example, hearing exercises, making sure you can hear everything, but for today, we'll start to see your level, okay, so I would love to know what is the most <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">useful<\/span> thing you bought this year? What is the most useful? Do you know the word useful? Useful."
+ },
+ {
+  "id": "turn-34",
+  "speaker": "Maria",
+  "time": "08:42",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-35",
+  "speaker": "Louie",
+  "time": "08:43",
+  "html": "Yes, yes. <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">Useful<\/span> about? The most <span class=\"vocab-mark\" data-vkey=\"helpful\" onclick=\"inspectVocab('helpful')\">helpful<\/span> thing you have bought this year. What have you bought that's like, wow, that really helped me this year?"
+ },
+ {
+  "id": "turn-36",
+  "speaker": "Maria",
+  "time": "08:56",
+  "html": "About English or about anything?"
+ },
+ {
+  "id": "turn-37",
+  "speaker": "Note",
+  "time": "09:16",
+  "html": "(A personal part of our conversation is not included here.)"
+ },
+ {
+  "id": "turn-38",
+  "speaker": "Louie",
+  "time": "11:34",
+  "html": "Well, they're your <span class=\"vocab-mark\" data-vkey=\"motivation\" onclick=\"inspectVocab('motivation')\">motivation<\/span>. They're your motivation, yes. Lovely, lovely. Oh, may I ask, how many children do you have?"
+ },
+ {
+  "id": "turn-39",
+  "speaker": "Maria",
+  "time": "11:46",
+  "html": "Yes, I have two children, 15 and 9 years old. Oh."
+ },
+ {
+  "id": "turn-40",
+  "speaker": "Louie",
+  "time": "11:50",
+  "html": "Wow. They're really cool ages. And my."
+ },
+ {
+  "id": "turn-41",
+  "speaker": "Maria",
+  "time": "11:53",
+  "html": "Children said, Mama, Mama, why you cannot speak English? They asked me. So I said, okay, I do."
+ },
+ {
+  "id": "turn-42",
+  "speaker": "Louie",
+  "time": "12:07",
+  "html": "Very good. So you will and you will and you will and how what do your children like? What are your what are your children's <span class=\"vocab-mark\" data-vkey=\"interests\" onclick=\"inspectVocab('interests')\">interests<\/span> at the moment?"
+ },
+ {
+  "id": "turn-43",
+  "speaker": "Maria",
+  "time": "12:23",
+  "html": "My little."
+ },
+ {
+  "id": "turn-44",
+  "speaker": "Louie",
+  "time": "12:27",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"youngest\" onclick=\"inspectVocab('youngest')\">Youngest<\/span> son."
+ },
+ {
+  "id": "turn-45",
+  "speaker": "Maria",
+  "time": "12:30",
+  "html": "Likes to spell to play football a lot my big big."
+ },
+ {
+  "id": "turn-46",
+  "speaker": "Louie",
+  "time": "12:39",
+  "html": "You can say biggest <span class=\"vocab-mark\" data-vkey=\"oldest\" onclick=\"inspectVocab('oldest')\">oldest<\/span> biggest my oldest."
+ },
+ {
+  "id": "turn-47",
+  "speaker": "Maria",
+  "time": "12:43",
+  "html": "My <span class=\"vocab-mark\" data-vkey=\"oldest\" onclick=\"inspectVocab('oldest')\">oldest<\/span> likes to go to the gym."
+ },
+ {
+  "id": "turn-48",
+  "speaker": "Louie",
+  "time": "12:50",
+  "html": "So."
+ },
+ {
+  "id": "turn-49",
+  "speaker": "Maria",
+  "time": "12:55",
+  "html": "This is and both has both have activity and activity <span class=\"vocab-mark\" data-vkey=\"martial-arts\" onclick=\"inspectVocab('martial-arts')\">Muay Thai<\/span> Jiu-Jitsu."
+ },
+ {
+  "id": "turn-50",
+  "speaker": "Louie",
+  "time": "13:08",
+  "html": "So both yes me too me too okay."
+ },
+ {
+  "id": "turn-51",
+  "speaker": "Maria",
+  "time": "13:14",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-52",
+  "speaker": "Louie",
+  "time": "13:15",
+  "html": "Yes exactly."
+ },
+ {
+  "id": "turn-53",
+  "chapterId": "chap-1334",
+  "chapterTitle": "Chapter V • Vietnam, Oxford & Immersion",
+  "speaker": "Maria",
+  "time": "13:34",
+  "html": "Oh Vietnam Vietnam we we would like to travel to travel I don't know where where but it's an <span class=\"vocab-mark\" data-vkey=\"destination\" onclick=\"inspectVocab('destination')\">destination<\/span> that we said that we would like to travel."
+ },
+ {
+  "id": "turn-54",
+  "speaker": "Louie",
+  "time": "13:54",
+  "html": "And Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> I'll put it I'll put it in the chat now Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> is the place to go with a family Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> there we go so Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> is the perfect place to take a family the food the beaches the the little sorry the little town it's very <span class=\"vocab-mark\" data-vkey=\"affordable\" onclick=\"inspectVocab('affordable')\">affordable<\/span> as well and the it's very beautiful and it has everything for the family Lots of things. It's the."
+ },
+ {
+  "id": "turn-55",
+  "speaker": "Maria",
+  "time": "14:27",
+  "html": "It's the name of a town?"
+ },
+ {
+  "id": "turn-56",
+  "speaker": "Louie",
+  "time": "14:29",
+  "html": "Yes, the name of the town is Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span>, and it's in this, in the district. You may have heard of it, of Da Nang."
+ },
+ {
+  "id": "turn-57",
+  "speaker": "Maria",
+  "time": "14:40",
+  "html": "Ah, thank you <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Ah, thank you' as 'Amen, thank you'\">✨ Fixed: \"Ah, thank you\" <span class=\"text-stone-400\">(note-taker wrote: \"Amen, thank you\")<\/span><\/span>, thank you. Oh."
+ },
+ {
+  "id": "turn-58",
+  "speaker": "Louie",
+  "time": "14:42",
+  "html": "You're welcome, you're welcome. I've lived in Vietnam now for three years. Three years. Ah."
+ },
+ {
+  "id": "turn-59",
+  "speaker": "Maria",
+  "time": "14:48",
+  "html": "But where are you from?"
+ },
+ {
+  "id": "turn-60",
+  "speaker": "Louie",
+  "time": "14:51",
+  "html": "I'm from Oxford, England."
+ },
+ {
+  "id": "turn-61",
+  "speaker": "Maria",
+  "time": "14:53",
+  "html": "Oh, it's better there."
+ },
+ {
+  "id": "turn-62",
+  "speaker": "Louie",
+  "time": "14:59",
+  "html": "No, no, no. So I, before Oxford, sorry, before COVID, I had a construction company in England. I used to build <span class=\"vocab-mark\" data-vkey=\"rebuild\" onclick=\"inspectVocab('rebuild')\">rebuild<\/span> town centers. I used to rebuild the town center of Oxford. I, but I do <span class=\"vocab-mark\" data-vkey=\"historic-buildings\" onclick=\"inspectVocab('historic-buildings')\">historic buildings<\/span>. So very old buildings, they're 600 years old. When COVID came along, I moved to the Caribbean. So I moved to the Caribbean where I actually live. So I live in the Caribbean and I help build a massive <span class=\"vocab-mark\" data-vkey=\"resort\" onclick=\"inspectVocab('resort')\">resort<\/span>, <span class=\"vocab-mark\" data-vkey=\"huge\" onclick=\"inspectVocab('huge')\">huge<\/span>, huge resort. It took many years. As the project was coming down, I've moved to Vietnam. And now I'm studying Vietnamese. I'm at university in Hanoi, learning Vietnamese, because I will do construction work and historical work here because the economy. The same work. Yes, because the economy, the economy here is <span class=\"vocab-mark\" data-vkey=\"exploding\" onclick=\"inspectVocab('exploding')\">exploding<\/span>."
+ },
+ {
+  "id": "turn-63",
+  "speaker": "Maria",
+  "time": "16:08",
+  "html": "Exactly. Yes."
+ },
+ {
+  "id": "turn-64",
+  "speaker": "Louie",
+  "time": "16:10",
+  "html": "Yes. It's true."
+ },
+ {
+  "id": "turn-65",
+  "speaker": "Maria",
+  "time": "16:11",
+  "html": "Yes, exactly. Yeah."
+ },
+ {
+  "id": "turn-66",
+  "speaker": "Louie",
+  "time": "16:13",
+  "html": "So that's why. So I still live in England. I still live in the Caribbean. But right now I'm here. Teach properly and also study nine hours a day also."
+ },
+ {
+  "id": "turn-67",
+  "speaker": "Maria",
+  "time": "16:26",
+  "html": "You understand that it's not easy to learn new language."
+ },
+ {
+  "id": "turn-68",
+  "speaker": "Louie",
+  "time": "16:32",
+  "html": "I understand, I understand, yes, yes. But it's good to, to <span class=\"vocab-mark\" data-vkey=\"practise\" onclick=\"inspectVocab('practise')\">practice<\/span> the conversation. Exactly."
+ },
+ {
+  "id": "turn-69",
+  "speaker": "Maria",
+  "time": "16:42",
+  "html": "Yes. For example, for me, I now when it's easier to speak Swedish, I don't have problem but I believe that it is very important that people can speak better language that for country they live."
+ },
+ {
+  "id": "turn-70",
+  "speaker": "Louie",
+  "time": "17:07",
+  "html": "From."
+ },
+ {
+  "id": "turn-71",
+  "speaker": "Maria",
+  "time": "17:07",
+  "html": "Country I can't speak Swedish because I live here I hear every day Swedish I must speak Swedish So English is <span class=\"vocab-mark\" data-vkey=\"international-language\" onclick=\"inspectVocab('international-language')\">international language<\/span>, but I don't need every day. So it's more difficult."
+ },
+ {
+  "id": "turn-72",
+  "speaker": "Louie",
+  "time": "17:24",
+  "html": "So, yes, you're <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span>. You're immersed in Swedish. You live there. You work in Swedish. You're immersed. And so it's easier. Immersed. It means to be inside. So to be inside. Okay, so imagine a swimming pool, a swimming pool. If you're in the water, you're immersed. Immersed in water. Yes, I'll tell you. <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">Absolutely<\/span>, absolutely. Here we go, chat. Immersed. Let me just double check if I'm spelling it right. Immersed. Yeah, perfect. Immersed. Immersed in culture. Immersed in languages."
+ },
+ {
+  "id": "turn-73",
+  "speaker": "Maria",
+  "time": "18:18",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-74",
+  "speaker": "Louie",
+  "time": "18:21",
+  "html": "Yes, I, um, I didn't even learn Vietnamese before. I thought, no, I will come here and be <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span> in the culture, immersed in the language. Okay."
+ },
+ {
+  "id": "turn-75",
+  "speaker": "Maria",
+  "time": "18:35",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-76",
+  "speaker": "Louie",
+  "time": "18:36",
+  "html": "Yes. And, um, and so how many languages, languages does your, do your children speak? How many languages?"
+ },
+ {
+  "id": "turn-77",
+  "speaker": "Maria",
+  "time": "18:46",
+  "html": "Both. Greek, Swedish, English, and my else."
+ },
+ {
+  "id": "turn-78",
+  "speaker": "Louie",
+  "time": "18:58",
+  "html": "Elvis. Elvis. Elvis."
+ },
+ {
+  "id": "turn-79",
+  "speaker": "Maria",
+  "time": "19:02",
+  "html": "Elvis. Good."
+ },
+ {
+  "id": "turn-80",
+  "speaker": "Louie",
+  "time": "19:05",
+  "html": "Elvis."
+ },
+ {
+  "id": "turn-81",
+  "speaker": "Maria",
+  "time": "19:07",
+  "html": "Spanish also. Oh."
+ },
+ {
+  "id": "turn-82",
+  "speaker": "Louie",
+  "time": "19:09",
+  "html": "Wow. Wow. It's."
+ },
+ {
+  "id": "turn-83",
+  "speaker": "Maria",
+  "time": "19:12",
+  "html": "They have in the school. But he can he can."
+ },
+ {
+  "id": "turn-84",
+  "speaker": "Louie",
+  "time": "19:22",
+  "html": "Oh, very nice, very nice. Very good."
+ },
+ {
+  "id": "turn-85",
+  "speaker": "Maria",
+  "time": "19:24",
+  "html": "Not like English or Swedish, but very good."
+ },
+ {
+  "id": "turn-86",
+  "speaker": "Louie",
+  "time": "19:29",
+  "html": "Very good. So."
+ },
+ {
+  "id": "turn-87",
+  "speaker": "Maria",
+  "time": "19:32",
+  "html": "So I must I must English also."
+ },
+ {
+  "id": "turn-88",
+  "chapterId": "chap-1937",
+  "chapterTitle": "Chapter VI • Series, Flashcards & Spaced Repetition",
+  "speaker": "Louie",
+  "time": "19:37",
+  "html": "And so do you watch any English TV shows at all?"
+ },
+ {
+  "id": "turn-89",
+  "speaker": "Maria",
+  "time": "19:44",
+  "html": "Sometimes, but I decided also this, that I must see some only in English."
+ },
+ {
+  "id": "turn-90",
+  "speaker": "Louie",
+  "time": "19:55",
+  "html": "Yes. I."
+ },
+ {
+  "id": "turn-91",
+  "speaker": "Maria",
+  "time": "19:57",
+  "html": "Think that maybe if they're friends, because I know this, Siri, Siri, Siri."
+ },
+ {
+  "id": "turn-92",
+  "speaker": "Louie",
+  "time": "20:05",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"series\" onclick=\"inspectVocab('series')\">Series<\/span>, yes, the series. Maybe."
+ },
+ {
+  "id": "turn-93",
+  "speaker": "Maria",
+  "time": "20:08",
+  "html": "But if you have something to <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span>, if you have something to recommend."
+ },
+ {
+  "id": "turn-94",
+  "speaker": "Louie",
+  "time": "20:17",
+  "html": "Exactly. If you have something to <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span>, you're correct. Yes. To recommend."
+ },
+ {
+  "id": "turn-95",
+  "speaker": "Maria",
+  "time": "20:22",
+  "html": "Me, <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">absolutely<\/span>, I can do it."
+ },
+ {
+  "id": "turn-96",
+  "speaker": "Louie",
+  "time": "20:25",
+  "html": "Friends is a good place to start because it's good. Friends is good. I think Phoebe, Rachel, Ross and Joey, Chandler, that's it. They're actually funny. So if you like Friends, I would say continue because you're going to enjoy watching it. If you enjoy Friends, I <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span> that. However, I do recommend <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcards<\/span>. Flashcards. Flashcards. Here we go. Flashcards. There we go. And flashcards are what you can look at. Oh, the word <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span>. Okay. But there is a, you can get an app on your phone. It's free. And you can look at flashcards while you're, while you're at work, while you're waiting. You can just see if you remember. And."
+ },
+ {
+  "id": "turn-97",
+  "speaker": "Maria",
+  "time": "21:27",
+  "html": "What's the name of the app?"
+ },
+ {
+  "id": "turn-98",
+  "speaker": "Louie",
+  "time": "21:30",
+  "html": "I'm <span class=\"vocab-mark\" data-vkey=\"glad-you-asked\" onclick=\"inspectVocab('glad-you-asked')\">glad you asked<\/span>. It's called Anki. Anki."
+ },
+ {
+  "id": "turn-99",
+  "speaker": "Maria",
+  "time": "21:38",
+  "html": "Anki is the app?"
+ },
+ {
+  "id": "turn-100",
+  "speaker": "Louie",
+  "time": "21:39",
+  "html": "Yes, Anki is the app and it's very good. It's very good. There's other apps as well. But what's good is it remembers. It remembers if you got it right. If you got it wrong. And it remembers when. When you got it right. When you got it wrong. So it will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you. It will remind you. It's."
+ },
+ {
+  "id": "turn-101",
+  "speaker": "Louie",
+  "time": "22:08",
+  "html": "Good. Yes. So for example, for example, if you get it wrong, it will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you tomorrow. It will test you again tomorrow with the <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">flashcard<\/span>. But if you get it right, it will remind you in three days. And then if you get it right in three days time, it will remind you in one week. And so on. But it's free."
+ },
+ {
+  "id": "turn-102",
+  "speaker": "Maria",
+  "time": "22:37",
+  "html": "I don't need to pay. Well."
+ },
+ {
+  "id": "turn-103",
+  "speaker": "Louie",
+  "time": "22:40",
+  "html": "Do you have an iPhone or an Android? IPhone. Okay, on iPhone you have to pay, but there's alternatives. Okay, I'll just check which one. Three alternative. For Anki, on iPhone."
+ },
+ {
+  "id": "turn-104",
+  "speaker": "Maria",
+  "time": "22:56",
+  "html": "Anki and <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the Siri, the Siri."
+ },
+ {
+  "id": "turn-105",
+  "speaker": "Louie",
+  "time": "23:00",
+  "html": "Yeah, Anki is the, um, the name. Yes, it's the app. But because of, um, how the iPhone works, oh, here we go. I will give you the link."
+ },
+ {
+  "id": "turn-106",
+  "speaker": "Maria",
+  "time": "23:13",
+  "html": "Okay. And <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the Siri. It is good for."
+ },
+ {
+  "id": "turn-107",
+  "speaker": "Louie",
+  "time": "23:18",
+  "html": "Yeah, <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the name of the card. Of a card. Ah, so."
+ },
+ {
+  "id": "turn-108",
+  "speaker": "Maria",
+  "time": "23:25",
+  "html": "It's like a play."
+ },
+ {
+  "id": "turn-109",
+  "speaker": "Louie",
+  "time": "23:27",
+  "html": "No, I'll show you. I'll show you what it looks like. Okay, because I have it here. I have it. Here. It."
+ },
+ {
+  "id": "turn-110",
+  "speaker": "Maria",
+  "time": "23:37",
+  "html": "It will help me with my English?"
+ },
+ {
+  "id": "turn-111",
+  "speaker": "Louie",
+  "time": "23:41",
+  "html": "Yes, yes. To improve your English."
+ },
+ {
+  "id": "turn-112",
+  "speaker": "Louie",
+  "time": "23:43",
+  "html": "Yes, yes. I'll put it in the chat. Okay."
+ },
+ {
+  "id": "turn-113",
+  "speaker": "Maria",
+  "time": "23:48",
+  "html": "So maybe I book a lesson <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'book a lesson' as 'book Lation'\">✨ Fixed: \"book a lesson\" <span class=\"text-stone-400\">(note-taker wrote: \"book Lation\")<\/span><\/span> tomorrow, for tomorrow, if Yeah."
+ },
+ {
+  "id": "turn-114",
+  "speaker": "Louie",
+  "time": "23:54",
+  "html": "No problem at all. <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">Absolutely<\/span> no problem. Alternatives for Anki. I think it's called Flashy. Yes, here we go. Okay. There we go. And it helps you remember because it says, oh, you got it wrong. We will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you tomorrow. But if you get it right, oh, remind you in 3 days. I have words or phrases that I have that it will test me next year. Because I know it so well, it will test me next year. Okay."
+ },
+ {
+  "id": "turn-115",
+  "speaker": "Maria",
+  "time": "24:37",
+  "html": "It's very <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">useful<\/span>."
+ },
+ {
+  "id": "turn-116",
+  "speaker": "Louie",
+  "time": "24:39",
+  "html": "It's called interval. Okay. Interval. <span class=\"vocab-mark\" data-vkey=\"interval-learning\" onclick=\"inspectVocab('interval-learning')\">Interval learning<\/span>. It's the best. It's the best. Okay."
+ },
+ {
+  "id": "turn-117",
+  "speaker": "Maria",
+  "time": "24:48",
+  "html": "Yes. Thank you very much. It's two difference. It's two difference. Anki and Flash."
+ },
+ {
+  "id": "turn-118",
+  "speaker": "Louie",
+  "time": "24:55",
+  "html": "Yes, Anki is the name of the technique, but Flashy is free on iPhone. It's free on iPhone. Yeah. Thank you."
+ },
+ {
+  "id": "turn-119",
+  "speaker": "Maria",
+  "time": "25:04",
+  "html": "Thank you very much. Thank you. I believe we'll see you tomorrow or the day after."
+ },
+ {
+  "id": "turn-120",
+  "speaker": "Louie",
+  "time": "25:11",
+  "html": "Yes, <span class=\"vocab-mark\" data-vkey=\"at-your-convenience\" onclick=\"inspectVocab('at-your-convenience')\">at your convenience<\/span>. At your convenience. Yes, thank you."
+ },
+ {
+  "id": "turn-121",
+  "speaker": "Maria",
+  "time": "25:14",
+  "html": "Thank you very much. Bye-bye. Goodbye."
+ }
+];
+
+    const STUDENT_STRENGTHS = [
+ {
+  "time": "02:34",
+  "phrase": "\"I decide… I decided to improve my English.\"",
+  "note": "You corrected yourself into the past simple, mid-sentence. That's exactly the habit we want!"
+ },
+ {
+  "time": "02:34",
+  "phrase": "\"English I like. Swedish I don't like, but I need.\"",
+  "note": "Short, strong and full of personality. A great way to make a point."
+ },
+ {
+  "time": "02:34",
+  "phrase": "\"I understood 80% … but I didn't speak. So I decided: I must begin.\"",
+  "note": "You told a real story in the past (understood, didn't speak, decided). That's the hardest skill!"
+ },
+ {
+  "time": "12:55",
+  "phrase": "\"Both has… both have.\"",
+  "note": "Another self-correction: 'both' goes with 'have'. Well spotted."
+ },
+ {
+  "time": "20:08",
+  "phrase": "\"If you have something to recommend…\"",
+  "note": "A perfect, polite sentence. Louie even said: 'You're correct!'"
+ },
+ {
+  "time": "21:27",
+  "phrase": "\"What's the name of the app?\"",
+  "note": "A perfect question with the right word order. More of these, please!"
+ }
+];
+
+    const GENTLE_POLISHES = [
+ {
+  "time": "02:34",
+  "topic": "Life until now: present perfect + for",
+  "said": "The last 15 years I live in Sweden.",
+  "natural": "I have lived in Sweden for 15 years.",
+  "why": "Past until now → have + past participle + for. Swedish works the same way: 'Jag har bott här i 15 år.'"
+ },
+ {
+  "time": "02:34",
+  "topic": "The past of 'must'",
+  "said": "So we must speak English.",
+  "natural": "So we had to speak English.",
+  "why": "'Must' has no past form, so we use 'had to'."
+ },
+ {
+  "time": "11:53",
+  "topic": "Question word order",
+  "said": "Mama, why you cannot speak English?",
+  "natural": "Mama, why can't you speak English?",
+  "why": "In questions the verb comes before the subject, just like Swedish: 'Varför kan du inte…?'"
+ },
+ {
+  "time": "14:53",
+  "topic": "Yes/no questions",
+  "said": "Oh, it's better there?",
+  "natural": "Oh, is it better there?",
+  "why": "Swap 'it' and 'is' to make a question."
+ },
+ {
+  "time": "00:17",
+  "topic": "Work vs job",
+  "said": "I had a lot of job. I am economist.",
+  "natural": "I had a lot of work. I'm an economist.",
+  "why": "'Work' is uncountable (a lot of work). Jobs need a/an: an economist."
+ },
+ {
+  "time": "04:36",
+  "topic": "Future in the past",
+  "said": "I was sure that I will be tired.",
+  "natural": "I was sure I would be tired.",
+  "why": "After a past verb (was sure), 'will' becomes 'would'."
+ },
+ {
+  "time": "02:34",
+  "topic": "Inviting people home",
+  "said": "I had some friends at the home.",
+  "natural": "I had some friends over.",
+  "why": "'To have friends over' means to invite them to your home."
+ },
+ {
+  "time": "12:30",
+  "topic": "Talking about your children",
+  "said": "My little… my big…",
+  "natural": "My youngest… my oldest (eldest)…",
+  "why": "For age we use youngest / oldest, not little / big."
+ },
+ {
+  "time": "19:44",
+  "topic": "Watch, not see",
+  "said": "I must see some only in English.",
+  "natural": "I want to watch some series only in English.",
+  "why": "We watch TV, films and series."
+ },
+ {
+  "time": "16:26",
+  "topic": "Articles: a / an",
+  "said": "It's not easy to learn new language. It's an destination.",
+  "natural": "It's not easy to learn a new language. It's a destination.",
+  "why": "One countable thing needs a/an. 'An' only goes before a vowel sound."
+ },
+ {
+  "time": "17:07",
+  "topic": "Don't forget 'it'",
+  "said": "English is international language, but I don't need every day.",
+  "natural": "English is an international language, but I don't need it every day.",
+  "why": "'Need' needs an object: need IT."
+ },
+ {
+  "time": "24:48",
+  "topic": "Different things",
+  "said": "It's two difference. Anki and Flash.",
+  "natural": "They're two different apps: Anki and Flashy.",
+  "why": "'Different' is the adjective; two things → 'they are'."
+ }
+];
+
+    const ASR_FIXES = [
+ {
+  "time": "00:17",
+  "speaker": "Maria",
+  "wrong": "Mucho que I am",
+  "right": "Not much… I am",
+  "note": "The note-taker turned the start of your answer into Spanish!"
+ },
+ {
+  "time": "01:15",
+  "speaker": "Louie",
+  "wrong": "Do you have a trans,",
+  "right": "Do you have a… (I can hear something)",
+  "note": "Louie stopped mid-word because of background noise."
+ },
+ {
+  "time": "08:02",
+  "speaker": "Maria",
+  "wrong": "Next relation, next relation",
+  "right": "Next lesson, next lesson",
+  "note": "You said 'lesson'. The note-taker heard 'relation'."
+ },
+ {
+  "time": "13:54",
+  "speaker": "Louie",
+  "wrong": "Hoyan",
+  "right": "Hoi An",
+  "note": "The note-taker heard the Vietnamese town 'Hoi An' as 'Hoyan'."
+ },
+ {
+  "time": "14:40",
+  "speaker": "Maria",
+  "wrong": "Amen, thank you",
+  "right": "Ah, thank you",
+  "note": "You said 'Ah', not 'Amen'! 😄"
+ },
+ {
+  "time": "23:48",
+  "speaker": "Maria",
+  "wrong": "book Lation",
+  "right": "book a lesson",
+  "note": "Another 'lesson' the note-taker misheard, this time as 'Lation'."
+ }
+];
+
+    const CULTURAL_PLACES = [
+ {
+  "meta": "13:34 – 14:42",
+  "badge": "Family Travel",
+  "title": "1. Hoi An, Vietnam",
+  "desc": "An old trading town near Da Nang in central Vietnam: lanterns at night, tailors, amazing food and beaches nearby. Louie says it's the perfect family destination, and very affordable.",
+  "quote": "\"Hoi An is the perfect place to take a family: the food, the beaches, the little town.\"",
+  "tags": [
+   "destination",
+   "affordable"
+  ]
+ },
+ {
+  "meta": "16:42 – 18:35",
+  "badge": "Living Between Languages",
+  "title": "2. Greek, Swedish… and English",
+  "desc": "Swedish is easy to practise because you're immersed in it every day. English needs a plan, because nobody around you speaks it. Your children speak four languages!",
+  "quote": "\"You're immersed in Swedish. You live there. You work in Swedish.\"",
+  "tags": [
+   "immersed",
+   "international-language"
+  ]
+ },
+ {
+  "meta": "19:37 – 20:25",
+  "badge": "Series",
+  "title": "3. Friends (the TV series)",
+  "desc": "Phoebe, Rachel, Ross, Joey, Chandler and Monica: short, funny episodes full of everyday English. Watch one a day with English subtitles.",
+  "quote": "\"Friends is a good place to start… if you enjoy Friends, I recommend that.\"",
+  "tags": [
+   "series",
+   "recommend"
+  ]
+ },
+ {
+  "meta": "20:25 – 25:04",
+  "badge": "Study Method",
+  "title": "4. Flashcards & Spaced Repetition",
+  "desc": "Wrong answer → the app asks again tomorrow. Right → in 3 days, then a week, then later. Anki is the classic (paid on iPhone); Louie will send a free iPhone alternative.",
+  "quote": "\"It remembers if you got it right… so it will remind you.\"",
+  "tags": [
+   "flashcards",
+   "interval-learning"
+  ]
+ }
+];
+
+    const FLASHCARD_KEYS = ['immersed','destination','affordable','series','recommend','flashcards','remind','youngest','oldest','motivation','economist','wrap-up'].filter(k => VOCAB_DB[k]);
+    const QUIZ_QUESTIONS = [
+ {
+  "q": "1. \"How long have you lived in Sweden?\" — \"I ______ in Sweden for 15 years.\"",
+  "options": [
+   "have lived",
+   "live",
+   "am living"
+  ],
+  "correct": 0,
+  "explain": "Past until now → present perfect + for."
+ },
+ {
+  "q": "2. At the dinner nobody spoke the same language, so we ______ speak English.",
+  "options": [
+   "had to",
+   "must",
+   "have"
+  ],
+  "correct": 0,
+  "explain": "The past of must = had to."
+ },
+ {
+  "q": "3. Your son asks: \"Mama, why ______ speak English?\"",
+  "options": [
+   "can't you",
+   "you can't",
+   "you cannot"
+  ],
+  "correct": 0,
+  "explain": "Question: verb before subject."
+ },
+ {
+  "q": "4. December is busy. I have a lot of ______.",
+  "options": [
+   "work",
+   "job",
+   "jobs"
+  ],
+  "correct": 0,
+  "explain": "Work is uncountable."
+ },
+ {
+  "q": "5. I'm ______ economist.",
+  "options": [
+   "an",
+   "a",
+   "—"
+  ],
+  "correct": 0,
+  "explain": "an + vowel sound."
+ },
+ {
+  "q": "6. My ______ is 9 and my oldest is 15.",
+  "options": [
+   "youngest",
+   "littlest",
+   "smallest"
+  ],
+  "correct": 0,
+  "explain": "Age: youngest / oldest."
+ },
+ {
+  "q": "7. Friends is a famous TV ______.",
+  "options": [
+   "series",
+   "Siri",
+   "serious"
+  ],
+  "correct": 0,
+  "explain": "series /ˈsɪə.riːz/. Siri is on your iPhone!"
+ },
+ {
+  "q": "8. You live in Sweden, so you're ______ in Swedish every day.",
+  "options": [
+   "immersed",
+   "exploding",
+   "affordable"
+  ],
+  "correct": 0,
+  "explain": "Immersed = completely inside a language."
+ },
+ {
+  "q": "9. Hoi An is not expensive. It's very ______.",
+  "options": [
+   "affordable",
+   "huge",
+   "useful"
+  ],
+  "correct": 0,
+  "explain": "Affordable = you have enough money for it."
+ },
+ {
+  "q": "10. Book your next lesson ______: whenever is good for you.",
+  "options": [
+   "at your convenience",
+   "in the background",
+   "to be honest"
+  ],
+  "correct": 0,
+  "explain": "At your convenience = whenever it suits you."
+ }
+];
+
+    // =========================================================================
+    // CORE APPLICATION ENGINE (DO NOT REMOVE)
+    // =========================================================================
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let quizAnswered = new Set();
+    let speechRate = 1.0;
+
+    function initHeaderAndHero() {
+      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
+      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
+      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
+      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • Conversation & Vocabulary`;
+      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
+      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
+      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
+      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
+      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
+      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Flagged`;
+      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+
+      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
+      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
+        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
+          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderTranscript() {
+      const container = document.getElementById('transcript-stream-container');
+      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
+      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+
+      let html = '';
+      TRANSCRIPT_TURNS.forEach(turn => {
+        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
+          html += `
+            <div id="${turn.chapterId}" class="pt-3 pb-1">
+              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
+                <span>${turn.chapterTitle}</span>
+              </div>
+            </div>
+          `;
+        }
+        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
+        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
+        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
+
+        const isStudent = turn.speaker !== 'Louie';
+        const cardStyle = isStudent
+          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
+          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
+        const badgeStyle = isStudent
+          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
+          : 'bg-sage-100 text-sage-800 border-sage-200';
+
+        html += `
+          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${isStudent ? '🌸 ' + turn.speaker : '🍂 Louie'}
+                </span>
+                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
+              </div>
+              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      if (typeof tippy === 'function') initVocabTooltips();
+    }
+
+    function initVocabTooltips() {
+      document.querySelectorAll('.vocab-mark').forEach(el => {
+        const key = el.getAttribute('data-vkey');
+        const item = VOCAB_DB[key];
+        if (!item) return;
+        if (el._tippy) el._tippy.destroy();
+        tippy(el, {
+          theme: 'autumn-sanctuary',
+          allowHTML: true,
+          interactive: true,
+          animation: 'shift-away',
+          maxWidth: 320,
+          content: `
+            <div class="p-2.5 space-y-2 text-left">
+              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
+                <div>
+                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
+                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
+                </div>
+              </div>
+              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
+              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
+                <span class="text-sage-800 font-semibold">${item.l1 || item.es || ''}</span>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
+              </div>
+            </div>
+          `
+        });
+      });
+    }
+
+    function inspectVocab(key) {
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
+      document.getElementById('insp-word').textContent = item.word;
+      document.getElementById('insp-ipa').textContent = item.ipa;
+      document.getElementById('insp-pos').textContent = item.pos;
+      document.getElementById('insp-level').textContent = item.level;
+      document.getElementById('insp-def').textContent = item.def;
+      document.getElementById('insp-quote').textContent = item.quote;
+      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
+      document.getElementById('insp-l1').textContent = item.l1 || item.es || '';
+      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-cards-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
+
+      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
+        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+        if (search) {
+          const hay = `${item.word} ${item.def} ${item.l1 || item.es || ''} ${item.time}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      grid.innerHTML = entries.map(([key, item]) => `
+        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
+                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
+              </div>
+              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
+                🕒 ${item.time} ↗
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
+                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
+              </div>
+              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
+            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
+          </div>
+          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
+            <span class="text-sage-800 font-medium">${item.l1 || item.es || ''}</span>
+            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
+          </div>
+        </div>
+      `).join('');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function jumpToTranscriptTurn(turnId, vocabKey) {
+      switchTab('transcript');
+      setTimeout(() => {
+        if (vocabKey) inspectVocab(vocabKey);
+        const el = document.getElementById(turnId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('turn-highlight-flash');
+          void el.offsetWidth;
+          el.classList.add('turn-highlight-flash');
+        }
+      }, 100);
+    }
+
+    function renderFixesAndPlaces() {
+      document.getElementById('student-strengths-grid').innerHTML = STUDENT_STRENGTHS.map(s => `
+        <div class="p-3 rounded-xl bg-white/90 border border-sage-200">
+          <span class="font-mono text-[11px] text-sage-700">${s.time}</span>
+          <div class="font-bold text-slatewarm-900 mt-0.5">${s.phrase}</div>
+          <p class="text-stone-600 mt-0.5">${s.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('gentle-polishes-grid').innerHTML = GENTLE_POLISHES.map(p => `
+        <div class="sanctuary-subcard rounded-2xl p-5 space-y-2.5 border-l-4 border-l-sage-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-sage-800">${p.topic}</span>
+            <span class="px-2 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600">🕒 ${p.time}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600">
+            <span class="font-semibold text-autumn-800">In the moment:</span> "${p.said}"
+          </div>
+          <div class="p-2.5 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
+            <div><span class="font-semibold text-sage-800">Natural Polish:</span> <strong>"${p.natural}"</strong></div>
+            <button onclick="speakWord('${p.natural.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-white text-sage-700">🔊</button>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">${p.why}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('asr-fixes-grid').innerHTML = ASR_FIXES.map(f => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2 border-t-2 border-t-autumn-400">
+          <div class="flex items-center justify-between text-[11px] font-mono text-stone-500">
+            <span>${f.speaker}</span><span>🕒 ${f.time}</span>
+          </div>
+          <div class="text-xs line-through text-stone-400">Note-taker wrote: "${f.wrong}"</div>
+          <div class="text-sm font-serif font-bold text-sage-800">Actually said: "${f.right}"</div>
+          <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('cultural-places-grid').innerHTML = CULTURAL_PLACES.map(c => `
+        <div class="sanctuary-subcard rounded-2xl p-6 space-y-3 border-l-4 border-l-autumn-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-autumn-700 font-semibold">${c.meta}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium">${c.badge}</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-slatewarm-900">${c.title}</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
+          <div class="p-3.5 rounded-xl bg-parchment-50 border border-parchment-200 text-xs italic text-stone-700">${c.quote}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderFlashcard() {
+      const key = FLASHCARD_KEYS[currentCardIndex];
+      const item = VOCAB_DB[key];
+      if (!item) return;
+      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
+      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
+      document.getElementById('fc-front-title').textContent = item.word;
+      const subEl = document.getElementById('fc-sub');
+      const backEl = document.getElementById('fc-back-details');
+      if (!isCardFlipped) {
+        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
+        backEl.classList.add('hidden');
+      } else {
+        subEl.textContent = item.def;
+        document.getElementById('fc-quote').textContent = item.quote;
+        document.getElementById('fc-l1').textContent = item.l1 || item.es || '';
+        backEl.classList.remove('hidden');
+      }
+    }
+    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
+    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
+    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
+
+    function renderQuiz() {
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
+        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
+          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
+          <div class="flex flex-wrap gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
+            `).join('')}
+          </div>
+          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const q = QUIZ_QUESTIONS[qIdx];
+      const expEl = document.getElementById(`qexp-${qIdx}`);
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
+        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
+        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
+      });
+      expEl.textContent = `✨ ${q.explain}`;
+      expEl.classList.remove('hidden');
+      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
+        quizAnswered.add(qIdx);
+        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
+        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
+        }
+      });
+    }
+
+    function filterTranscript() { renderTranscript(); }
+    function scrollToChapter(chapId) {
+      document.getElementById('speaker-filter').value = 'all';
+      document.getElementById('transcript-search').value = '';
+      renderTranscript();
+      const el = document.getElementById(chapId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let highlightsOn = true;
+    function toggleVocabHighlights() {
+      highlightsOn = !highlightsOn;
+      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
+      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
+    }
+
+    let asrBadgesOn = true;
+    function toggleAsrBadges() {
+      asrBadgesOn = !asrBadgesOn;
+      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
+      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
+    }
+
+    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
+    function setVoiceRate(rate) { speechRate = rate; }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = speechRate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakPlainTurn(turnId) {
+      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
+      if (!turn) return;
+      const temp = document.createElement('div');
+      temp.innerHTML = turn.html;
+      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
+      speakWord(temp.textContent || '');
+    }
+
+    // Web Audio API Soundscape Engine
+    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
+    function buildNoiseBuffer(ctx) {
+      const bufferSize = ctx.sampleRate * 4;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function toggleSoundscape() {
+      const label = document.getElementById('soundscape-label');
+      if (!soundscapePlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buildNoiseBuffer(audioCtx);
+        noiseSource.loop = true;
+        currentFilter = audioCtx.createBiquadFilter();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
+        noiseSource.connect(currentFilter);
+        currentFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        noiseSource.start();
+        audioCtx._activeSource = noiseSource;
+        soundscapePlaying = true;
+        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
+        label.textContent = 'London Breeze: Playing';
+      } else {
+        if (lfoTimer) clearInterval(lfoTimer);
+        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
+        soundscapePlaying = false;
+        label.textContent = 'London Breeze Audio: Off';
+      }
+    }
+
+    function changeSoundscapePreset(preset) {
+      if (!currentFilter || !audioCtx) return;
+      if (lfoTimer) clearInterval(lfoTimer);
+      if (preset === 'breeze') {
+        currentFilter.type = 'bandpass';
+        currentFilter.frequency.value = 340;
+      } else if (preset === 'rain') {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 880;
+      } else {
+        currentFilter.type = 'lowpass';
+        currentFilter.frequency.value = 240;
+      }
+    }
+    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
+
+    // Canvas Autumn Leaves Engine
+    const canvas = document.getElementById('autumn-breeze-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let leaves = [], leafMode = 1, breezeTime = 0;
+    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    function rebuildLeaves() {
+      if (!canvas) return;
+      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
+      leaves = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
+        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
+        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+      }));
+    }
+    function cycleLeafBreeze() {
+      leafMode = (leafMode + 1) % 3;
+      const lbl = document.getElementById('leaves-label');
+      if (lbl) lbl.textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
+      rebuildLeaves();
+    }
+    function animateLeaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (leafMode !== 0) {
+        breezeTime += 0.01;
+        leaves.forEach(l => {
+          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
+          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
+          if (l.x > canvas.width + 20) l.x = -20;
+          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
+          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        });
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    function safeRender(name, fn) { try { fn(); } catch (err) { console.error('Error rendering ' + name, err); } }
+    window.addEventListener('DOMContentLoaded', () => {
+      safeRender('Header', initHeaderAndHero);
+      safeRender('Transcript', renderTranscript);
+      safeRender('Vocabulary', renderVocabGrid);
+      safeRender('Fixes & Places', renderFixesAndPlaces);
+      safeRender('Flashcards', renderFlashcard);
+      safeRender('Quiz', renderQuiz);
+      safeRender('Spotlight', () => { if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey); });
+      safeRender('Leaves', () => { rebuildLeaves(); animateLeaves(); });
+      safeRender('Icons', () => { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); });
+    });
+  </script>
 </body>
 </html>
