@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec">
+<meta name="robots" content="noindex">
+<meta name="description" content="Maria's daily English practice: build sentences, new words and grammar.">
+<title>English with Maria</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23245c46'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23f7f3ec' font-family='Georgia' font-weight='bold'>M</text></svg>">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card: #ffffff;
+    --ink: #1c2420;
+    --muted: #5f6b65;
+    --line: #e6dfd2;
+    --green: #245c46;
+    --green-soft: #e4f1ea;
+    --green-line: #9cc8b2;
+    --red: #b4472f;
+    --red-soft: #fbebe5;
+    --red-line: #eab3a3;
+    --amber: #a86a12;
+    --amber-soft: #fdf3dc;
+    --shadow: 0 1px 2px rgba(28,36,32,.05), 0 12px 32px -16px rgba(28,36,32,.18);
+    --radius: 20px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; min-height: 100dvh; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; border-radius: 12px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 18px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .hidden { display: none !important; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: left; }
+  .logo { width: 40px; height: 40px; border-radius: 13px; background: var(--green); color: var(--bg); display: grid; place-items: center; font: 700 22px var(--serif); }
+  .brand h1 { margin: 0; font: 700 21px/1.1 var(--serif); letter-spacing: -.2px; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+
+  /* Home */
+  .hello { font: 700 30px/1.15 var(--serif); margin: 6px 0 6px; letter-spacing: -.4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 15px; line-height: 1.5; }
+  .start { width: 100%; border: 0; border-radius: 18px; padding: 18px; background: var(--green); color: #fff; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 #173f30; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .08s, box-shadow .08s; }
+  .start:active { transform: translateY(3px); box-shadow: 0 1px 0 #173f30; }
+  .section-title { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 26px 2px 10px; }
+  .modes { display: grid; gap: 10px; }
+  .mode { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); text-align: left; transition: transform .1s, border-color .15s; }
+  .mode:hover { border-color: #c9bfae; }
+  .mode:active { transform: scale(.99); }
+  .mode .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex: none; }
+  .mode b { display: block; font-size: 16px; }
+  .mode span.desc { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .mode .meter { margin-left: auto; text-align: right; font-size: 12px; font-weight: 800; color: var(--muted); flex: none; }
+  .bar { height: 5px; width: 54px; border-radius: 9px; background: var(--line); overflow: hidden; margin-top: 5px; }
+  .bar i { display: block; height: 100%; background: var(--green); border-radius: 9px; }
+  .mode.mistakes { border-color: var(--red-line); background: var(--red-soft); }
+  .foot { text-align: center; margin-top: 26px; font-size: 12px; color: var(--muted); }
+  .foot button { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 12px; }
+
+  /* Quiz */
+  .qhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .back { background: none; border: 0; padding: 6px 4px; font-weight: 700; color: var(--muted); font-size: 14px; }
+  .count { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .dots { display: flex; gap: 5px; margin-bottom: 16px; }
+  .dots i { flex: 1; height: 7px; border-radius: 9px; background: var(--line); transition: background .25s; }
+  .dots i.now { background: #b9b0a0; }
+  .dots i.ok { background: var(--green); }
+  .dots i.bad { background: var(--red); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px 20px; box-shadow: var(--shadow); animation: pop .22s ease both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 5px 10px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .listen { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 17px; display: grid; place-items: center; }
+  .sentence { font-size: 21px; line-height: 1.55; font-weight: 600; margin: 0; }
+  .blank { display: inline-block; min-width: 82px; border-bottom: 3px dashed #d9a441; color: #a07a2c; text-align: center; padding: 0 4px; }
+  .fill { display: inline-block; padding: 1px 8px; border-radius: 9px; background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); font-weight: 800; }
+  .verb-hint { color: var(--muted); font-weight: 600; font-size: 16px; }
+  mark.clue { background: linear-gradient(transparent 55%, #fbe3a6 55%); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+  .opts { display: grid; gap: 10px; margin-top: 16px; }
+  .opt { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 16px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); border-bottom-width: 4px; font-size: 17px; font-weight: 700; text-align: left; transition: transform .08s, border-color .15s, background .15s, opacity .15s; }
+  .opt:hover:not(:disabled) { border-color: #b9b0a0; }
+  .opt:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+  .opt .k { width: 28px; height: 28px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); flex: none; }
+  .opt .m { margin-left: auto; font-size: 20px; }
+  .opt.right { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); animation: shake .3s; }
+  .opt.dim { opacity: .45; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Typing (irregular verbs) */
+  .irr-base { font: 700 38px/1 var(--serif); margin: 4px 0 2px; }
+  .irr-cz { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 2px; }
+  .field input { width: 100%; padding: 15px 16px; font-size: 19px; font-weight: 700; border-radius: 16px; border: 1.5px solid var(--line); background: var(--bg); outline: none; }
+  .field input:focus { border-color: var(--green); background: #fff; }
+  .field input.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .field input.bad { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .check { margin-top: 6px; }
+
+  /* Feedback */
+  .fb { margin-top: 14px; border-radius: 22px; padding: 18px; border: 2px solid; animation: pop .22s ease both; }
+  .fb.ok { background: var(--green-soft); border-color: var(--green-line); }
+  .fb.bad { background: #fff; border-color: var(--red-line); }
+  .fb h3 { margin: 0 0 4px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .fb.ok h3 { color: var(--green); }
+  .fb.bad h3 { color: var(--red); }
+  .compare { display: grid; gap: 8px; margin: 12px 0; }
+  .compare div { display: flex; align-items: baseline; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 15px; }
+  .compare .you { background: var(--red-soft); }
+  .compare .you s { color: var(--red); font-weight: 800; text-decoration-thickness: 2px; }
+  .compare .right { background: var(--green-soft); }
+  .compare .right b { color: var(--green); }
+  .compare small { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); min-width: 74px; }
+  .explain { font-size: 15px; line-height: 1.55; margin: 10px 0 0; }
+  .explain + .explain { margin-top: 8px; }
+  .label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .formula { display: inline-block; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--amber-soft); color: #7a4d0c; font-weight: 700; font-size: 14px; }
+  .diff { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: .5px; }
+  .diff .x { background: #f6c9bc; color: var(--red); border-radius: 3px; }
+  .diff .y { background: #c7e5d5; color: var(--green); border-radius: 3px; }
+  .next { width: 100%; margin-top: 14px; border: 0; border-radius: 16px; padding: 15px; background: var(--ink); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 #000; transition: transform .08s, box-shadow .08s; }
+  .next:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+  .again-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; display: flex; gap: 6px; align-items: center; }
+  .keys { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; }
+  @media (hover: none) { .keys { display: none; } }
+
+  /* Results */
+  .result-hero { text-align: center; padding: 8px 0 4px; }
+  .big { font: 700 56px/1 var(--serif); color: var(--green); }
+  .result-hero h2 { font: 700 26px var(--serif); margin: 10px 0 4px; }
+  .result-hero p { color: var(--muted); margin: 0; }
+  .review { margin-top: 18px; display: grid; gap: 10px; }
+  .review .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+  .review .item s { color: var(--red); font-weight: 700; }
+  .review .item b { color: var(--green); }
+  .review .item p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .row { display: grid; gap: 10px; margin-top: 18px; }
+  .ghost { width: 100%; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px; font-weight: 800; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+  .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .6; } }
+  /* Daily review (Anki-style) */
+  .review-sub { text-align: center; font-size: 13px; color: var(--muted); margin: 8px 0 0; font-weight: 600; }
+  .mixed-btn { margin-top: 12px; }
+  .cal-card { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; box-shadow: var(--shadow); }
+  .cal-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 10px; }
+  .cal-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .cal { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+  .cal i, .cal-legend i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--line); }
+  .cal i.l1, .cal-legend i.l1 { background: #b9dcc9; } .cal i.l2, .cal-legend i.l2 { background: #5fa883; } .cal i.l3, .cal-legend i.l3 { background: var(--green); }
+  .cal i.today { outline: 2px solid #d9a441; outline-offset: 1px; }
+  .cal i.future { background: transparent; }
+  .cal-legend { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .cal-legend span:last-child { display: flex; gap: 3px; align-items: center; }
+  .cal-legend i { width: 11px; }
+  .grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .grades button { border: 0; border-radius: 14px; padding: 11px 6px 9px; font-weight: 800; font-size: 15px; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .grades button small { display: block; font-size: 11px; font-weight: 700; opacity: .9; margin-top: 2px; }
+  .grades .hard { background: #a86a12; } .grades .good { background: var(--green); } .grades .easy { background: #2f5d9e; }
+  .grade-q { font-size: 13px; color: var(--muted); margin: 12px 0 0; font-weight: 700; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<style>
+  /* Maria: word tiles, Greek prompts */
+  .gr-prompt { font-size: 19px; line-height: 1.45; font-weight: 600; margin: 0 0 14px; color: #1d4f91; }
+  .gr-line { color: #1d4f91 !important; font-weight: 600; }
+  .answer-line { min-height: 112px; align-content: flex-start; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; padding: 10px; border-radius: 16px; border: 2px dashed var(--line); background: var(--bg); margin-bottom: 14px; }
+  .line-ph { color: var(--muted); font-size: 14px; font-weight: 600; padding-left: 4px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tile { border: 1.5px solid var(--line); border-bottom-width: 3px; background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  button.tile:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 1.5px; }
+  .tile.used { opacity: .18; }
+  .tile.in { border-color: #c9bfae; }
+  .tile.good { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+  .tile.badw { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
+  .end { font-size: 20px; font-weight: 800; margin-left: -3px; }
+  .hint-x { font-size: 13px; color: var(--amber); font-weight: 700; margin: 12px 0 0; }
+  .build-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 16px; }
+  .build-btns .ghost { padding: 14px; }
+  .start:disabled { opacity: .45; box-shadow: none; }
+  .word-big { font: 700 34px/1.15 var(--serif); margin: 4px 0 4px; }
+  .word-big.gr { font-size: 28px; color: #1d4f91; }
+  .word-sub { color: var(--muted); font-size: 14px; margin: 0; font-weight: 600; }
+  .say-row { margin-top: 10px; }
+  .say-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 14px; }
+  .mode.trip { border-color: #a9c1e6; background: #eef4fc; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" onclick="goHome()" aria-label="Home">
+      <span class="logo">M</span>
+      <span><h1>English with Maria</h1><p>10 minutes a day</p></span>
+    </button>
+    <span class="pill" title="Days in a row">🔥 <span id="streak">0</span></span>
+  </header>
+
+  <!-- HOME -->
+  <main id="home">
+    <h2 class="hello" id="hello">Γεια σου, Maria 👋</h2>
+    <p class="sub">Do a little every day. Each sentence and word comes back just before you forget it. Mistakes come back tomorrow.</p>
+    <button class="start" id="review-btn" onclick="start('review')">📅&nbsp; Today's practice</button>
+    <p class="review-sub" id="review-sub"></p>
+
+    <div class="cal-card">
+      <div class="cal-head"><b>Your practice days</b><span id="cal-today"></span></div>
+      <div class="cal" id="cal"></div>
+      <div class="cal-legend"><span>16 weeks ago</span><span>Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> More</span></div>
+    </div>
+
+    <button class="ghost mixed-btn" onclick="start('mixed')">▶&nbsp; Extra practice: 10 mixed</button>
+
+    <div class="section-title">Before your trip ✈️</div>
+    <div class="modes">
+      <button class="mode trip" onclick="start('travel')">
+        <span class="ico" style="background:#fff">🧳</span>
+        <span><b>English for travel</b><span class="desc">Airport, hotel, restaurant, asking for help</span></span>
+        <span class="meter" id="m-travel"></span>
+      </button>
+    </div>
+
+    <div class="section-title">This week's lesson</div>
+    <div class="modes">
+      <button class="mode" onclick="start('lesson')" style="border-color:var(--green-line)">
+        <span class="ico" style="background:#e4f1ea">📘</span>
+        <span><b id="lesson-title">Lesson</b><span class="desc" id="lesson-desc"></span></span>
+        <span class="meter" id="m-lesson"></span>
+      </button>
+    </div>
+
+    <div class="section-title">Or practise one thing</div>
+    <div class="modes">
+      <button class="mode" onclick="start('build')">
+        <span class="ico" style="background:#fdf3dc">🧩</span>
+        <span><b>Build the sentence</b><span class="desc">Put the words in the right order</span></span>
+        <span class="meter" id="m-build"></span>
+      </button>
+      <button class="mode" onclick="start('words')">
+        <span class="ico" style="background:#e8ecf7">📖</span>
+        <span><b>Words</b><span class="desc">English ↔ Ελληνικά</span></span>
+        <span class="meter" id="m-words"></span>
+      </button>
+      <button class="mode" onclick="start('choice')">
+        <span class="ico" style="background:#e4f1ea">⏳</span>
+        <span><b>Grammar</b><span class="desc">for / since / ago, have been, had to…</span></span>
+        <span class="meter" id="m-choice"></span>
+      </button>
+      <button class="mode mistakes hidden" id="mistakes-btn" onclick="start('mistakes')">
+        <span class="ico" style="background:#fff">🎯</span>
+        <span><b>My mistakes</b><span class="desc">Practise only what you got wrong</span></span>
+        <span class="meter" id="m-mistakes"></span>
+      </button>
+    </div>
+    <p class="foot">Made for Maria by Lewis · <button onclick="resetAll()">reset progress</button><br><span id="sync-st"></span></p>
+  </main>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="qhead">
+      <button class="back" onclick="goHome()">‹ Home</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div id="stage"></div>
+    <p class="keys">Keyboard: 1 · 2 · 3 to answer · Enter to check / continue</p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden"></section>
+</div>
+
+<script>
+/* =========================================================
+   BUILD THE SENTENCE (word order)
+     s    the correct sentence (tiles come from its words)
+     g    Greek meaning (the prompt)
+     x    extra wrong tiles (optional)
+     alt  other correct orders (optional)
+     tip  short rule shown after answering
+     l    lesson number · tr: 1 = travel
+   ========================================================= */
+const BUILD = [
+  { s: 'I have lived in Sweden for 15 years.', g: 'Μένω στη Σουηδία 15 χρόνια.', x: ['since'], l: 2,
+    tip: 'Still true now + for → have + past participle (have lived). Not "I live here 15 years".' },
+  { s: 'How long have you worked at the university?', g: 'Πόσο καιρό δουλεύεις στο πανεπιστήμιο;', x: ['do'], l: 2,
+    tip: 'How long + have you + past participle?' },
+  { s: 'I have been an economist for many years.', g: 'Είμαι οικονομολόγος εδώ και πολλά χρόνια.', x: ['since'], l: 2,
+    tip: 'for + a period of time (many years, six months).' },
+  { s: "I haven't seen my best friend for six months.", g: 'Δεν έχω δει την καλύτερή μου φίλη εδώ και έξι μήνες.', x: ["didn't"], l: 2,
+    tip: "haven't + past participle (seen) + for. You said this perfectly in Lesson 2!" },
+  { s: 'Have you ever eaten surströmming?', g: 'Έχεις φάει ποτέ σουρστρέμινγκ;', x: ['ate'], l: 2,
+    tip: 'Have you ever + past participle? eat → ate → eaten.' },
+  { s: 'Have you ever been to China?', g: 'Έχεις πάει ποτέ στην Κίνα;', x: ['in'], l: 2, tr: 1,
+    tip: 'Visiting a place: been TO.' },
+  { s: 'I moved to Sweden 15 years ago.', g: 'Μετακόμισα στη Σουηδία πριν από 15 χρόνια.', x: ['for'], l: 2,
+    tip: 'ago = πριν από. It goes AFTER the time, with the past simple (moved).' },
+  { s: 'We had to work late yesterday.', g: 'Χθες έπρεπε να δουλέψουμε μέχρι αργά.', x: ['must'], alt: ['Yesterday we had to work late.'], l: 2,
+    tip: 'must has no past. Yesterday → had to.' },
+  { s: 'We close the budget twice a year.', g: 'Κλείνουμε τον προϋπολογισμό δύο φορές τον χρόνο.', l: 2,
+    tip: 'two times = twice. Once, twice, three times.' },
+  { s: 'There is a lot of work at the end of the year.', g: 'Έχει πολλή δουλειά στο τέλος της χρονιάς.', x: ['job'], l: 2,
+    tip: 'work = what you do (no -s, no "a"). job = your position.' },
+  { s: "I'm afraid of flying.", g: 'Φοβάμαι να πετάω με αεροπλάνο.', x: ['from'], l: 2, tr: 1,
+    tip: 'afraid OF + -ing.' },
+  { s: "It's hard for me to sleep after coffee.", g: 'Μου είναι δύσκολο να κοιμηθώ μετά τον καφέ.', l: 2,
+    tip: "It's hard for me + to + verb." },
+  { s: "I'm the kind of person who needs homework.", g: 'Είμαι από τους ανθρώπους που χρειάζονται εργασίες για το σπίτι.', x: ['need'], l: 2,
+    tip: 'the kind of person WHO + verb with -s (needs).' },
+  { s: 'What would you recommend?', g: 'Τι θα πρότεινες;', l: 2,
+    tip: 'A polite way to ask for advice.' },
+  { s: 'We speak English every other day.', g: 'Μιλάμε αγγλικά μέρα παρά μέρα.', l: 2,
+    tip: 'every other day = μέρα παρά μέρα.' },
+  { s: 'I work late every day these days.', g: 'Αυτές τις μέρες δουλεύω μέχρι αργά κάθε μέρα.', x: ['this'], alt: ['These days I work late every day.'], l: 2,
+    tip: 'one day → this day. Two or more → these days.' },
+  { s: 'How long have you lived in Stockholm?', g: 'Πόσο καιρό μένεις στη Στοκχόλμη;', x: ['are'], l: 2,
+    tip: 'Greek uses the present (μένεις). English needs have + lived.' },
+  { s: 'I have known Lewis since December.', g: 'Γνωρίζω τον Lewis από τον Δεκέμβριο.', x: ['for'], l: 2,
+    tip: 'since + a start point (December, 2024, Monday).' },
+  // ===== Travel (China / Hong Kong) =====
+  { s: 'Could I have the bill, please?', g: 'Μπορώ να έχω τον λογαριασμό, παρακαλώ;', tr: 1,
+    tip: 'Could I have…, please? is polite for asking for things.' },
+  { s: 'Where is the gate for the flight to Hong Kong?', g: 'Πού είναι η πύλη για την πτήση προς Χονγκ Κονγκ;', tr: 1,
+    tip: 'gate = πύλη at the airport.' },
+  { s: 'How much does this cost?', g: 'Πόσο κοστίζει αυτό;', x: ['many'], tr: 1,
+    tip: 'Money → how MUCH. (How many is for things you count.)' },
+  { s: 'We are staying here for ten days.', g: 'Μένουμε εδώ για δέκα μέρες.', tr: 1,
+    tip: 'A plan → are staying (be + -ing).' },
+  { s: 'Can you take a photo of us, please?', g: 'Μπορείτε να μας βγάλετε μια φωτογραφία, παρακαλώ;', x: ['make'], tr: 1,
+    tip: 'In English you TAKE a photo (not make).' },
+  { s: 'Excuse me, how do I get to the hotel?', g: 'Συγγνώμη, πώς πάω στο ξενοδοχείο;', tr: 1,
+    tip: 'How do I get to…? = asking for directions.' },
+  { s: 'Is there a metro station near here?', g: 'Υπάρχει σταθμός μετρό εδώ κοντά;', tr: 1,
+    tip: 'Is there a… near here?' },
+  { s: "I'd like a table for four, please.", g: 'Θα ήθελα ένα τραπέζι για τέσσερις, παρακαλώ.', tr: 1,
+    tip: "I'd like = I would like (polite)." },
+  { s: 'Can I pay by card?', g: 'Μπορώ να πληρώσω με κάρτα;', x: ['with'], tr: 1,
+    tip: 'pay BY card, pay IN cash.' },
+  { s: "My children don't eat spicy food.", g: 'Τα παιδιά μου δεν τρώνε πικάντικο φαγητό.', tr: 1,
+    tip: "spicy = πικάντικο / καυτερό. Useful in China!" },
+  { s: 'What time does the museum open?', g: 'Τι ώρα ανοίγει το μουσείο;', x: ['opens'], tr: 1,
+    tip: 'What time DOES … open? (no -s after does)' },
+  { s: 'We have been in Hong Kong for three days.', g: 'Είμαστε στο Χονγκ Κονγκ εδώ και τρεις μέρες.', x: ['since'], tr: 1, l: 2,
+    tip: 'Still there now + for → have been.' },
+  { s: 'The weather is much warmer than in Stockholm.', g: 'Ο καιρός είναι πολύ πιο ζεστός από ό,τι στη Στοκχόλμη.', x: ['more'], tr: 1,
+    tip: 'warm → warmer than (not "more warm").' },
+  { s: 'Could you speak more slowly, please?', g: 'Μπορείτε να μιλάτε πιο αργά, παρακαλώ;', tr: 1,
+    tip: 'A very useful sentence when people speak fast!' },
+];
+
+/* =========================================================
+   GRAMMAR (choose the answer)
+     s sentence (___ = blank), v verb hint, a answer, o wrong options,
+     why { wrong: reason }, rule, t topic, f formula, clue, g Greek meaning
+   ========================================================= */
+const CHOICE = [
+  { s: 'I ___ in Sweden for 15 years.', v: 'live', a: 'have lived', o: ['live', 'lived'], clue: 'for 15 years', t: 'Present Perfect', f: 'have / has + past participle', g: 'Μένω στη Σουηδία 15 χρόνια.', l: 2,
+    rule: 'Started in the past and still true now → have + past participle.',
+    why: { 'live': 'In Greek we say "Μένω 15 χρόνια" (present). English needs "have lived".', 'lived': '"Lived" means you don\'t live there now.' } },
+  { s: 'I have worked at the university ___ two years.', a: 'for', o: ['since', 'ago'], clue: 'two years', t: 'for / since', f: 'for + period of time', g: 'Δουλεύω στο πανεπιστήμιο δύο χρόνια.', l: 2,
+    rule: 'for + a period (two years, six months). since + a start point (2024, January).',
+    why: { 'since': '"Two years" is a period, not a start point. Use for.', 'ago': '"Ago" goes with the past simple: "I started two years ago."' } },
+  { s: 'I have worked at the university ___ 2024.', a: 'since', o: ['for', 'ago'], clue: '2024', t: 'for / since', f: 'since + start point', g: 'Δουλεύω στο πανεπιστήμιο από το 2024.', l: 2,
+    rule: 'since + the start point (2024, Monday, January, I was a child).',
+    why: { 'for': '"For" needs a period (for two years). 2024 is a start point.', 'ago': '"Ago" goes after a period: "two years ago".' } },
+  { s: 'I started this job two years ___.', a: 'ago', o: ['for', 'since'], clue: 'started', t: 'ago', f: 'period + ago + past simple', g: 'Ξεκίνησα αυτή τη δουλειά πριν από δύο χρόνια.', l: 2,
+    rule: 'ago = πριν από. It comes AFTER the time, with the past simple.',
+    why: { 'for': '"Started for two years" doesn\'t work: starting is one moment.', 'since': '"Since" needs a start point and the present perfect.' } },
+  { s: 'I ___ my best friend for six months.', v: 'not see', a: "haven't seen", o: ["didn't see", "don't see"], clue: 'for six months', t: 'Present Perfect', f: "haven't + past participle", g: 'Δεν έχω δει την καλύτερή μου φίλη εδώ και έξι μήνες.', l: 2,
+    rule: 'From six months ago until now → haven\'t + seen.',
+    why: { "didn't see": 'Past simple is for a finished time (last week). "For six months" goes until now.', "don't see": 'Present simple is for habits, not "until now".' } },
+  { s: 'I ___ her six months ago.', v: 'see', a: 'saw', o: ['have seen', 'seen'], clue: 'six months ago', t: 'Past Simple', f: 'past simple + ago', g: 'Την είδα πριν από έξι μήνες.', l: 2,
+    rule: '"ago", "yesterday", "last week" = finished time → past simple.',
+    why: { 'have seen': 'Never use "have + past participle" with "ago".', 'seen': '"Seen" needs "have". With "ago", use "saw".' } },
+  { s: 'Have you ever ___ surströmming?', v: 'eat', a: 'eaten', o: ['ate', 'eat'], clue: 'Have you ever', t: 'Past participle', f: 'have + past participle', g: 'Έχεις φάει ποτέ σουρστρέμινγκ;', l: 2,
+    rule: 'eat – ate – eaten. After "have" use the third form.',
+    why: { 'ate': '"Ate" is the past simple: "I ate it yesterday."', 'eat': 'After "have", you need the past participle.' } },
+  { s: 'Have you ever been ___ China?', a: 'to', o: ['in', 'at'], clue: 'been', t: 'been to', f: 'been to + place', g: 'Έχεις πάει ποτέ στην Κίνα;', l: 2, tr: 1,
+    rule: 'To talk about visiting a place: been TO.',
+    why: { 'in': '"Been in" is for staying there: "I have been in Sweden for 15 years."', 'at': '"At" is for a point: at the airport.' } },
+  { s: 'I have never ___ to China.', a: 'been', o: ['went', 'go'], clue: 'have never', t: 'Present Perfect', f: 'have never + past participle', g: 'Δεν έχω πάει ποτέ στην Κίνα.', l: 2, tr: 1,
+    rule: 'go – went – gone/been. "Been to" = you went and came back.',
+    why: { 'went': '"Went" is the past simple. After "have", use "been".', 'go': 'After "have", you need the past participle.' } },
+  { s: 'How long ___ you lived in Stockholm?', a: 'have', o: ['do', 'are'], clue: 'How long', t: 'How long have you…?', f: 'How long + have you + past participle?', g: 'Πόσο καιρό μένεις στη Στοκχόλμη;', l: 2,
+    rule: 'How long have you + past participle? (Still true now.)',
+    why: { 'do': '"How long do you live" is a translation from Greek. Use "have you lived".', 'are': '"Are" doesn\'t go with "lived".' } },
+  { s: 'How long ___ you been an economist?', a: 'have', o: ['are', 'did'], clue: 'been', t: 'How long have you…?', f: 'How long have you been…?', g: 'Πόσο καιρό είσαι οικονομολόγος;', l: 2,
+    rule: 'be → been. How long have you been…?',
+    why: { 'are': '"How long are you" asks about the future in English!', 'did': '"Did" doesn\'t go with "been".' } },
+  { s: 'I ___ to Greece last summer.', v: 'go', a: 'went', o: ['have been', 'have gone'], clue: 'last summer', t: 'Past Simple', f: 'past simple + finished time', g: 'Πήγα στην Ελλάδα το περασμένο καλοκαίρι.', l: 2,
+    rule: '"Last summer" is a finished time → past simple.',
+    why: { 'have been': 'Present perfect never goes with a finished time like "last summer".', 'have gone': '"Have gone" = you are still there now.' } },
+  { s: 'Yesterday we ___ work late.', a: 'had to', o: ['must', 'musted'], clue: 'Yesterday', t: 'had to', f: 'had to + verb', g: 'Χθες έπρεπε να δουλέψουμε μέχρι αργά.', l: 2,
+    rule: '"Must" has no past form. Use "had to".',
+    why: { 'must': '"Must" is only for now or the future.', 'musted': 'This word doesn\'t exist.' } },
+  { s: 'December is busy. I have a lot of ___.', a: 'work', o: ['job', 'jobs'], clue: 'a lot of', t: 'work / job', f: 'a lot of work', g: 'Ο Δεκέμβριος έχει πολλή δουλειά.', l: 2,
+    rule: 'work = what you do (no -s). job = your position.',
+    why: { 'job': '"Job" is your position: "I like my job."', 'jobs': '"A lot of jobs" means many positions.' } },
+  { s: "I like my ___. I'm an economist at a university.", a: 'job', o: ['work', 'works'], clue: "I'm an economist", t: 'work / job', f: 'my job = my position', g: 'Μου αρέσει η δουλειά μου. Είμαι οικονομολόγος σε πανεπιστήμιο.', l: 2,
+    rule: 'job = your position (economist). work = the things you do.',
+    why: { 'work': 'You can say "I like my work", but for your position "job" is better.', 'works': '"Works" here means factories or art. Not this!' } },
+  { s: 'We close the budget ___ a year: in June and in December.', a: 'twice', o: ['two', 'second'], clue: 'June and December', t: 'twice', f: 'once / twice / three times', g: 'Κλείνουμε τον προϋπολογισμό δύο φορές τον χρόνο.', l: 2,
+    rule: 'one time = once, two times = twice.',
+    why: { 'two': '"Two a year" is missing "times". Say "twice" or "two times".', 'second': '"Second" is the order (1st, 2nd).' } },
+  { s: "I worked until 9 o'clock in the ___.", a: 'evening', o: ['night', 'afternoon'], clue: "9 o'clock", t: 'evening / night', f: 'about 6–10 pm = evening', g: 'Δούλεψα μέχρι τις 9 το βράδυ.', l: 2,
+    rule: 'In Greek "βράδυ" can be both. In English, 6–10 pm is the evening. Night = when you sleep.',
+    why: { 'night': '"Night" is when people sleep. 9 pm is the evening.', 'afternoon': 'The afternoon is about 12–6 pm.' } },
+  { s: "I'm afraid ___ flying.", a: 'of', o: ['from', 'for'], clue: 'afraid', t: 'afraid of', f: 'afraid of + noun / -ing', g: 'Φοβάμαι να πετάω με αεροπλάνο.', l: 2, tr: 1,
+    rule: 'Always: afraid OF.',
+    why: { 'from': 'English always uses "afraid OF", never "afraid from".', 'for': '"Afraid for" = worried about someone else.' } },
+  { s: "It's hard for me ___ after coffee.", a: 'to sleep', o: ['sleep', 'sleeping'], clue: "It's hard for me", t: "It's hard to…", f: "It's hard for me + to + verb", g: 'Μου είναι δύσκολο να κοιμηθώ μετά τον καφέ.', l: 2,
+    rule: "It's hard / easy / difficult for me + to + verb.",
+    why: { 'sleep': 'You need "to" before the verb.', 'sleeping': 'After "It\'s hard for me", use "to + verb".' } },
+  { s: 'I work late every day ___ days.', a: 'these', o: ['this', 'that'], clue: 'days', t: 'these days', f: 'this day / these days', g: 'Αυτές τις μέρες δουλεύω μέχρι αργά κάθε μέρα.', l: 2,
+    rule: 'Plural: this → these, that → those.',
+    why: { 'this': '"Days" is plural, so "these".', 'that': '"That" is singular and far.' } },
+  { s: 'We speak on Monday, Wednesday and Friday: every ___ day.', a: 'other', o: ['another', 'after'], clue: 'Monday, Wednesday and Friday', t: 'every other day', f: 'every other day', g: 'Μιλάμε μέρα παρά μέρα.', l: 2,
+    rule: 'Day yes, day no = every other day.',
+    why: { 'another': '"Another day" = a different day.', 'after': '"Every after day" is not English.' } },
+  { s: "I'm the kind of person who ___ homework.", a: 'needs', o: ['need', 'needing'], clue: 'person who', t: 'who + verb', f: 'the kind of person who + verb-s', g: 'Είμαι από τους ανθρώπους που χρειάζονται εργασίες.', l: 2,
+    rule: '"A person" is he/she → needs (with -s).',
+    why: { 'need': '"The person" is singular, so add -s: needs.', 'needing': 'After "who" you need a normal verb.' } },
+  { s: 'What ___ you recommend?', a: 'would', o: ['are', 'is'], clue: 'recommend', t: 'Asking for advice', f: 'What would you recommend?', g: 'Τι θα πρότεινες;', l: 2,
+    rule: 'What would you recommend? = a polite way to ask for advice.',
+    why: { 'are': '"Are" doesn\'t go with "recommend".', 'is': '"Is" doesn\'t go with "you".' } },
+  { s: 'A sip of coffee ___ me up!', a: 'perks', o: ['parks', 'picks'], clue: 'coffee', t: 'perk up', f: 'perk someone up = give energy', g: 'Μια γουλιά καφέ μού δίνει ενέργεια!', l: 2,
+    rule: 'perk up = get energy. That\'s why the café in Friends is Central PERK!',
+    why: { 'parks': 'Park = a place with trees, or to leave your car.', 'picks': '"Pick me up" = come and get me in your car.' } },
+  { s: 'Surströmming is very ___.', a: 'smelly', o: ['smell', 'smelling'], clue: 'very', t: 'Adjective', f: 'very + adjective', g: 'Το σουρστρέμινγκ μυρίζει πολύ άσχημα.', l: 2,
+    rule: 'smell (noun/verb) → smelly (adjective) = with a bad smell.',
+    why: { 'smell': '"Smell" is the noun or verb. After "very" we need an adjective.', 'smelling': '"Very smelling" is not English.' } },
+  { s: 'I love Christmas films with a happy ___.', a: 'ending', o: ['finish', 'final'], clue: 'films', t: 'happy ending', f: 'a happy ending', g: 'Μου αρέσουν οι χριστουγεννιάτικες ταινίες με ευτυχισμένο τέλος.', l: 2,
+    rule: 'A film or a story has an ending.',
+    why: { 'finish': '"Finish" is for races: the finish line.', 'final': 'A final is the last game in sport.' } },
+  // ===== Travel =====
+  { s: 'The ___ in Hong Kong is about 20 degrees.', a: 'temperature', o: ['temporary', 'time'], clue: '20 degrees', t: 'Vocabulary', f: 'temperature = θερμοκρασία', g: 'Η θερμοκρασία στο Χονγκ Κονγκ είναι περίπου 20 βαθμοί.', l: 2, tr: 1,
+    rule: 'temperature = how hot or cold. temporary = not permanent.',
+    why: { 'temporary': 'Temporary = προσωρινός. This was your slip in Lesson 2!', 'time': '"Time" is hours and minutes.' } },
+  { s: 'Hong Kong was the ___ flight from Sweden.', a: 'cheapest', o: ['most cheap', 'cheaper'], clue: 'the', t: 'Superlative', f: 'the + adjective-est', g: 'Το Χονγκ Κονγκ ήταν η φθηνότερη πτήση από τη Σουηδία.', tr: 1, l: 2,
+    rule: 'Short adjectives: cheap → cheaper → the cheapest.',
+    why: { 'most cheap': 'Short adjectives take -est, not "most".', 'cheaper': '"Cheaper" compares two things: cheaper than Japan.' } },
+  { s: 'Have you packed your suitcase ___?', a: 'yet', o: ['already', 'ago'], clue: '?', t: 'yet / already', f: 'questions and negatives → yet', g: 'Έχεις ετοιμάσει τη βαλίτσα σου;', tr: 1,
+    rule: 'yet = in questions and negatives, at the end. already = in positive sentences.',
+    why: { 'already': '"Already" in a question sounds surprised: "You\'ve packed already?!"', 'ago': '"Ago" needs a time: two days ago.' } },
+  { s: "I've ___ booked the hotel. It's done!", a: 'already', o: ['yet', 'ago'], clue: "It's done", t: 'yet / already', f: 'have already + past participle', g: 'Έχω ήδη κλείσει το ξενοδοχείο.', tr: 1,
+    rule: 'already = ήδη. It goes between have and the past participle.',
+    why: { 'yet': '"Yet" is for questions and negatives.', 'ago': '"Ago" needs a time: two days ago.' } },
+  { s: "I ___ to Hong Kong after Christmas. I have the tickets!", v: 'fly', a: "'m flying", o: ['fly', 'flied'], clue: 'I have the tickets', t: 'Future plan', f: 'am / is / are + -ing', g: 'Πετάω για Χονγκ Κονγκ μετά τα Χριστούγεννα.', tr: 1,
+    rule: 'A fixed plan (you have the tickets) → be + -ing.',
+    why: { 'fly': 'Present simple is for habits: "I fly to Greece every summer."', 'flied': 'fly – flew – flown. "Flied" is not a word.' } },
+  { s: 'Could I ___ the bill, please?', a: 'have', o: ['give', 'do'], clue: 'Could I', t: 'Polite requests', f: 'Could I have…, please?', g: 'Μπορώ να έχω τον λογαριασμό, παρακαλώ;', tr: 1,
+    rule: 'Could I have…, please? = a polite way to ask for something.',
+    why: { 'give': '"Could I give the bill" means you give it to them!', 'do': '"Do the bill" is not English.' } },
+  { s: 'Excuse me, how ___ is a taxi to the airport?', a: 'much', o: ['many', 'long'], clue: 'a taxi', t: 'How much?', f: 'How much…? = price', g: 'Συγγνώμη, πόσο κοστίζει ένα ταξί για το αεροδρόμιο;', tr: 1,
+    rule: 'Price → how much. Things you count → how many.',
+    why: { 'many': 'Money is not counted one by one here: how much.', 'long': '"How long" asks about time, not money.' } },
+];
+
+/* =========================================================
+   WORDS: generated from the lesson vocabulary (_build/build_practice.py)
+   [word, part of speech, meaning, Greek, Swedish, topic, key]
+   ========================================================= */
+const WORDS_RAW = /*WORDS*/[["closing the budget", "phrase", "Finishing all the numbers for the year (or half-year) so the accounts are complete.", "κλείσιμο προϋπολογισμού", "bokslut / stänga budgeten", "work", "closing-the-budget"], ["end-of-year accounting", "noun phrase", "The work accountants and economists do to close the year.", "λογιστικό κλείσιμο χρήσης", "årsbokslut", "work", "end-of-year"], ["in the weeds", "idiom", "(informal) Extremely busy, with too much to do.", "πνιγμένος στη δουλειά", "upp över öronen", "work", "in-the-weeds"], ["occupation", "noun", "Your job title: what you are (economist, teacher).", "επάγγελμα", "yrke", "work", "occupation"], ["subscription", "noun", "Paying regularly (e.g. every month) for a service.", "συνδρομή", "prenumeration", "everyday", "subscription"], ["à la carte", "phrase", "Choosing and paying for things one by one, not as a package.", "κατ' επιλογή (à la carte)", "à la carte / styckvis", "everyday", "a-la-carte"], ["pause (your subscription)", "verb", "To stop something for a short time and start again later.", "παγώνω / κάνω παύση", "pausa", "everyday", "pause"], ["the cheapest", "adjective", "Costing the least money of all.", "το φθηνότερο", "billigast", "travel", "cheapest"], ["climate", "noun", "The usual weather of a place.", "κλίμα", "klimat", "travel", "climate"], ["temperature", "noun", "How hot or cold something is (13 degrees).", "θερμοκρασία", "temperatur", "travel", "temperature"], ["terrified (of flying)", "adjective", "Very, very afraid.", "τρομοκρατημένος", "livrädd", "travel", "terrified"], ["keep yourself occupied", "adjective", "Busy doing something, so your mind doesn't worry.", "απασχολημένος", "sysselsatt", "travel", "occupied"], ["get used to", "phrase", "Slowly start to feel normal about something new.", "συνηθίζω", "vänja sig vid", "everyday", "get-used-to"], ["adapt", "verb", "To change to fit a new situation.", "προσαρμόζομαι", "anpassa sig", "everyday", "adapts"], ["download", "verb", "To copy a file from the internet to your phone or computer.", "κατεβάζω", "ladda ner", "learning", "download"], ["alumni", "noun", "People who studied at the same school or university.", "απόφοιτοι", "alumner / före detta elever", "everyday", "alumni"], ["frustration", "noun", "The feeling when you can't do or understand something.", "απογοήτευση / εκνευρισμός", "frustration", "everyday", "frustration"], ["perk up / perked up", "phrasal verb", "To feel more awake and full of energy (e.g. after coffee). That's why the café is called Central PERK!", "ζωντανεύω / παίρνω μπρος", "pigga upp sig", "phrases", "perked-up"], ["a sip", "noun", "A very small drink.", "γουλιά", "klunk", "everyday", "sip"], ["unbelievably", "adverb", "So much that it's hard to believe.", "απίστευτα", "otroligt", "everyday", "unbelievably"], ["smelly", "adjective", "With a bad smell. 'It's smelly in here, open a window!'", "βρωμερός / που μυρίζει", "illaluktande / stinkig", "everyday", "smelly"], ["experiment", "noun", "A scientific test to learn something new.", "πείραμα", "experiment", "work", "experiment"], ["relationships", "noun", "Connections between people, e.g. couples.", "σχέσεις", "relationer / förhållanden", "family", "relationships"], ["passionate", "adjective", "Having very strong feelings.", "παθιασμένος", "passionerad", "family", "passionate"], ["supportive", "adjective", "Helping and encouraging someone.", "υποστηρικτικός", "stöttande", "family", "supportive"], ["a good ending", "noun phrase", "The way a film or story finishes. (Not 'a good finish'.)", "καλό τέλος", "ett lyckligt slut", "phrases", "good-ending"], ["every other day", "phrase", "Day yes, day no: Monday, Wednesday, Friday…", "μέρα παρά μέρα", "varannan dag", "phrases", "every-other-day"], ["alternating", "adjective", "Changing between two things again and again.", "εναλλάξ", "omväxlande", "phrases", "alternating"], ["twice", "adverb", "Two times. 'We close the budget twice a year.'", "δύο φορές", "två gånger", "phrases", "twice"], ["itinerary / itineraries", "noun", "A plan of a trip: where you go and when.", "δρομολόγιο ταξιδιού", "resplan", "travel", "itineraries"], ["difficult", "adjective", "Not easy; needs a lot of effort.", "δύσκολος", "svår", "everyday", "difficult"], ["evening", "noun", "The time from about 6 pm until you go to bed.", "βράδυ (απόγευμα-βράδυ)", "kväll", "everyday", "evening"], ["separate", "verb / adjective", "To divide; or (of a couple) to stop living together.", "χωρίζω / ξεχωριστός", "separera / skilja sig", "everyday", "separate"], ["stress", "noun", "Worry and pressure, e.g. from too much work.", "άγχος", "stress", "everyday", "stress"], ["knowledge", "noun", "What you know. (Here: 'for your information' fits better.)", "γνώση", "kunskap", "learning", "knowledge"], ["continue", "verb", "To keep doing something.", "συνεχίζω", "fortsätta", "learning", "continue"], ["professionals", "noun", "People with skilled jobs (economists, doctors, engineers).", "επαγγελματίες", "yrkesverksamma", "work", "professionals"], ["prefer", "verb", "To like one thing more than another.", "προτιμώ", "föredra", "everyday", "prefer"], ["opportunity", "noun", "A chance to do something.", "ευκαιρία", "möjlighet", "everyday", "opportunity"], ["holidays", "noun", "Days when you don't work; a trip for fun. 'ON my holidays.'", "διακοπές", "semester", "travel", "holidays"], ["paperwork", "noun", "Official documents, e.g. for a visa.", "χαρτιά / γραφειοκρατία", "pappersarbete", "travel", "paperwork"], ["geography", "noun", "Knowing where places are on the map.", "γεωγραφία", "geografi", "travel", "geography"], ["explore", "verb", "To travel around a new place to discover it.", "εξερευνώ", "utforska", "travel", "explore"], ["awful", "adjective", "Very bad.", "απαίσιος", "hemsk", "everyday", "awful"], ["weather", "noun", "Sun, rain, cold, hot: the weather today.", "καιρός", "väder", "travel", "weather"], ["complain", "verb", "To say you are not happy about something.", "παραπονιέμαι", "klaga", "everyday", "complain"], ["expensive", "adjective", "Costing a lot of money.", "ακριβός", "dyr", "travel", "expensive"], ["ticket", "noun", "The paper or code you need to travel.", "εισιτήριο", "biljett", "travel", "ticket"], ["flight", "noun", "A journey by plane.", "πτήση", "flyg / flygresa", "travel", "flight"], ["aeroplane / plane", "noun", "A machine that flies. (US: airplane.)", "αεροπλάνο", "flygplan", "travel", "aeroplane"], ["airline crew", "noun", "The people who work on the plane.", "πλήρωμα", "kabinpersonal", "travel", "airline-crew"], ["puzzle", "noun", "A game for your brain, like Sudoku.", "γρίφος / παζλ", "pussel / gåta", "everyday", "puzzle"], ["target", "noun", "A goal you want to reach.", "στόχος", "mål", "everyday", "target"], ["snack", "noun", "A small amount of food between meals.", "σνακ / κολατσιό", "mellanmål", "everyday", "snack"], ["settle down", "phrasal verb", "To become calm and comfortable.", "ηρεμώ / τακτοποιούμαι", "lugna ner sig", "travel", "settle-down"], ["purchase", "verb", "(formal) To buy.", "αγοράζω", "köpa", "everyday", "purchase"], ["at your pleasure", "phrase", "Whenever and however you like.", "όποτε θέλετε", "när du vill", "phrases", "at-your-pleasure"], ["issue", "noun", "A topic or problem.", "ζήτημα / θέμα", "fråga / problem", "everyday", "issue"], ["steal", "verb", "To take something that isn't yours. In our game: answering when you can't!", "κλέβω", "stjäla", "everyday", "steal"], ["guess", "verb", "To give an answer when you are not sure.", "μαντεύω", "gissa", "everyday", "guess"], ["energy", "noun", "The power to be active and awake.", "ενέργεια", "energi", "everyday", "energy"], ["unbelievable", "adjective", "So surprising it's hard to believe.", "απίστευτος", "otrolig", "everyday", "unbelievable"], ["scientist", "noun", "A person who does science.", "επιστήμονας", "forskare", "work", "scientist"], ["the weirdest", "adjective", "The most strange.", "το πιο παράξενο", "konstigast", "everyday", "weirdest"], ["effort", "noun", "The energy you use to do something.", "προσπάθεια", "ansträngning", "work", "effort"], ["accountant", "noun", "A person whose job is to keep financial records.", "λογιστής", "revisor / redovisningsekonom", "work", "accountants"], ["minor", "adjective", "Small, not important.", "μικρός / ασήμαντος", "mindre / liten", "everyday", "minor"], ["surprised", "adjective", "Feeling something unexpected happened.", "έκπληκτος", "överraskad", "everyday", "surprised"], ["romantic", "adjective", "About love.", "ρομαντικός", "romantisk", "family", "romantic"], ["culture", "noun", "The way of life and traditions of a country.", "κουλτούρα / πολιτισμός", "kultur", "family", "culture"], ["celebrate", "verb", "To have a party or special time for an event.", "γιορτάζω", "fira", "family", "celebrate"], ["traditional", "adjective", "Done the same way for a long time.", "παραδοσιακός", "traditionell", "family", "traditional"], ["emotion", "noun", "A feeling (love, anger, joy).", "συναίσθημα", "känsla", "family", "emotion"], ["controlled", "adjective", "Calm; not showing strong feelings.", "συγκρατημένος", "behärskad", "family", "controlled"], ["split up", "phrasal verb", "(Of a couple) to end a relationship.", "χωρίζω", "göra slut / separera", "family", "split-up"], ["enjoy", "verb", "To like doing something.", "απολαμβάνω", "njuta av / tycka om", "everyday", "enjoy"], ["unfortunately", "adverb", "Sadly.", "δυστυχώς", "tyvärr", "phrases", "unfortunately"], ["best friend", "noun", "Your closest friend.", "κολλητός / καλύτερος φίλος", "bästa vän", "family", "best-friend"], ["work late", "phrase", "To keep working after the normal time.", "δουλεύω μέχρι αργά", "jobba sent", "work", "work-late"], ["a break", "noun", "A short rest from work. 'When do you have a break?'", "διάλειμμα", "paus / rast", "work", "a-break"], ["discover", "verb", "To find something new.", "ανακαλύπτω", "upptäcka", "travel", "discovering"], ["feedback", "noun", "Comments to help you improve.", "ανατροφοδότηση / σχόλια", "återkoppling", "learning", "feedback"], ["unclear", "adjective", "Not easy to hear or understand.", "ασαφής", "otydlig", "learning", "unclear"], ["reminder", "noun", "Something that helps you remember.", "υπενθύμιση", "påminnelse", "learning", "reminder"], ["recap", "noun", "A short summary of the main points.", "ανακεφαλαίωση", "sammanfattning", "learning", "recap"], ["worth", "adjective", "Having a value: 'This question is worth 300.'", "αξίζει", "värd", "everyday", "worth"], ["expect", "verb", "To think something will happen.", "περιμένω / αναμένω", "förvänta sig", "everyday", "expecting"], ["adjust", "verb", "To change a little to fit something new.", "προσαρμόζομαι", "anpassa / justera", "everyday", "adjusting"], ["motorbike", "noun", "A motorcycle.", "μηχανή / μοτοσικλέτα", "motorcykel", "travel", "motorbike"], ["How often…?", "phrase", "A question about frequency: every day? once a week?", "Πόσο συχνά…;", "Hur ofta…?", "phrases", "how-often"], ["fair enough", "phrase", "(informal) OK, I understand and accept that.", "λογικό / εντάξει", "rimligt / okej", "phrases", "fair-enough"], ["you smashed it", "phrase", "(informal UK) You did it really well!", "τα πήγες τέλεια!", "du klarade det galant!", "phrases", "smashed-it"], ["congratulations", "noun", "Well done!", "συγχαρητήρια", "grattis", "phrases", "congratulations"], ["special", "adjective", "Different from usual. (Polite way to say 'strange'!)", "ιδιαίτερος", "speciell", "everyday", "special"], ["south", "noun", "The direction opposite north.", "νότος", "söder", "travel", "south"], ["week", "noun", "Seven days.", "εβδομάδα", "vecka", "everyday", "week"], ["year", "noun", "Twelve months.", "χρόνος / έτος", "år", "everyday", "year"], ["whole", "adjective", "All of it, complete: the whole year.", "ολόκληρος", "hela", "everyday", "whole"], ["night", "noun", "When it's dark and people sleep.", "νύχτα", "natt", "everyday", "night"], ["month", "noun", "About 30 days: January, February…", "μήνας", "månad", "everyday", "month"], ["travel", "verb", "To go to other places.", "ταξιδεύω", "resa", "travel", "travel"], ["trip", "noun", "A journey to a place and back.", "ταξίδι / εκδρομή", "resa / utflykt", "travel", "trip"], ["cold", "adjective", "Low temperature. Opposite: hot.", "κρύο", "kall", "travel", "cold"], ["warm", "adjective", "Nicely hot.", "ζεστός", "varm", "travel", "warm"], ["degrees", "noun", "How we measure temperature: 13 degrees.", "βαθμοί", "grader", "travel", "degrees"], ["morning", "noun", "The first part of the day.", "πρωί", "morgon", "everyday", "morning"], ["sleep", "verb", "To rest with your eyes closed at night.", "κοιμάμαι", "sova", "everyday", "sleep"], ["drink", "verb", "To take water, coffee… into your mouth. drink, drank, drunk.", "πίνω", "dricka", "everyday", "drink"], ["buy", "verb", "To pay money for something. buy, bought, bought.", "αγοράζω", "köpa", "everyday", "buy"], ["audio", "noun", "Sound you can listen to (an audio book).", "ήχος / ηχητικό", "ljud", "learning", "audio"], ["laugh", "verb", "The sound you make when something is funny: ha ha!", "γελάω", "skratta", "everyday", "laugh"], ["money", "noun", "What you pay with.", "χρήματα", "pengar", "everyday", "money"], ["question", "noun", "Something you ask.", "ερώτηση", "fråga", "learning", "question"], ["answer", "noun", "What you say back to a question.", "απάντηση", "svar", "learning", "answer"], ["category", "noun", "A group of similar things (the columns in Jeopardy).", "κατηγορία", "kategori", "learning", "category"], ["title", "noun", "A name for a job or a book.", "τίτλος", "titel", "work", "title"], ["summer", "noun", "The hot season: June, July, August.", "καλοκαίρι", "sommar", "everyday", "summer"], ["busy", "adjective", "Having a lot to do.", "απασχολημένος", "upptagen", "work", "busy"], ["relax", "verb", "To rest and feel calm.", "χαλαρώνω", "koppla av", "everyday", "relax"], ["remember", "verb", "To keep something in your mind.", "θυμάμαι", "komma ihåg", "learning", "remember"], ["understand", "verb", "To know what something means.", "καταλαβαίνω", "förstå", "learning", "understand"], ["believe", "verb", "To think something is true.", "πιστεύω", "tro", "everyday", "believe"], ["tomorrow", "adverb", "The day after today.", "αύριο", "i morgon", "everyday", "tomorrow"], ["yesterday", "adverb", "The day before today.", "χθες", "i går", "everyday", "yesterday"], ["country", "noun", "A nation, like Greece or Sweden.", "χώρα", "land", "travel", "country"], ["hours", "noun", "60 minutes = one hour.", "ώρες", "timmar", "everyday", "hours"], ["drive", "verb", "To control a car or motorbike. drive, drove, driven.", "οδηγώ", "köra", "travel", "driving"], ["flying", "noun", "Travelling by plane.", "πτήση / το να πετάς", "flyga / flygning", "travel", "flying"], ["sentence", "noun", "A group of words with a full idea.", "πρόταση", "mening", "learning", "sentence"], ["correct", "adjective / verb", "Right, with no mistakes; or to fix a mistake.", "σωστός / διορθώνω", "rätt / rätta", "learning", "correct"], ["famous", "adjective", "Known by many people.", "διάσημος", "känd", "everyday", "famous"], ["screen", "noun", "The glass part of a phone or computer you look at.", "οθόνη", "skärm", "everyday", "screen"], ["window", "noun", "Glass in a wall that you can open.", "παράθυρο", "fönster", "everyday", "window"], ["different", "adjective", "Not the same.", "διαφορετικός", "olik / annorlunda", "everyday", "different"], ["maybe", "adverb", "Perhaps; it's possible.", "ίσως", "kanske", "everyday", "maybe"], ["strange", "adjective", "Unusual, surprising.", "παράξενος", "konstig", "everyday", "strange"], ["crazy", "adjective", "(informal) Very surprising or wild.", "τρελό", "galet", "everyday", "crazy"], ["worry", "verb", "To think about problems and feel nervous.", "ανησυχώ", "oroa sig", "everyday", "worry"], ["brain", "noun", "The part of your head you think with.", "εγκέφαλος", "hjärna", "everyday", "brain"], ["girlfriend", "noun", "A woman you are in a romantic relationship with.", "κοπέλα / σύντροφος", "flickvän", "family", "girlfriend"], ["university", "noun", "A place for higher study, and where you work!", "πανεπιστήμιο", "universitet", "work", "university"], ["price", "noun", "How much something costs.", "τιμή", "pris", "travel", "price"], ["double", "adjective", "Two times as much.", "διπλάσιος", "dubbel", "travel", "double"], ["hotel", "noun", "A building where you pay to sleep on a trip.", "ξενοδοχείο", "hotell", "travel", "hotel"], ["west", "noun", "The direction where the sun goes down.", "δύση", "väst", "travel", "west"], ["wrap up (the year)", "phrasal verb", "To finish something completely, e.g. close all the budgets at the end of the year.", "κλείνω / ολοκληρώνω", "avsluta / runda av", "work", "wrap-up"], ["economist", "noun", "A person whose job is to study money, budgets and the economy. Remember: I'm AN economist.", "οικονομολόγος", "ekonom", "work", "economist"], ["budget", "noun", "A plan of how much money you can spend.", "προϋπολογισμός", "budget", "work", "budget"], ["approximately", "adverb", "Not exactly, but close. Also: about, roughly.", "περίπου", "ungefär", "everyday", "approximately"], ["in the background", "phrase", "Behind the main sound or picture; not the main thing.", "στο βάθος", "i bakgrunden", "everyday", "in-the-background"], ["noise cancelling", "noun", "Technology in headphones that removes background noise.", "ακύρωση θορύβου", "brusreducering", "everyday", "noise-cancelling"], ["in your own words", "phrase", "Say it your way, not by repeating someone else.", "με τα δικά σου λόγια", "med egna ord", "phrases", "in-your-own-words"], ["achieve", "verb", "To reach a goal after effort.", "πετυχαίνω", "uppnå", "learning", "achieve"], ["peak", "noun", "The highest point. For a decision, say: 'that was the moment I decided'.", "κορύφωση", "topp / höjdpunkt", "everyday", "peak"], ["international language", "noun phrase", "A language that people from many countries use together.", "διεθνής γλώσσα", "internationellt språk", "learning", "international-language"], ["grab", "verb", "(informal) To take or get something quickly.", "πιάνω / παίρνω γρήγορα", "ta / hämta snabbt", "everyday", "grab"], ["to be honest", "phrase", "Used before saying what you really think.", "για να είμαι ειλικρινής", "ärligt talat", "phrases", "to-be-honest"], ["transcript", "noun", "A written copy of everything that was said.", "απομαγνητοφώνηση", "transkription / utskrift", "learning", "transcript"], ["portal", "noun", "A website that is your one entrance to everything, like this page!", "πύλη (ιστότοπος)", "portal", "learning", "portal"], ["structure", "noun", "An organised plan: grammar, listening, exercises.", "δομή", "struktur", "learning", "structure"], ["practise", "verb", "To do something again and again to get better. (UK: practise = verb, practice = noun.)", "εξασκούμαι", "öva", "learning", "practise"], ["useful", "adjective", "Helping you to do something.", "χρήσιμος", "användbar", "everyday", "useful"], ["helpful", "adjective", "Giving help. People can be helpful too.", "βοηθητικός", "hjälpsam", "everyday", "helpful"], ["motivation", "noun", "The reason or energy that makes you want to do something.", "κίνητρο", "motivation", "family", "motivation"], ["youngest", "adjective", "The child who is the least old: my youngest (son).", "ο μικρότερος", "yngst", "family", "youngest"], ["oldest / eldest", "adjective", "The child who is the most old: my oldest / my eldest.", "ο μεγαλύτερος", "äldst", "family", "oldest"], ["interests", "noun", "Things you like doing or learning about.", "ενδιαφέροντα", "intressen", "family", "interests"], ["Muay Thai / jiu-jitsu", "noun", "Martial arts: fighting sports from Thailand and Japan/Brazil.", "πολεμικές τέχνες", "kampsport", "family", "martial-arts"], ["destination", "noun", "The place you are travelling to. Say: A destination.", "προορισμός", "resmål", "travel", "destination"], ["affordable", "adjective", "Not expensive; you have enough money for it.", "οικονομικά προσιτός", "prisvärd", "travel", "affordable"], ["historic buildings", "noun phrase", "Very old, important buildings.", "ιστορικά κτίρια", "historiska byggnader", "work", "historic-buildings"], ["rebuild", "verb", "To build something again.", "ξαναχτίζω", "återuppbygga", "work", "rebuild"], ["resort", "noun", "A place with hotels where people go on holiday.", "θέρετρο", "semesterort / resort", "travel", "resort"], ["huge", "adjective", "Very, very big.", "τεράστιος", "enorm", "everyday", "huge"], ["exploding (economy)", "verb", "Here: growing very fast. 'The economy is exploding.'", "εκτοξεύεται", "exploderar / växer snabbt", "work", "exploding"], ["immersed", "adjective", "Completely inside a language or culture, like a swimmer in water.", "βυθισμένος (σε)", "fördjupad i / nedsänkt", "learning", "immersed"], ["series", "noun", "A TV show with many episodes. (Not 'Siri', the iPhone assistant!)", "(τηλεοπτική) σειρά", "tv-serie", "learning", "series"], ["recommend", "verb", "To say something is good and someone should try it.", "προτείνω / συστήνω", "rekommendera", "learning", "recommend"], ["flashcards", "noun", "Small cards: a word on the front, the meaning on the back.", "κάρτες μνήμης", "minneskort / flashcards", "learning", "flashcards"], ["remind", "verb", "To help someone remember.", "υπενθυμίζω", "påminna", "learning", "remind"], ["interval learning", "noun", "Spaced repetition: you see a word again after longer and longer gaps.", "επανάληψη σε διαστήματα", "repetition med intervall", "learning", "interval-learning"], ["I'm glad you asked", "phrase", "A friendly way to say 'good question!'", "χαίρομαι που ρώτησες", "bra att du frågar", "phrases", "glad-you-asked"], ["absolutely", "adverb", "Completely; also a strong 'yes!'", "απολύτως", "absolut", "phrases", "absolutely"], ["at your convenience", "phrase", "Whenever is good for you.", "όποτε σας βολεύει", "när det passar dig", "phrases", "at-your-convenience"]]/*END*/;
+
+// This week's lesson: the "This week's lesson" button uses it.
+const LESSON = {
+  n: 2, title: 'How long have you…?', desc: 'Lesson 2 (19 Dec): for / since / ago, have been, had to, and your new words',
+  words: ['every-other-day', 'twice', 'perked-up', 'smelly', 'good-ending', 'in-the-weeds', 'closing-the-budget', 'terrified', 'get-used-to', 'climate', 'temperature', 'itineraries'],
+};
+
+/* ========================================================= */
+const KEY = 'maria_english_v1';
+let S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null,
+          srs: {}, days: {}, newDay: { d: null, n: 0 }, outbox: [], dv: null, srsInit: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (ds, n) => { const [y, m, dd] = ds.split('-').map(Number); return day(new Date(y, m - 1, dd + n)); };
+const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+
+function load() { try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* =========================================================
+   DAILY PRACTICE (spaced repetition, Anki / SM-2 style)
+   ========================================================= */
+const NEW_PER_DAY = 15, MAX_REVIEWS = 50;
+function ivlFor(c) {
+  if (!c || !c.reps) return { again: 1, hard: 1, good: 1, easy: 4 };
+  const cur = Math.max(1, c.ivl), e = c.ease || 2.5;
+  const hard = Math.max(cur + 1, Math.round(cur * 1.2));
+  const good = Math.max(hard + 1, Math.round(cur * e));
+  const easy = Math.max(good + 1, Math.round(cur * e * 1.3));
+  return { again: 1, hard, good, easy };
+}
+function applyGrade(id, g) {
+  const c = S.srs[id] || { ivl: 0, ease: 2.5, reps: 0, lapses: 0 };
+  if (!S.srs[id]) { if (S.newDay.d !== day()) S.newDay = { d: day(), n: 0 }; S.newDay.n++; }
+  const iv = ivlFor(c)[g];
+  c.ease = Math.max(1.3, (c.ease || 2.5) + ({ again: -0.2, hard: -0.15, good: 0, easy: 0.15 })[g]);
+  if (g === 'again') { c.lapses = (c.lapses || 0) + 1; c.reps = 0; } else c.reps = (c.reps || 0) + 1;
+  c.ivl = iv; c.due = addDays(day(), iv); c.last = day();
+  S.srs[id] = c; touch(); save();
+  return iv;
+}
+const fmtIvl = n => n <= 1 ? 'tomorrow' : n < 30 ? n + ' days' : n < 365 ? Math.round(n / 30) + ' mo' : (n / 365).toFixed(1) + ' yr';
+function newLeft() { return Math.max(0, NEW_PER_DAY - (S.newDay.d === day() ? S.newDay.n : 0)); }
+function dueCards() {
+  const t = day();
+  return ITEMS.filter(x => S.srs[x.id] && S.srs[x.id].due <= t).sort((a, b) => S.srs[a.id].due < S.srs[b.id].due ? -1 : 1);
+}
+function newCards() {
+  // travel first (her trip), then this week's lesson, then old mistakes, then the rest; kinds interleaved
+  const les = new Set(lessonItems().map(x => x.id)), tr = new Set(travelItems().map(x => x.id)), mis = new Set(S.mistakes);
+  const rank = x => (tr.has(x.id) ? 0 : les.has(x.id) ? 1 : mis.has(x.id) ? 2 : 3);
+  const order = { build: 0, choice: 1, words: 2 }, seq = {};
+  return ITEMS.filter(x => !S.srs[x.id])
+    .map(x => { const k = rank(x) + '|' + x.kind; seq[k] = (seq[k] || 0) + 1; return [x, seq[k]]; })
+    .sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1] || order[a[0].kind] - order[b[0].kind])
+    .map(p => p[0]);
+}
+function initSrs() { if (!S.srsInit) { S.srsInit = true; save(); } }
+function logDay(ok) {
+  const t = day(), d = S.days[t] || (S.days[t] = { n: 0, ok: 0 });
+  d.n++; if (ok) d.ok++;
+}
+
+/* =========================================================
+   CLOUD LOG → Lewis's Firebase (append-only; nothing can be read back from the web)
+   ========================================================= */
+const LOG_URL = 'https://esl-games-lewis-34-default-rtdb.firebaseio.com/practice/maria/events.json';
+function logEvent(it, ok, yours, g, iv) {
+  if (!S.dv) S.dv = Math.random().toString(36).slice(2, 10);
+  const ev = { d: day(), ts: Date.now(), id: it.id, k: it.kind, m: (R && R.mode) || '', ok: !!ok, a: String(yours || '').slice(0, 160), dv: S.dv };
+  if (g) ev.g = g;
+  if (iv != null) ev.iv = iv;
+  S.outbox.push(ev); if (S.outbox.length > 2000) S.outbox = S.outbox.slice(-2000);
+  save(); flushSoon();
+}
+let flushing = false, flushT = null;
+function flushSoon() { clearTimeout(flushT); flushT = setTimeout(flush, 400); }
+async function flush() {
+  if (flushing || !S.outbox.length || navigator.onLine === false) return;
+  flushing = true;
+  try {
+    while (S.outbox.length) {
+      const r = await fetch(LOG_URL, { method: 'POST', body: JSON.stringify(S.outbox[0]), keepalive: true });
+      if (r.ok) { S.outbox.shift(); save(); }
+      else if (r.status === 401 || r.status === 400) { S.outbox.shift(); save(); }
+      else break;
+    }
+  } catch (e) {}
+  flushing = false;
+}
+window.addEventListener('online', flushSoon);
+
+/* =========================================================
+   PRIVATE LINK SYNC: ?k=<her secret code> keeps progress the same on every device.
+   ========================================================= */
+const SYNC_BASE = 'https://esl-games-lewis-34-default-rtdb.firebaseio.com/sync/';
+const KKEY = 'maria_english_key';
+let syncKey = null, pulled = false, pushT = null;
+try {
+  const k = new URLSearchParams(location.search).get('k');
+  if (k && /^[A-Za-z0-9-]{12,40}$/.test(k)) localStorage.setItem(KKEY, k);
+  syncKey = localStorage.getItem(KKEY);
+} catch (e) {}
+const syncUrl = () => SYNC_BASE + encodeURIComponent(syncKey) + '.json';
+function syncNote(t) { const el = $('sync-st'); if (el) el.textContent = t; }
+function touch() { S.ts = Date.now(); if (syncKey) { clearTimeout(pushT); pushT = setTimeout(push, 1500); } }
+async function push(keepalive) {
+  if (!syncKey || !pulled || !S.ts || navigator.onLine === false) return;
+  const body = { ...S }; delete body.outbox; delete body.dv;
+  try { const r = await fetch(syncUrl(), { method: 'PUT', body: JSON.stringify(body), keepalive: !!keepalive }); syncNote(r.ok ? '☁ saved to your link' : ''); } catch (e) {}
+}
+async function pull() {
+  if (!syncKey) return;
+  try {
+    const r = await fetch(syncUrl()); if (!r.ok) return;
+    const remote = await r.json(); pulled = true;
+    if (remote && (remote.ts || 0) > (S.ts || 0)) {
+      S = Object.assign({ mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null, srs: {}, days: {}, newDay: { d: null, n: 0 }, srsInit: true },
+                        remote, { outbox: S.outbox || [], dv: S.dv });
+      save();
+      if (!$('home').classList.contains('hidden')) renderHome();
+      syncNote('☁ progress loaded from your link');
+    } else { syncNote('☁ your private link is connected'); if (S.ts) push(); }
+  } catch (e) {}
+}
+window.addEventListener('online', () => { if (syncKey) pulled ? push() : pull(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push(true); else if (syncKey && !R) pull(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+
+// One list of items with stable ids
+const WORDS = WORDS_RAW.map(w => ({ word: w[0], pos: w[1], def: w[2], gr: w[3], sv: w[4], cat: w[5], key: w[6] }));
+const ITEMS = [
+  ...BUILD.map((q, i) => ({ ...q, id: 'b' + i, kind: 'build' })),
+  ...CHOICE.map((q, i) => ({ ...q, id: 'c' + i, kind: 'choice' })),
+  ...WORDS.map((q, i) => ({ ...q, id: 'w' + i, kind: 'words' })),
+];
+const byId = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+const WORD_ITEMS = ITEMS.filter(x => x.kind === 'words');
+
+/* ---------- sound & speech ---------- */
+let ac;
+function tone(ok) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    (ok ? [[587, 0], [880, .08]] : [[220, 0]]).forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = ok ? 'sine' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.07, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .2);
+      o.connect(g); g.connect(ac.destination); o.start(t + d); o.stop(t + d + .22);
+    });
+  } catch (e) {}
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 12 : [25, 40, 25]); } catch (e) {}
+}
+function say(text) {
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = .85;
+  const v = speechSynthesis.getVoices().find(v => v.lang === 'en-GB');
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+const sayCur = () => { const it = R && R.queue[R.i]; if (!it) return; say(it.kind === 'build' ? it.s : it.kind === 'words' ? it.word : plain(it, it.a)); };
+
+/* ---------- home ---------- */
+function show(id) { ['home', 'quiz', 'results'].forEach(x => $(x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+function goHome() { R = null; renderHome(); show('home'); }
+const meter = list => { const done = list.filter(x => S.right[x.id]).length; return `${done}/${list.length}<div class="bar"><i style="width:${Math.round(done / Math.max(1, list.length) * 100)}%"></i></div>`; };
+
+function renderHome() {
+  if (S.lastDay && S.lastDay !== day() && S.lastDay !== day(new Date(Date.now() - 864e5))) S.streak = 0;
+  $('streak').textContent = S.streak;
+  const h = new Date().getHours();
+  $('hello').textContent = (h < 12 ? 'Καλημέρα' : h < 18 ? 'Γεια σου' : 'Καλησπέρα') + ', Maria 👋';
+  ['build', 'words', 'choice'].forEach(k => { $('m-' + k).innerHTML = meter(ITEMS.filter(x => x.kind === k)); });
+  $('m-travel').innerHTML = meter(travelItems());
+  $('lesson-title').textContent = `Lesson ${LESSON.n}: ${LESSON.title}`;
+  $('lesson-desc').textContent = LESSON.desc;
+  $('m-lesson').innerHTML = meter(lessonItems());
+  const due = Math.min(dueCards().length, MAX_REVIEWS), nw = Math.min(newLeft(), newCards().length);
+  const rb = $('review-btn');
+  if (due + nw > 0) {
+    rb.innerHTML = `📅&nbsp; Today's practice · ${due} review · ${nw} new`;
+    const missed = S.lastDay ? daysBetween(S.lastDay, day()) - 1 : 0;
+    $('review-sub').textContent = (missed > 0 && due ? `You missed ${missed} day${missed > 1 ? 's' : ''}, no problem! ` : '') + 'About ' + Math.max(2, Math.round((due + nw) * 0.35)) + ' minutes.';
+  } else {
+    const next = Object.values(S.srs).map(c => c.due).sort()[0];
+    rb.innerHTML = '✅&nbsp; All done for today!';
+    $('review-sub').textContent = next ? `Next practice: ${next === addDays(day(), 1) ? 'tomorrow' : next}. Extra practice below if you like.` : '';
+  }
+  renderCal();
+  const n = S.mistakes.length;
+  $('mistakes-btn').classList.toggle('hidden', n === 0);
+  $('m-mistakes').textContent = n;
+}
+
+function renderCal() {
+  const t = new Date(), dow = (t.getDay() + 6) % 7, cells = [];
+  const start = new Date(t.getFullYear(), t.getMonth(), t.getDate() - dow - 7 * 15);
+  for (let i = 0; i < 112; i++) {
+    const ds = day(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+    const n = (S.days[ds] || {}).n || 0;
+    const lv = n === 0 ? 0 : n < 10 ? 1 : n < 25 ? 2 : 3;
+    const cls = [ds > day() ? 'future' : 'l' + lv, ds === day() ? 'today' : ''].join(' ');
+    cells.push(`<i class="${cls}" title="${ds}: ${n} answers"></i>`);
+  }
+  $('cal').innerHTML = cells.join('');
+  const td = S.days[day()];
+  $('cal-today').textContent = td ? `Today: ${td.n} answers · ${Math.round(td.ok / td.n * 100)}% right` : 'Today: not yet';
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress?')) return;
+  S = { mistakes: [], seen: {}, right: {}, streak: 0, lastDay: null, srs: {}, days: {}, newDay: { d: null, n: 0 },
+        outbox: S.outbox, dv: S.dv, srsInit: true }; touch(); save(); renderHome();
+}
+
+function lessonItems() { return ITEMS.filter(x => x.l === LESSON.n || (x.kind === 'words' && LESSON.words.includes(x.key))); }
+function travelItems() { return ITEMS.filter(x => x.tr || (x.kind === 'words' && x.cat === 'travel')); }
+
+/* ---------- round ---------- */
+let R = null;
+function pick(list, n) { return shuffle(list).sort((a, b) => (S.right[a.id] ? 1 : 0) - (S.right[b.id] ? 1 : 0)).slice(0, n); }
+function mix(list, nb, nc, nw) {
+  const q = [...pick(list.filter(x => x.kind === 'build'), nb), ...pick(list.filter(x => x.kind === 'choice'), nc), ...pick(list.filter(x => x.kind === 'words'), nw)];
+  while (q.length < nb + nc + nw && q.length < list.length) q.push(pick(list.filter(x => !q.includes(x)), 1)[0]);
+  return shuffle(q);
+}
+
+function start(mode) {
+  let q;
+  if (mode === 'mistakes') q = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 10);
+  else if (mode === 'mixed') {
+    const mist = shuffle(S.mistakes.map(id => byId[id]).filter(Boolean)).slice(0, 2);
+    q = shuffle([...mist, ...mix(ITEMS.filter(x => !mist.includes(x)), 3, 2, 3)]).slice(0, 10);
+  } else if (mode === 'lesson') q = mix(lessonItems(), 4, 3, 3);
+  else if (mode === 'travel') q = mix(travelItems(), 4, 3, 3);
+  else if (mode === 'review') {
+    q = [...shuffle(dueCards().slice(0, MAX_REVIEWS)), ...newCards().slice(0, newLeft())];
+    if (!q.length) return start('mixed');
+  } else q = pick(ITEMS.filter(x => x.kind === mode), 10);
+  if (!q.length) return start('mixed');
+  R = { mode, queue: q, base: q.length, i: 0, results: [], wrongLog: [], retried: new Set(), answered: false,
+        graded: new Set(), re: {}, pending: null };
+  show('quiz');
+  render();
+}
+
+function renderDots() {
+  const d = $('dots'); d.innerHTML = '';
+  for (let k = 0; k < R.base; k++) {
+    const i = document.createElement('i');
+    const r = R.results[k];
+    i.className = r === true ? 'ok' : r === false ? 'bad' : k === Math.min(R.i, R.base - 1) && R.i < R.base ? 'now' : '';
+    d.appendChild(i);
+  }
+  $('count').textContent = R.i >= R.base ? 'Second try ↻' : `${R.i + 1} / ${R.base}`;
+}
+
+function render() {
+  R.answered = false;
+  renderDots();
+  const it = R.queue[R.i];
+  it.kind === 'build' ? renderBuild(it) : it.kind === 'words' ? renderWord(it) : renderChoice(it);
+}
+
+/* ---------- grammar (choice) ---------- */
+function sentenceHTML(it, filled, highlight) {
+  let s = esc(it.s);
+  if (highlight && it.clue) { const c = esc(it.clue); s = s.replace(c, `<mark class="clue">${c}</mark>`); }
+  s = s.replace(/___/g, () => filled ? `<span class="fill">${esc(filled)}</span>` : '<span class="blank">&nbsp;</span>');
+  if (!filled && it.v) s += ` <span class="verb-hint">(${esc(it.v)})</span>`;
+  return s;
+}
+function plain(it, ans) { return it.s.replace(/___/g, ans); }
+
+function renderChoice(it) {
+  const opts = shuffle([it.a, ...it.o]);
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">⏳ Grammar</span>
+        <button class="listen" aria-label="Listen" onclick="R.answered && sayCur()">🔊</button></div>
+      <p class="sentence" id="sent">${sentenceHTML(it)}</p>
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answer(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"></div>`;
+}
+
+function markOpts(btn, right) {
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.o === right) { b.classList.add('right'); b.querySelector('.m').textContent = '✓'; }
+    else if (b === btn) { b.classList.add('wrong'); b.querySelector('.m').textContent = '✗'; }
+    else b.classList.add('dim');
+  });
+}
+
+function answer(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === it.a;
+  markOpts(btn, it.a);
+  $('sent').innerHTML = sentenceHTML(it, it.a, true);
+  record(it, ok, chosen, it.a);
+  tone(ok);
+  const why = !ok && it.why && it.why[chosen];
+  const gr = it.g ? `<p class="explain gr-line">🇬🇷 ${esc(it.g)}</p>` : '';
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok">
+      <h3>✓ ${praise()}</h3>
+      ${gr}
+      <p class="explain">${esc(it.rule)}</p>
+      <span class="formula">${esc(it.f)}</span>
+      ${nextBtn()}
+    </div>` : `
+    <div class="fb bad">
+      <h3>✗ Not quite. Here's why</h3>
+      <div class="compare">
+        <div class="you"><small>You chose</small><s>${esc(chosen)}</s></div>
+        <div class="right"><small>Correct</small><b>${esc(it.a)}</b></div>
+      </div>
+      ${gr}
+      ${why ? `<p class="explain"><span class="label">Why not “${esc(chosen)}”?</span>${esc(why)}</p>` : ''}
+      <p class="explain"><span class="label">The rule</span>${esc(it.rule)}</p>
+      <span class="formula">${esc(it.f)}</span>
+      ${retryNote()}
+      ${nextBtn()}
+    </div>`;
+  focusNext();
+}
+
+/* ---------- build the sentence (word tiles) ---------- */
+function splitS(s) { const m = s.match(/^(.*?)([.?!])$/); return m ? { words: m[1].split(' '), end: m[2] } : { words: s.split(' '), end: '' }; }
+const normS = s => norm(s).replace(/[.?!,]/g, '').replace(/\s+/g, ' ').trim();
+
+function renderBuild(it) {
+  const { words, end } = splitS(it.s);
+  let order;
+  do { order = shuffle([...words, ...(it.x || [])]); } while (words.length > 2 && order.slice(0, words.length).join(' ') === words.join(' '));
+  R.tiles = order.map(w => ({ w, used: false }));
+  R.built = []; R.end = end;
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">🧩 Build the sentence</span>
+        <button class="listen" aria-label="Listen" onclick="R.answered && sayCur()">🔊</button></div>
+      <p class="gr-prompt">🇬🇷 ${esc(it.g)}</p>
+      <div class="answer-line" id="line"></div>
+      <div class="tiles" id="tiles"></div>
+      ${it.x && it.x.length ? `<p class="hint-x">⚠️ One word is extra. Don't use it!</p>` : ''}
+      <div class="build-btns" id="bbtns"><button class="ghost" onclick="clearBuild()">↺ Clear</button><button class="start" id="chk" onclick="checkBuild()" disabled>Check</button></div>
+    </div>
+    <div id="fb"></div>`;
+  drawBuild();
+}
+function drawBuild() {
+  $('line').innerHTML = R.built.length
+    ? R.built.map((t, j) => `<button class="tile in" onclick="unpick(${j})">${esc(t.w)}${j === R.built.length - 1 ? esc(R.end) : ''}</button>`).join('')
+    : '<span class="line-ph">Tap the words in the right order 👇</span>';
+  $('tiles').innerHTML = R.tiles.map((t, k) => `<button class="tile${t.used ? ' used' : ''}" onclick="pickTile(${k})" ${t.used ? 'disabled' : ''}>${esc(t.w)}</button>`).join('');
+  $('chk').disabled = !R.built.length;
+}
+function pickTile(k) { if (R.answered) return; const t = R.tiles[k]; if (t.used) return; t.used = true; R.built.push(t); drawBuild(); }
+function unpick(j) { if (R.answered) return; const t = R.built.splice(j, 1)[0]; t.used = false; drawBuild(); }
+function clearBuild() { if (R.answered) return; R.tiles.forEach(t => t.used = false); R.built = []; drawBuild(); }
+
+function checkBuild() {
+  if (R.answered || !R.built.length) return;
+  R.answered = true;
+  const it = R.queue[R.i];
+  const yours = R.built.map(t => t.w).join(' ') + R.end;
+  const ok = [it.s, ...(it.alt || [])].map(normS).includes(normS(yours));
+  const target = splitS(it.s).words.map(normS);
+  $('line').innerHTML = R.built.map((t, j) => `<span class="tile ${ok || normS(t.w) === target[j] ? 'good' : 'badw'}">${esc(t.w)}${j === R.built.length - 1 ? esc(R.end) : ''}</span>`).join('');
+  $('tiles').classList.add('hidden'); $('bbtns').classList.add('hidden');
+  const hx = document.querySelector('.hint-x'); if (hx) hx.classList.add('hidden');
+  record(it, ok, yours, it.s);
+  tone(ok);
+  if (ok) say(yours);
+  $('fb').innerHTML = ok ? `
+    <div class="fb ok">
+      <h3>✓ ${praise()}</h3>
+      <p class="explain"><b>${esc(yours)}</b></p>
+      ${it.tip ? `<p class="explain">${esc(it.tip)}</p>` : ''}
+      <p class="say-row"><button class="say-btn" onclick="sayCur()">🔊 Listen again</button></p>
+      ${nextBtn()}
+    </div>` : `
+    <div class="fb bad">
+      <h3>✗ Almost! Look at the order</h3>
+      <div class="compare">
+        <div class="you"><small>You wrote</small><span>${esc(yours)}</span></div>
+        <div class="right"><small>Correct</small><b>${esc(it.s)}</b></div>
+      </div>
+      ${it.tip ? `<p class="explain"><span class="label">Tip</span>${esc(it.tip)}</p>` : ''}
+      <p class="say-row"><button class="say-btn" onclick="sayCur()">🔊 Listen</button></p>
+      ${retryNote()}
+      ${nextBtn()}
+    </div>`;
+  focusNext();
+}
+
+/* ---------- words (English ↔ Greek) ---------- */
+function renderWord(it) {
+  const dir = Math.random() < .5 ? 'en' : 'gr';
+  const val = x => dir === 'en' ? x.gr : x.word;
+  const pool = shuffle(WORD_ITEMS.filter(x => x !== it && x.gr !== it.gr && x.word !== it.word));
+  const ds = [...pool.filter(x => x.cat === it.cat), ...pool.filter(x => x.cat !== it.cat)].slice(0, 2);
+  R.wordAns = val(it); R.dir = dir;
+  const opts = shuffle([it, ...ds]).map(val);
+  $('stage').innerHTML = `
+    <div class="card">
+      <div class="card-top"><span class="tag">📖 Words · ${dir === 'en' ? 'English → Ελληνικά' : 'Ελληνικά → English'}</span>
+        <button class="listen" aria-label="Listen" onclick="(R.dir === 'en' || R.answered) && sayCur()">🔊</button></div>
+      ${dir === 'en'
+        ? `<p class="word-big">${esc(it.word)}</p><p class="word-sub">${esc(it.pos)} · What does it mean?</p>`
+        : `<p class="word-big gr">${esc(it.gr)}</p><p class="word-sub">Which English word?</p>`}
+    </div>
+    <div class="opts" id="opts">
+      ${opts.map((o, k) => `<button class="opt" data-o="${esc(o)}" onclick="answerWord(this)"><span class="k">${k + 1}</span><span>${esc(o)}</span><span class="m"></span></button>`).join('')}
+    </div>
+    <div id="fb"></div>`;
+  if (dir === 'en') setTimeout(() => say(it.word), 250);
+}
+
+function answerWord(btn) {
+  if (R.answered) return;
+  R.answered = true;
+  const it = R.queue[R.i], chosen = btn.dataset.o, ok = chosen === R.wordAns;
+  markOpts(btn, R.wordAns);
+  record(it, ok, chosen, R.wordAns);
+  tone(ok);
+  if (R.dir === 'gr') say(it.word);
+  const card = `
+      <p class="explain"><b style="font-size:18px">${esc(it.word)}</b> = <span class="gr-line">🇬🇷 ${esc(it.gr)}</span> · 🇸🇪 ${esc(it.sv)}</p>
+      <p class="explain">${esc(it.def)}</p>`;
+  $('fb').innerHTML = ok ? `<div class="fb ok"><h3>✓ ${praise()}</h3>${card}${nextBtn()}</div>` : `
+    <div class="fb bad"><h3>✗ Not quite</h3>
+      <div class="compare">
+        <div class="you"><small>You chose</small><s>${esc(chosen)}</s></div>
+        <div class="right"><small>Correct</small><b>${esc(R.wordAns)}</b></div>
+      </div>${card}${retryNote()}${nextBtn()}</div>`;
+  focusNext();
+}
+
+/* ---------- shared ---------- */
+const norm = s => String(s).trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+const PRAISE = ['Correct!', 'Perfect!', 'Exactly!', 'Well done!', 'Bravo!', 'Τέλεια!', 'Brilliant!'];
+const praise = () => PRAISE[Math.random() * PRAISE.length | 0];
+const nextBtn = () => {
+  if (R.pending) {
+    const iv = ivlFor(S.srs[R.pending.it.id]);
+    return `<p class="grade-q">How easy was it? (it comes back in…)</p><div class="grades">
+      <button class="hard" onclick="grade('hard')">Hard<small>${fmtIvl(iv.hard)}</small></button>
+      <button class="good" id="next" onclick="grade('good')">Good<small>${fmtIvl(iv.good)}</small></button>
+      <button class="easy" onclick="grade('easy')">Easy<small>${fmtIvl(iv.easy)}</small></button></div>`;
+  }
+  return `<button class="next" id="next" onclick="next()">${R.i + 1 >= R.queue.length ? 'See my results' : 'Continue →'}</button>`;
+};
+function grade(g) {
+  const p = R.pending; if (!p) return next();
+  R.pending = null; R.graded.add(p.it.id);
+  logEvent(p.it, true, p.yours, g, applyGrade(p.it.id, g));
+  next();
+}
+const retryNote = () => R.justQueued ? `<p class="again-note">↻ This one will come back at the end.</p>` : '';
+function focusNext() { setTimeout(() => { const n = $('next'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 80); }
+
+function record(it, ok, yours, right) {
+  R.justQueued = false;
+  if (R.i < R.base) R.results[R.i] = ok;
+  S.seen[it.id] = (S.seen[it.id] || 0) + 1;
+  if (ok) {
+    S.right[it.id] = true;
+    if (R.i < R.base) S.mistakes = S.mistakes.filter(x => x !== it.id);
+  } else {
+    delete S.right[it.id];
+    if (!S.mistakes.includes(it.id)) S.mistakes.push(it.id);
+    if (R.i < R.base) R.wrongLog.push({ it, yours, right });
+    if (R.mode === 'review') {
+      R.re[it.id] = (R.re[it.id] || 0) + 1;
+      if (R.re[it.id] <= 3) { R.queue.push(it); R.justQueued = true; }
+    } else if (!R.retried.has(it.id)) { R.retried.add(it.id); R.queue.push(it); R.justQueued = true; }
+  }
+  logDay(ok);
+  R.pending = null;
+  if (R.mode === 'review' && !R.graded.has(it.id)) {
+    if (ok) R.pending = { it, yours };
+    else { R.graded.add(it.id); logEvent(it, false, yours, 'again', applyGrade(it.id, 'again')); }
+  } else logEvent(it, ok, yours);
+  if (S.lastDay !== day()) { S.streak = S.lastDay === day(new Date(Date.now() - 864e5)) ? S.streak + 1 : 1; S.lastDay = day(); }
+  $('streak').textContent = S.streak;
+  touch(); save();
+  renderDots();
+}
+
+function next() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (R.i + 1 < R.queue.length) { R.i++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else results();
+}
+
+function results() {
+  const score = R.results.filter(x => x).length, n = R.base;
+  const msg = score === n ? ['Perfect round! 🎉', 'Everything was right.']
+            : score >= n * .7 ? ['Great work! 💪', 'Just a few to learn. Look at them below.']
+            : ['Good practice 🙂', 'These are exactly the ones to learn. Read them below.'];
+  if (R.mode === 'review') {
+    const tm = addDays(day(), 1), dueTm = Object.values(S.srs).filter(c => c.due <= tm).length;
+    msg[0] = 'Today\'s practice is done ✅';
+    msg[1] = `${score}/${n} right the first time. Tomorrow: about ${dueTm} reviews + new ones. Τα λέμε αύριο!`;
+  }
+  const line = w => w.it.kind === 'build' ? `<b>${esc(w.it.s)}</b><p>You wrote: <s>${esc(w.yours)}</s></p>`
+    : w.it.kind === 'words' ? `<b>${esc(w.it.word)}</b> = ${esc(w.it.gr)}<p>Not “${esc(w.yours)}”. ${esc(w.it.def)}</p>`
+    : `${esc(plain(w.it, w.it.a)).replace(esc(w.it.a), `<b>${esc(w.it.a)}</b>`)}<p>Not “${esc(w.yours)}”. ${esc(w.it.rule)}</p>`;
+  $('results').innerHTML = `
+    <div class="card result-hero">
+      <div class="big">${score}/${n}</div>
+      <h2>${msg[0]}</h2><p>${msg[1]}</p>
+    </div>
+    ${R.wrongLog.length ? `<div class="section-title">Learn these</div><div class="review">${R.wrongLog.map(w => `<div class="item">${line(w)}</div>`).join('')}</div>` : ''}
+    <div class="row">
+      ${S.mistakes.length ? `<button class="start" onclick="start('mistakes')">🎯 Practise my mistakes (${S.mistakes.length})</button>` : ''}
+      <button class="${S.mistakes.length ? 'ghost' : 'start'}" onclick="start('${R.mode === 'mistakes' || R.mode === 'review' ? 'mixed' : R.mode}')">▶ ${R.mode === 'review' ? 'Extra practice: 10 more' : 'Another 10'}</button>
+      <button class="ghost" onclick="goHome()">Home</button>
+    </div>`;
+  show('results');
+  if (score >= n * .7) confetti();
+}
+
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#245c46', '#d9a441', '#1d4f91', '#ffffff', '#e4f1ea'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = cols[i % cols.length];
+    p.style.animationDelay = Math.random() * .5 + 's';
+    p.style.animationDuration = 1.2 + Math.random() * .9 + 's';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 2600);
+}
+
+document.addEventListener('keydown', e => {
+  if (!R || $('quiz').classList.contains('hidden')) return;
+  const it = R.queue[R.i];
+  if (!R.answered && /^[1-3]$/.test(e.key) && it.kind !== 'build') {
+    const b = document.querySelectorAll('.opt')[+e.key - 1]; if (b) b.click();
+  } else if (!R.answered && e.key === 'Enter' && it.kind === 'build') { e.preventDefault(); checkBuild();
+  } else if (!R.answered && e.key === 'Backspace' && it.kind === 'build' && R.built.length) { e.preventDefault(); unpick(R.built.length - 1);
+  } else if (R.answered && R.pending && /^[1-3]$/.test(e.key)) { grade(['hard', 'good', 'easy'][+e.key - 1]);
+  } else if (R.answered && e.key === 'Enter' && document.activeElement.id !== 'next') { e.preventDefault(); R.pending ? grade('good') : next(); }
+});
+
+load();
+initSrs();
+pull();
+flushSoon();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+renderHome();
+</script>
+</body>
+</html>
