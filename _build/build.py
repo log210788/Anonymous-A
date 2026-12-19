@@ -22,6 +22,17 @@ TRANSCRIPT = ROOT / "transcripts" / "12-15-2026.txt"
 REDACT = [("09:16", "11:32")]
 REDACT_TEXT = "(A personal part of our conversation is not included here.)"
 TEACHER, STUDENT = "Louie", "Maria"
+OUTFILE = "lesson-01.html"
+CONFIG = {
+    "lessonNumber": "Lesson 01", "lessonDate": "15 December 2026",
+    "lessonSubtitle": "First Lesson (Trial) • Getting to Know You",
+    "heroHeadingHtml": 'Welcome, Maria — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English',
+    "heroIntroText": "Here is your tidy transcript from our first lesson, with timestamps. Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Greek and Swedish. The note-taker's hearing mistakes are fixed for you.",
+    "spotlight": "immersed",
+}
+FLASHCARDS = ['immersed','destination','affordable','series','recommend','flashcards','remind','youngest','oldest','motivation','economist','wrap-up']
+# Lesson links shown at the top of every lesson page: (label, file)
+LESSONS = [("Lesson 1 · 15 Dec", "lesson-01.html"), ("Lesson 2 · 19 Dec", "index.html")]
 
 CHAPTERS = [
     ("00:00", "Chapter I • Hello & a Busy December"),
@@ -265,12 +276,12 @@ def build():
     J = lambda o: json.dumps(o, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
     config = {
-        "studentName": STUDENT, "lessonNumber": "Lesson 01", "lessonDate": "15 December 2026",
-        "lessonSubtitle": "First Lesson (Trial) • Getting to Know You",
+        "studentName": STUDENT, "lessonNumber": CONFIG["lessonNumber"], "lessonDate": CONFIG["lessonDate"],
+        "lessonSubtitle": CONFIG["lessonSubtitle"],
         "l1FlagAndLabel": "🇬🇷 Ελληνικά · 🇸🇪 Svenska:",
-        "heroHeadingHtml": 'Welcome, Maria — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English',
-        "heroIntroText": "Here is your tidy transcript from our first lesson, with timestamps. Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Greek and Swedish. The note-taker's hearing mistakes are fixed for you.",
-        "defaultSpotlightKey": "immersed" if "immersed" in vocab_db else next(iter(vocab_db)),
+        "heroHeadingHtml": CONFIG["heroHeadingHtml"],
+        "heroIntroText": CONFIG["heroIntroText"],
+        "defaultSpotlightKey": CONFIG["spotlight"] if CONFIG["spotlight"] in vocab_db else next(iter(vocab_db)),
     }
     data_block = f"""const LESSON_CONFIG = {J(config)};
 
@@ -296,7 +307,7 @@ def build():
 
     const CULTURAL_PLACES = {J(PLACES)};
 
-    const FLASHCARD_KEYS = ['immersed','destination','affordable','series','recommend','flashcards','remind','youngest','oldest','motivation','economist','wrap-up'].filter(k => VOCAB_DB[k]);
+    const FLASHCARD_KEYS = {J(FLASHCARDS)}.filter(k => VOCAB_DB[k]);
     const QUIZ_QUESTIONS = {J(QUIZ)};
 
     """
@@ -330,7 +341,16 @@ def build():
     p = out.index('id="tab-panel-practice"')
     end = out.index("</section>", p)
     out = out[:end] + EXTRA_PRACTICE_CARD + "    " + out[end:]
-    (ROOT / "index.html").write_text(out, encoding="utf-8")
+    nav = "".join(
+        (f'<span style="background:#8a5a2b;color:#fff;padding:4px 12px;border-radius:99px;font-weight:600">{esc(lab)}</span>' if f == OUTFILE
+         else f'<a href="{f}" style="background:#f1e9da;color:#5b4a36;padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:600">{esc(lab)}</a>')
+        for lab, f in LESSONS)
+    bar = (f'\n  <nav class="no-print" aria-label="Your lessons" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;'
+           f'padding:8px 12px;background:#fbf9f5;border-bottom:1px solid #e6decb;font:14px system-ui,sans-serif">'
+           f'<span style="color:#6b645b;padding:4px 4px">📚 Your lessons:</span>{nav}</nav>')
+    bi = out.index(">", out.index("<body")) + 1
+    out = out[:bi] + bar + out[bi:]
+    (ROOT / OUTFILE).write_text(out, encoding="utf-8")
 
     # Rule 7: pre-flight checks
     assert not [x for x in ("â€", "ðŸ", "Ã¤") if x in out], "mojibake"

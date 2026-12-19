@@ -2,3 +2,4 @@ teacher/
 transcripts/
 *.zip
 *.webm
+__pycache__/

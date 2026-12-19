@@ -233,6 +233,7 @@
   </style>
 </head>
 <body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+  <nav class="no-print" aria-label="Your lessons" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 12px;background:#fbf9f5;border-bottom:1px solid #e6decb;font:14px system-ui,sans-serif"><span style="color:#6b645b;padding:4px 4px">📚 Your lessons:</span><a href="lesson-01.html" style="background:#f1e9da;color:#5b4a36;padding:4px 12px;border-radius:99px;text-decoration:none;font-weight:600">Lesson 1 · 15 Dec</a><span style="background:#8a5a2b;color:#fff;padding:4px 12px;border-radius:99px;font-weight:600">Lesson 2 · 19 Dec</span></nav>
 
   <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
   <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
@@ -500,14 +501,14 @@
       </div>
     
       <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
-        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Next Lesson, Homework &amp; Your Flashcards</h3>
+        <h3 class="font-serif text-2xl font-bold text-slatewarm-900">What's Next, Homework &amp; Your Flashcards</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-stone-700 leading-relaxed">
-          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">📅 Next lesson (50 min)</p>
-            <p>1. Your dinner story again, in the past.<br>2. <b>I have lived… for…</b> (present perfect).<br>3. You interview Louie: real questions!<br>4. A short <i>Friends</i> clip.</p></div>
+          <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">📅 Next lesson</p>
+            <p>Tell me your family's <b>itinerary</b> for China: where, when, what you're going to do. I'll tell you mine!</p></div>
           <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🏠 Homework</p>
-            <p>1. Write 3 sentences: <b>I have … for …</b><br>2. Tell the dinner story out loud for 1 minute.<br>3. Watch one episode of <i>Friends</i> and note 5 new words.</p></div>
+            <p>Coming soon: your <b>daily practice for your phone</b> and an easy <b>English book with audio</b> for the plane.</p></div>
           <div class="sanctuary-subcard rounded-2xl p-4"><p class="font-semibold text-sage-800 mb-1">🃏 Flashcards to download</p>
-            <p>24 cards from this lesson, ready for your flashcard app:<br><a class="font-semibold text-autumn-700 underline" href="notes/flashcards.csv" download>Download flashcards.csv</a></p></div>
+            <p>The new words from Lesson 2, ready for your flashcard app:<br><a class="font-semibold text-autumn-700 underline" href="notes/flashcards-lesson-02.csv" download>Download flashcards-lesson-02.csv</a></p></div>
         </div>
       </div>
     </section>
@@ -520,483 +521,375 @@
     // =========================================================================
     const LESSON_CONFIG = {
  "studentName": "Maria",
- "lessonNumber": "Lesson 01",
- "lessonDate": "15 December 2026",
- "lessonSubtitle": "First Lesson (Trial) • Getting to Know You",
+ "lessonNumber": "Lesson 02",
+ "lessonDate": "19 December 2026",
+ "lessonSubtitle": "Closing the Budget, China & Jeopardy!",
  "l1FlagAndLabel": "🇬🇷 Ελληνικά · 🇸🇪 Svenska:",
- "heroHeadingHtml": "Welcome, Maria — Your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span> for English",
- "heroIntroText": "Here is your tidy transcript from our first lesson, with timestamps. Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Greek and Swedish. The note-taker's hearing mistakes are fixed for you.",
- "defaultSpotlightKey": "immersed"
+ "heroHeadingHtml": "Welcome back, Maria — Lesson 2 in your <span class=\"text-autumn-700 italic font-semibold\">Peaceful Sanctuary<\/span>",
+ "heroIntroText": "Here is the transcript of our second lesson: the year-end budget, your family trip to China, and our first game of Jeopardy! Hover over (or tap) a highlighted word to see its meaning, level and pronunciation, plus the word in Greek and Swedish. Lesson 1 is still here: use the buttons at the top.",
+ "defaultSpotlightKey": "every-other-day"
 };
 
     const VOCAB_DB = {
- "wrap-up": {
-  "word": "wrap up (the year)",
-  "ipa": "/ræp ˈʌp/",
-  "pos": "phrasal verb",
-  "level": "B2",
-  "time": "00:42",
-  "turnId": "turn-6",
-  "cat": "work",
-  "def": "To finish something completely, e.g. close all the budgets at the end of the year.",
-  "quote": "Louie (00:42): \"…You're wrapping up the year. You're wrapping up the year. Finishing up budgets…\"",
-  "l1": "🇬🇷 κλείνω / ολοκληρώνω  ·  🇸🇪 avsluta / runda av"
- },
- "economist": {
-  "word": "economist",
-  "ipa": "/ɪˈkɒn.ə.mɪst/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "00:17",
-  "turnId": "turn-5",
-  "cat": "work",
-  "def": "A person whose job is to study money, budgets and the economy. Remember: I'm AN economist.",
-  "quote": "Maria (00:17): \"…very tired because it's I had a lot of job. I am economist. And this December is our the month I don't know the order,…\"",
-  "l1": "🇬🇷 οικονομολόγος  ·  🇸🇪 ekonom"
- },
- "budget": {
-  "word": "budget",
-  "ipa": "/ˈbʌdʒ.ɪt/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "00:42",
-  "turnId": "turn-6",
-  "cat": "work",
-  "def": "A plan of how much money you can spend.",
-  "quote": "Louie (00:42): \"…ping up the year. You're wrapping up the year. Finishing up budgets, getting them ready for next year.…\"",
-  "l1": "🇬🇷 προϋπολογισμός  ·  🇸🇪 budget"
- },
- "approximately": {
-  "word": "approximately",
-  "ipa": "/əˈprɒk.sɪ.mət.li/",
-  "pos": "adverb",
-  "level": "B1",
-  "time": "01:15",
-  "turnId": "turn-12",
-  "cat": "everyday",
-  "def": "Not exactly, but close. Also: about, roughly.",
-  "quote": "Louie (01:15): \"…Yeah, approximately, approximately. Approximately. Yeah, approximately.  I can…\"",
-  "l1": "🇬🇷 περίπου  ·  🇸🇪 ungefär"
- },
- "in-the-background": {
-  "word": "in the background",
-  "ipa": "/ɪn ðə ˈbæk.ɡraʊnd/",
+ "closing-the-budget": {
+  "word": "closing the budget",
+  "ipa": "/ˈkləʊ.zɪŋ ðə ˈbʌdʒ.ɪt/",
   "pos": "phrase",
-  "level": "B1",
-  "time": "01:15",
-  "turnId": "turn-12",
-  "cat": "everyday",
-  "def": "Behind the main sound or picture; not the main thing.",
-  "quote": "Louie (01:15): \"…quickly sort out some audio problems. I can hear something in the background.…\"",
-  "l1": "🇬🇷 στο βάθος  ·  🇸🇪 i bakgrunden"
- },
- "noise-cancelling": {
-  "word": "noise cancelling",
-  "ipa": "/ˈnɔɪz ˌkæn.səl.ɪŋ/",
-  "pos": "noun",
   "level": "B2",
-  "time": "01:41",
-  "turnId": "turn-14",
-  "cat": "everyday",
-  "def": "Technology in headphones that removes background noise.",
-  "quote": "Louie (01:41): \"…You can hear it as well. I'm going to put some noise cancelling on. Okay. Can you hear me? Can you hear me well? Yes, I can…\"",
-  "l1": "🇬🇷 ακύρωση θορύβου  ·  🇸🇪 brusreducering"
+  "time": "01:30",
+  "turnId": "turn-13",
+  "cat": "work",
+  "def": "Finishing all the numbers for the year (or half-year) so the accounts are complete.",
+  "quote": "Lewis (01:30): \"…End of your accounting end of year uh finishing the budget closing the budget.…\"",
+  "l1": "🇬🇷 κλείσιμο προϋπολογισμού  ·  🇸🇪 bokslut / stänga budgeten"
  },
- "in-your-own-words": {
-  "word": "in your own words",
-  "ipa": "/ɪn jɔːr əʊn wɜːdz/",
-  "pos": "phrase",
-  "level": "B1",
-  "time": "02:02",
-  "turnId": "turn-16",
-  "cat": "phrases",
-  "def": "Say it your way, not by repeating someone else.",
-  "quote": "Louie (02:02): \"…out yourself and I would love to know why are we here today in your own words? What are your goals? What are you hoping to achieve? Why a…\"",
-  "l1": "🇬🇷 με τα δικά σου λόγια  ·  🇸🇪 med egna ord"
- },
- "achieve": {
-  "word": "achieve",
-  "ipa": "/əˈtʃiːv/",
-  "pos": "verb",
-  "level": "B1",
-  "time": "02:02",
-  "turnId": "turn-16",
-  "cat": "learning",
-  "def": "To reach a goal after effort.",
-  "quote": "Louie (02:02): \"…your own words? What are your goals? What are you hoping to achieve? Why are we here today?…\"",
-  "l1": "🇬🇷 πετυχαίνω  ·  🇸🇪 uppnå"
- },
- "peak": {
-  "word": "peak",
-  "ipa": "/piːk/",
-  "pos": "noun",
-  "level": "B2",
-  "time": "02:34",
-  "turnId": "turn-17",
-  "cat": "everyday",
-  "def": "The highest point. For a decision, say: 'that was the moment I decided'.",
-  "quote": "Maria (02:34): \"…eed. English I like. So for example, 2 weeks ago it was the peak that I decided to begin English. Because 2 weeks ago I had…\"",
-  "l1": "🇬🇷 κορύφωση  ·  🇸🇪 topp / höjdpunkt"
- },
- "international-language": {
-  "word": "international language",
-  "ipa": "/ˌɪn.təˈnæʃ.ən.əl ˈlæŋ.ɡwɪdʒ/",
+ "end-of-year": {
+  "word": "end-of-year accounting",
+  "ipa": "/ˌend əv ˈjɪər əˈkaʊn.tɪŋ/",
   "pos": "noun phrase",
-  "level": "B1",
-  "time": "17:07",
-  "turnId": "turn-71",
-  "cat": "learning",
-  "def": "A language that people from many countries use together.",
-  "quote": "Maria (17:07): \"…I hear every day Swedish I must speak Swedish So English is international language, but I don't need every day. So it's more difficult.…\"",
-  "l1": "🇬🇷 διεθνής γλώσσα  ·  🇸🇪 internationellt språk"
+  "level": "B2",
+  "time": "01:09",
+  "turnId": "turn-9",
+  "cat": "work",
+  "def": "The work accountants and economists do to close the year.",
+  "quote": "Lewis (01:09): \"…End of year budget the end of year accounting end of your accounting.…\"",
+  "l1": "🇬🇷 λογιστικό κλείσιμο χρήσης  ·  🇸🇪 årsbokslut"
  },
- "grab": {
-  "word": "grab",
-  "ipa": "/ɡræb/",
-  "pos": "verb",
+ "in-the-weeds": {
+  "word": "in the weeds",
+  "ipa": "/ɪn ðə ˈwiːdz/",
+  "pos": "idiom",
+  "level": "C1",
+  "time": "33:11",
+  "turnId": "turn-183",
+  "cat": "work",
+  "def": "(informal) Extremely busy, with too much to do.",
+  "quote": "Lewis (33:11): \"…axing. Going skiing, relaxing. Some are, we say in England, in the weeds. In the weeds. It means very busy. They're very, very busy.…\"",
+  "l1": "🇬🇷 πνιγμένος στη δουλειά  ·  🇸🇪 upp över öronen"
+ },
+ "occupation": {
+  "word": "occupation",
+  "ipa": "/ˌɒk.jəˈpeɪ.ʃən/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "31:25",
+  "turnId": "turn-175",
+  "cat": "work",
+  "def": "Your job title: what you are (economist, teacher).",
+  "quote": "Lewis (31:25): \"…work is the thing that you are doing, right? A job is your occupation. So you wouldn't do a doctor. You wouldn't do an accountant…\"",
+  "l1": "🇬🇷 επάγγελμα  ·  🇸🇪 yrke"
+ },
+ "subscription": {
+  "word": "subscription",
+  "ipa": "/səbˈskrɪp.ʃən/",
+  "pos": "noun",
   "level": "B1",
-  "time": "04:03",
+  "time": "02:34",
   "turnId": "turn-18",
   "cat": "everyday",
-  "def": "(informal) To take or get something quickly.",
-  "quote": "Louie (04:03): \"…hing: the notes, what we look at afterwards. So I will just grab them right now. Okay, here we go. So……\"",
-  "l1": "🇬🇷 πιάνω / παίρνω γρήγορα  ·  🇸🇪 ta / hämta snabbt"
+  "def": "Paying regularly (e.g. every month) for a service.",
+  "quote": "Maria (02:34): \"…very month, but I think that I will finish with subjection, subscription. Because for me, I believe that it's better to separate les…\"",
+  "l1": "🇬🇷 συνδρομή  ·  🇸🇪 prenumeration"
  },
- "to-be-honest": {
-  "word": "to be honest",
-  "ipa": "/tə bi ˈɒn.ɪst/",
+ "a-la-carte": {
+  "word": "à la carte",
+  "ipa": "/ˌɑː lɑː ˈkɑːt/",
   "pos": "phrase",
-  "level": "B1",
-  "time": "05:35",
-  "turnId": "turn-20",
-  "cat": "phrases",
-  "def": "Used before saying what you really think.",
-  "quote": "Louie (05:35): \"…Yeah, I think, to be honest, I think 50 minutes is better because of the conversation p…\"",
-  "l1": "🇬🇷 για να είμαι ειλικρινής  ·  🇸🇪 ärligt talat"
+  "level": "C1",
+  "time": "04:26",
+  "turnId": "turn-19",
+  "cat": "everyday",
+  "def": "Choosing and paying for things one by one, not as a package.",
+  "quote": "Lewis (04:26): \"…À la carte, à la carte. Exactly. Exactly, no problem at all, no proble…\"",
+  "l1": "🇬🇷 κατ' επιλογή (à la carte)  ·  🇸🇪 à la carte / styckvis"
  },
- "transcript": {
-  "word": "transcript",
-  "ipa": "/ˈtræn.skrɪpt/",
-  "pos": "noun",
-  "level": "B2",
-  "time": "05:49",
-  "turnId": "turn-22",
-  "cat": "learning",
-  "def": "A written copy of everything that was said.",
-  "quote": "Louie (05:49): \"…your own notes, but at the end of every lesson you get the transcript from me.…\"",
-  "l1": "🇬🇷 απομαγνητοφώνηση  ·  🇸🇪 transkription / utskrift"
- },
- "portal": {
-  "word": "portal",
-  "ipa": "/ˈpɔː.təl/",
-  "pos": "noun",
-  "level": "B2",
-  "time": "06:08",
-  "turnId": "turn-24",
-  "cat": "learning",
-  "def": "A website that is your one entrance to everything, like this page!",
-  "quote": "Louie (06:08): \"…e. So from me, you get a website, and it updates. It's your portal from me. So you only have one address, so it's easy. No, no…\"",
-  "l1": "🇬🇷 πύλη (ιστότοπος)  ·  🇸🇪 portal"
- },
- "structure": {
-  "word": "structure",
-  "ipa": "/ˈstrʌk.tʃə/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "08:09",
-  "turnId": "turn-33",
-  "cat": "learning",
-  "def": "An organised plan: grammar, listening, exercises.",
-  "quote": "Louie (08:09): \"…No, no. No, and the other part is structure, is structure, and we go through that as, as we learn, for…\"",
-  "l1": "🇬🇷 δομή  ·  🇸🇪 struktur"
- },
- "practise": {
-  "word": "practise",
-  "ipa": "/ˈpræk.tɪs/",
+ "pause": {
+  "word": "pause (your subscription)",
+  "ipa": "/pɔːz/",
   "pos": "verb",
   "level": "B1",
-  "time": "07:23",
-  "turnId": "turn-31",
-  "cat": "learning",
-  "def": "To do something again and again to get better. (UK: practise = verb, practice = noun.)",
-  "quote": "Louie (07:23): \"…nversation part. So we talk a lot. Because here is where we practice everything, conversation, work, business, friends, everythi…\"",
-  "l1": "🇬🇷 εξασκούμαι  ·  🇸🇪 öva"
- },
- "useful": {
-  "word": "useful",
-  "ipa": "/ˈjuːs.fəl/",
-  "pos": "adjective",
-  "level": "A2",
-  "time": "08:09",
-  "turnId": "turn-33",
+  "time": "06:30",
+  "turnId": "turn-27",
   "cat": "everyday",
-  "def": "Helping you to do something.",
-  "quote": "Louie (08:09): \"…your level, okay, so I would love to know what is the most useful thing you bought this year? What is the most useful? Do you…\"",
-  "l1": "🇬🇷 χρήσιμος  ·  🇸🇪 användbar"
+  "def": "To stop something for a short time and start again later.",
+  "quote": "Lewis (06:30): \"…and I will send you the instructions now please provide to pause your subscription. You can pause it. So if you click on me.…\"",
+  "l1": "🇬🇷 παγώνω / κάνω παύση  ·  🇸🇪 pausa"
  },
- "helpful": {
-  "word": "helpful",
-  "ipa": "/ˈhelp.fəl/",
+ "cheapest": {
+  "word": "the cheapest",
+  "ipa": "/ˈtʃiː.pɪst/",
   "pos": "adjective",
   "level": "A2",
-  "time": "08:43",
-  "turnId": "turn-35",
-  "cat": "everyday",
-  "def": "Giving help. People can be helpful too.",
-  "quote": "Louie (08:43): \"…Yes, yes. Useful about? The most helpful thing you have bought this year. What have you bought that'…\"",
-  "l1": "🇬🇷 βοηθητικός  ·  🇸🇪 hjälpsam"
- },
- "motivation": {
-  "word": "motivation",
-  "ipa": "/ˌməʊ.tɪˈveɪ.ʃən/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "11:34",
-  "turnId": "turn-38",
-  "cat": "family",
-  "def": "The reason or energy that makes you want to do something.",
-  "quote": "Louie (11:34): \"…Well, they're your motivation. They're your motivation, yes. Lovely, lovely. Oh, may I as…\"",
-  "l1": "🇬🇷 κίνητρο  ·  🇸🇪 motivation"
- },
- "youngest": {
-  "word": "youngest",
-  "ipa": "/ˈjʌŋ.ɡɪst/",
-  "pos": "adjective",
-  "level": "A2",
-  "time": "12:27",
-  "turnId": "turn-44",
-  "cat": "family",
-  "def": "The child who is the least old: my youngest (son).",
-  "quote": "Louie (12:27): \"…Youngest son.…\"",
-  "l1": "🇬🇷 ο μικρότερος  ·  🇸🇪 yngst"
- },
- "oldest": {
-  "word": "oldest / eldest",
-  "ipa": "/ˈəʊl.dɪst/",
-  "pos": "adjective",
-  "level": "A2",
-  "time": "12:39",
-  "turnId": "turn-46",
-  "cat": "family",
-  "def": "The child who is the most old: my oldest / my eldest.",
-  "quote": "Louie (12:39): \"…You can say biggest oldest biggest my oldest.…\"",
-  "l1": "🇬🇷 ο μεγαλύτερος  ·  🇸🇪 äldst"
- },
- "interests": {
-  "word": "interests",
-  "ipa": "/ˈɪn.trəsts/",
-  "pos": "noun",
-  "level": "A2",
-  "time": "12:07",
-  "turnId": "turn-42",
-  "cat": "family",
-  "def": "Things you like doing or learning about.",
-  "quote": "Louie (12:07): \"…your children like? What are your what are your children's interests at the moment?…\"",
-  "l1": "🇬🇷 ενδιαφέροντα  ·  🇸🇪 intressen"
- },
- "martial-arts": {
-  "word": "Muay Thai / jiu-jitsu",
-  "ipa": "/ˌmuː.aɪ ˈtaɪ/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "12:55",
-  "turnId": "turn-49",
-  "cat": "family",
-  "def": "Martial arts: fighting sports from Thailand and Japan/Brazil.",
-  "quote": "Maria (12:55): \"…This is and both has both have activity and activity Muay Thai Jiu-Jitsu.…\"",
-  "l1": "🇬🇷 πολεμικές τέχνες  ·  🇸🇪 kampsport"
- },
- "destination": {
-  "word": "destination",
-  "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "13:34",
-  "turnId": "turn-53",
+  "time": "12:17",
+  "turnId": "turn-66",
   "cat": "travel",
-  "def": "The place you are travelling to. Say: A destination.",
-  "quote": "Maria (13:34): \"…ke to travel to travel I don't know where where but it's an destination that we said that we would like to travel.…\"",
-  "l1": "🇬🇷 προορισμός  ·  🇸🇪 resmål"
+  "def": "Costing the least money of all.",
+  "quote": "Maria (12:17): \"…Because it was the cheapest destination. From Sweden. We have also Japan, but it was ve…\"",
+  "l1": "🇬🇷 το φθηνότερο  ·  🇸🇪 billigast"
  },
- "affordable": {
-  "word": "affordable",
-  "ipa": "/əˈfɔː.də.bəl/",
+ "climate": {
+  "word": "climate",
+  "ipa": "/ˈklaɪ.mət/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "10:14",
+  "turnId": "turn-52",
+  "cat": "travel",
+  "def": "The usual weather of a place.",
+  "quote": "Maria (10:14): \"…s good. So for this reason I say, nay, I need a little warm climate. Vietnam is only, is only warm.…\"",
+  "l1": "🇬🇷 κλίμα  ·  🇸🇪 klimat"
+ },
+ "temperature": {
+  "word": "temperature",
+  "ipa": "/ˈtem.prə.tʃər/",
+  "pos": "noun",
+  "level": "A2",
+  "time": "10:44",
+  "turnId": "turn-55",
+  "cat": "travel",
+  "def": "How hot or cold something is (13 degrees).",
+  "quote": "Lewis (10:44): \"…The temperature now, in Hanoi, let's have a look. I think if I feel cold no…\"",
+  "l1": "🇬🇷 θερμοκρασία  ·  🇸🇪 temperatur"
+ },
+ "terrified": {
+  "word": "terrified (of flying)",
+  "ipa": "/ˈter.ə.faɪd/",
   "pos": "adjective",
   "level": "B2",
-  "time": "13:54",
-  "turnId": "turn-54",
+  "time": "13:45",
+  "turnId": "turn-69",
   "cat": "travel",
-  "def": "Not expensive; you have enough money for it.",
-  "quote": "Louie (13:54): \"…the beaches the the little sorry the little town it's very affordable as well and the it's very beautiful and it has everything f…\"",
-  "l1": "🇬🇷 οικονομικά προσιτός  ·  🇸🇪 prisvärd"
+  "def": "Very, very afraid.",
+  "quote": "Lewis (13:45): \"…to have a job. Okay, so I, my, I know a lady and she, she's terrified of flying, but she flies from Brazil to England. Such a lon…\"",
+  "l1": "🇬🇷 τρομοκρατημένος  ·  🇸🇪 livrädd"
  },
- "historic-buildings": {
-  "word": "historic buildings",
-  "ipa": "/hɪˈstɒr.ɪk ˈbɪl.dɪŋz/",
+ "occupied": {
+  "word": "keep yourself occupied",
+  "ipa": "/ˈɒk.jə.paɪd/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "13:45",
+  "turnId": "turn-69",
+  "cat": "travel",
+  "def": "Busy doing something, so your mind doesn't worry.",
+  "quote": "Lewis (13:45): \"…as things to complete on the trip. I think to keep yourself occupied is quite important. However, after about an hour, I think t…\"",
+  "l1": "🇬🇷 απασχολημένος  ·  🇸🇪 sysselsatt"
+ },
+ "get-used-to": {
+  "word": "get used to",
+  "ipa": "/ɡet ˈjuːst tə/",
+  "pos": "phrase",
+  "level": "B1",
+  "time": "13:45",
+  "turnId": "turn-69",
+  "cat": "everyday",
+  "def": "Slowly start to feel normal about something new.",
+  "quote": "Lewis (13:45): \"…r, after about an hour, I think that you will find that you get used to it, right? Especially if you keep yourself focused on somet…\"",
+  "l1": "🇬🇷 συνηθίζω  ·  🇸🇪 vänja sig vid"
+ },
+ "adapts": {
+  "word": "adapt",
+  "ipa": "/əˈdæpt/",
+  "pos": "verb",
+  "level": "B2",
+  "time": "13:45",
+  "turnId": "turn-69",
+  "cat": "everyday",
+  "def": "To change to fit a new situation.",
+  "quote": "Lewis (13:45): \"…ly fit in, okay? You accept where you are. Okay, your brain adapts. Okay, your brain adapts. So, I think it's just settle down…\"",
+  "l1": "🇬🇷 προσαρμόζομαι  ·  🇸🇪 anpassa sig"
+ },
+ "download": {
+  "word": "download",
+  "ipa": "/ˌdaʊnˈləʊd/",
+  "pos": "verb",
+  "level": "A2",
+  "time": "17:09",
+  "turnId": "turn-75",
+  "cat": "learning",
+  "def": "To copy a file from the internet to your phone or computer.",
+  "quote": "Lewis (17:09): \"…kay? So do you have what I'll do is I'll make it so you can download it, okay?…\"",
+  "l1": "🇬🇷 κατεβάζω  ·  🇸🇪 ladda ner"
+ },
+ "alumni": {
+  "word": "alumni",
+  "ipa": "/əˈlʌm.naɪ/",
+  "pos": "noun",
+  "level": "C1",
+  "time": "20:25",
+  "turnId": "turn-107",
+  "cat": "everyday",
+  "def": "People who studied at the same school or university.",
+  "quote": "Lewis (20:25): \"…Yeah, we're alumni, we're alumni of the same school. We're alumni of the same…\"",
+  "l1": "🇬🇷 απόφοιτοι  ·  🇸🇪 alumner / före detta elever"
+ },
+ "frustration": {
+  "word": "frustration",
+  "ipa": "/frʌsˈtreɪ.ʃən/",
+  "pos": "noun",
+  "level": "B2",
+  "time": "19:09",
+  "turnId": "turn-95",
+  "cat": "everyday",
+  "def": "The feeling when you can't do or understand something.",
+  "quote": "Lewis (19:09): \"…Well, I understand your frustration. So I think it's very important that we get into the lesson…\"",
+  "l1": "🇬🇷 απογοήτευση / εκνευρισμός  ·  🇸🇪 frustration"
+ },
+ "perked-up": {
+  "word": "perk up / perked up",
+  "ipa": "/pɜːkt ˈʌp/",
+  "pos": "phrasal verb",
+  "level": "C1",
+  "time": "25:21",
+  "turnId": "turn-133",
+  "cat": "phrases",
+  "def": "To feel more awake and full of energy (e.g. after coffee). That's why the café is called Central PERK!",
+  "quote": "Lewis (25:21): \"…Exactly now perk means to to give you some energy I'm perked up. I'm perked up. Okay. I'm perked up. It means, oh, I've got…\"",
+  "l1": "🇬🇷 ζωντανεύω / παίρνω μπρος  ·  🇸🇪 pigga upp sig"
+ },
+ "sip": {
+  "word": "a sip",
+  "ipa": "/sɪp/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "25:21",
+  "turnId": "turn-133",
+  "cat": "everyday",
+  "def": "A very small drink.",
+  "quote": "Lewis (25:21): \"…'m perked up. It means, oh, I've got the energy. I've had a sip of coffee, sip of coffee, and now I'm perked up. Do you, do…\"",
+  "l1": "🇬🇷 γουλιά  ·  🇸🇪 klunk"
+ },
+ "unbelievably": {
+  "word": "unbelievably",
+  "ipa": "/ˌʌn.bɪˈliː.və.bli/",
+  "pos": "adverb",
+  "level": "B2",
+  "time": "25:44",
+  "turnId": "turn-135",
+  "cat": "everyday",
+  "def": "So much that it's hard to believe.",
+  "quote": "Lewis (25:44): \"…gh. You know what? The coffee in Vietnam is so strong. It's unbelievably strong. Unbelievable. Yes. I won't be able to sleep. I do e…\"",
+  "l1": "🇬🇷 απίστευτα  ·  🇸🇪 otroligt"
+ },
+ "smelly": {
+  "word": "smelly",
+  "ipa": "/ˈsmel.i/",
+  "pos": "adjective",
+  "level": "B1",
+  "time": "28:21",
+  "turnId": "turn-157",
+  "cat": "everyday",
+  "def": "With a bad smell. 'It's smelly in here, open a window!'",
+  "quote": "Lewis (28:21): \"…Oh, it's It's smelly. It's smelly. Yes. It's smelly. Oh, yes. Okay, interesting.…\"",
+  "l1": "🇬🇷 βρωμερός / που μυρίζει  ·  🇸🇪 illaluktande / stinkig"
+ },
+ "experiment": {
+  "word": "experiment",
+  "ipa": "/ɪkˈsper.ɪ.mənt/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "29:22",
+  "turnId": "turn-163",
+  "cat": "work",
+  "def": "A scientific test to learn something new.",
+  "quote": "Lewis (29:22): \"…, but it has specific genes. Okay, DNA. Specific DNA for an experiment. Okay, so you need a mouse or a rat. He will make that rat…\"",
+  "l1": "🇬🇷 πείραμα  ·  🇸🇪 experiment"
+ },
+ "relationships": {
+  "word": "relationships",
+  "ipa": "/rɪˈleɪ.ʃən.ʃɪps/",
+  "pos": "noun",
+  "level": "B1",
+  "time": "38:01",
+  "turnId": "turn-207",
+  "cat": "family",
+  "def": "Connections between people, e.g. couples.",
+  "quote": "Lewis (38:01): \"…Relationships.…\"",
+  "l1": "🇬🇷 σχέσεις  ·  🇸🇪 relationer / förhållanden"
+ },
+ "passionate": {
+  "word": "passionate",
+  "ipa": "/ˈpæʃ.ən.ət/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "39:37",
+  "turnId": "turn-217",
+  "cat": "family",
+  "def": "Having very strong feelings.",
+  "quote": "Lewis (39:37): \"…Is it because you're more passionate you're more you feel more you're more emotion more.…\"",
+  "l1": "🇬🇷 παθιασμένος  ·  🇸🇪 passionerad"
+ },
+ "supportive": {
+  "word": "supportive",
+  "ipa": "/səˈpɔː.tɪv/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "40:53",
+  "turnId": "turn-223",
+  "cat": "family",
+  "def": "Helping and encouraging someone.",
+  "quote": "Lewis (40:53): \"…Supportive supportive very supportive yes but next i had an italian gi…\"",
+  "l1": "🇬🇷 υποστηρικτικός  ·  🇸🇪 stöttande"
+ },
+ "good-ending": {
+  "word": "a good ending",
+  "ipa": "/ə ɡʊd ˈen.dɪŋ/",
   "pos": "noun phrase",
   "level": "B1",
-  "time": "14:59",
-  "turnId": "turn-62",
-  "cat": "work",
-  "def": "Very old, important buildings.",
-  "quote": "Louie (14:59): \"…s. I used to rebuild the town center of Oxford. I, but I do historic buildings. So very old buildings, they're 600 years old. When COVID c…\"",
-  "l1": "🇬🇷 ιστορικά κτίρια  ·  🇸🇪 historiska byggnader"
+  "time": "36:54",
+  "turnId": "turn-205",
+  "cat": "phrases",
+  "def": "The way a film or story finishes. (Not 'a good finish'.)",
+  "quote": "Lewis (36:54): \"…Is it Love a good ending, a good ending?…\"",
+  "l1": "🇬🇷 καλό τέλος  ·  🇸🇪 ett lyckligt slut"
  },
- "rebuild": {
-  "word": "rebuild",
-  "ipa": "/ˌriːˈbɪld/",
-  "pos": "verb",
-  "level": "B1",
-  "time": "14:59",
-  "turnId": "turn-62",
-  "cat": "work",
-  "def": "To build something again.",
-  "quote": "Louie (14:59): \"…D, I had a construction company in England. I used to build rebuild town centers. I used to rebuild the town center of Oxford.…\"",
-  "l1": "🇬🇷 ξαναχτίζω  ·  🇸🇪 återuppbygga"
- },
- "resort": {
-  "word": "resort",
-  "ipa": "/rɪˈzɔːt/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "14:59",
-  "turnId": "turn-62",
-  "cat": "travel",
-  "def": "A place with hotels where people go on holiday.",
-  "quote": "Louie (14:59): \"…live. So I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was…\"",
-  "l1": "🇬🇷 θέρετρο  ·  🇸🇪 semesterort / resort"
- },
- "huge": {
-  "word": "huge",
-  "ipa": "/hjuːdʒ/",
-  "pos": "adjective",
-  "level": "B1",
-  "time": "14:59",
-  "turnId": "turn-62",
-  "cat": "everyday",
-  "def": "Very, very big.",
-  "quote": "Louie (14:59): \"…I live in the Caribbean and I help build a massive resort, huge, huge resort. It took many years. As the project was coming…\"",
-  "l1": "🇬🇷 τεράστιος  ·  🇸🇪 enorm"
- },
- "exploding": {
-  "word": "exploding (economy)",
-  "ipa": "/ɪkˈspləʊ.dɪŋ/",
-  "pos": "verb",
-  "level": "B2",
-  "time": "14:59",
-  "turnId": "turn-62",
-  "cat": "work",
-  "def": "Here: growing very fast. 'The economy is exploding.'",
-  "quote": "Louie (14:59): \"…he same work. Yes, because the economy, the economy here is exploding.…\"",
-  "l1": "🇬🇷 εκτοξεύεται  ·  🇸🇪 exploderar / växer snabbt"
- },
- "immersed": {
-  "word": "immersed",
-  "ipa": "/ɪˈmɜːst/",
-  "pos": "adjective",
-  "level": "C1",
-  "time": "17:24",
-  "turnId": "turn-72",
-  "cat": "learning",
-  "def": "Completely inside a language or culture, like a swimmer in water.",
-  "quote": "Louie (17:24): \"…So, yes, you're immersed. You're immersed in Swedish. You live there. You work in Sw…\"",
-  "l1": "🇬🇷 βυθισμένος (σε)  ·  🇸🇪 fördjupad i / nedsänkt"
- },
- "series": {
-  "word": "series",
-  "ipa": "/ˈsɪə.riːz/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "20:05",
-  "turnId": "turn-92",
-  "cat": "learning",
-  "def": "A TV show with many episodes. (Not 'Siri', the iPhone assistant!)",
-  "quote": "Louie (20:05): \"…Series, yes, the series. Maybe.…\"",
-  "l1": "🇬🇷 (τηλεοπτική) σειρά  ·  🇸🇪 tv-serie"
- },
- "recommend": {
-  "word": "recommend",
-  "ipa": "/ˌrek.əˈmend/",
-  "pos": "verb",
-  "level": "B1",
-  "time": "20:08",
-  "turnId": "turn-93",
-  "cat": "learning",
-  "def": "To say something is good and someone should try it.",
-  "quote": "Maria (20:08): \"…But if you have something to recommend, if you have something to recommend.…\"",
-  "l1": "🇬🇷 προτείνω / συστήνω  ·  🇸🇪 rekommendera"
- },
- "flashcards": {
-  "word": "flashcards",
-  "ipa": "/ˈflæʃ.kɑːdz/",
-  "pos": "noun",
-  "level": "B1",
-  "time": "20:25",
-  "turnId": "turn-96",
-  "cat": "learning",
-  "def": "Small cards: a word on the front, the meaning on the back.",
-  "quote": "Louie (20:25): \"…ou enjoy Friends, I recommend that. However, I do recommend Flashcards. Flashcards. Flashcards. Here we go. Flashcards. There we g…\"",
-  "l1": "🇬🇷 κάρτες μνήμης  ·  🇸🇪 minneskort / flashcards"
- },
- "remind": {
-  "word": "remind",
-  "ipa": "/rɪˈmaɪnd/",
-  "pos": "verb",
-  "level": "B1",
-  "time": "21:39",
-  "turnId": "turn-100",
-  "cat": "learning",
-  "def": "To help someone remember.",
-  "quote": "Louie (21:39): \"…n. When you got it right. When you got it wrong. So it will remind you. It will remind you. It's.…\"",
-  "l1": "🇬🇷 υπενθυμίζω  ·  🇸🇪 påminna"
- },
- "interval-learning": {
-  "word": "interval learning",
-  "ipa": "/ˈɪn.tə.vəl ˈlɜː.nɪŋ/",
-  "pos": "noun",
-  "level": "B2",
-  "time": "24:39",
-  "turnId": "turn-116",
-  "cat": "learning",
-  "def": "Spaced repetition: you see a word again after longer and longer gaps.",
-  "quote": "Louie (24:39): \"…It's called interval. Okay. Interval. Interval learning. It's the best. It's the best. Okay.…\"",
-  "l1": "🇬🇷 επανάληψη σε διαστήματα  ·  🇸🇪 repetition med intervall"
- },
- "glad-you-asked": {
-  "word": "I'm glad you asked",
-  "ipa": "/aɪm ɡlæd ju ˈɑːskt/",
+ "every-other-day": {
+  "word": "every other day",
+  "ipa": "/ˈev.ri ˌʌð.ər ˈdeɪ/",
   "pos": "phrase",
   "level": "B1",
-  "time": "21:30",
-  "turnId": "turn-98",
+  "time": "45:37",
+  "turnId": "turn-265",
   "cat": "phrases",
-  "def": "A friendly way to say 'good question!'",
-  "quote": "Louie (21:30): \"…I'm glad you asked. It's called Anki. Anki.…\"",
-  "l1": "🇬🇷 χαίρομαι που ρώτησες  ·  🇸🇪 bra att du frågar"
+  "def": "Day yes, day no: Monday, Wednesday, Friday…",
+  "quote": "Lewis (45:37): \"…Oh, okay. So we can say every other day. Every other day. Every other day. Every other day. Oh, sor…\"",
+  "l1": "🇬🇷 μέρα παρά μέρα  ·  🇸🇪 varannan dag"
  },
- "absolutely": {
-  "word": "absolutely",
-  "ipa": "/ˌæb.səˈluːt.li/",
+ "alternating": {
+  "word": "alternating",
+  "ipa": "/ˈɔːl.tə.neɪ.tɪŋ/",
+  "pos": "adjective",
+  "level": "B2",
+  "time": "46:09",
+  "turnId": "turn-271",
+  "cat": "phrases",
+  "def": "Changing between two things again and again.",
+  "quote": "Lewis (46:09): \"…Yeah, alternating.…\"",
+  "l1": "🇬🇷 εναλλάξ  ·  🇸🇪 omväxlande"
+ },
+ "twice": {
+  "word": "twice",
+  "ipa": "/twaɪs/",
   "pos": "adverb",
-  "level": "B1",
-  "time": "17:24",
-  "turnId": "turn-72",
+  "level": "A2",
+  "time": "48:52",
+  "turnId": "turn-297",
   "cat": "phrases",
-  "def": "Completely; also a strong 'yes!'",
-  "quote": "Louie (17:24): \"…er, you're immersed. Immersed in water. Yes, I'll tell you. Absolutely, absolutely. Here we go, chat. Immersed. Let me just double…\"",
-  "l1": "🇬🇷 απολύτως  ·  🇸🇪 absolut"
+  "def": "Two times. 'We close the budget twice a year.'",
+  "quote": "Lewis (48:52): \"…es and in your in your book and your app. However, the word twice twice for example two times I went to I went I went to work…\"",
+  "l1": "🇬🇷 δύο φορές  ·  🇸🇪 två gånger"
  },
- "at-your-convenience": {
-  "word": "at your convenience",
-  "ipa": "/ət jɔː kənˈviː.ni.əns/",
-  "pos": "phrase",
+ "itineraries": {
+  "word": "itinerary / itineraries",
+  "ipa": "/aɪˈtɪn.ər.ər.i/",
+  "pos": "noun",
   "level": "C1",
-  "time": "25:11",
-  "turnId": "turn-120",
-  "cat": "phrases",
-  "def": "Whenever is good for you.",
-  "quote": "Louie (25:11): \"…Yes, at your convenience. At your convenience. Yes, thank you.…\"",
-  "l1": "🇬🇷 όποτε σας βολεύει  ·  🇸🇪 när det passar dig"
+  "time": "52:27",
+  "turnId": "turn-319",
+  "cat": "travel",
+  "def": "A plan of a trip: where you go and when.",
+  "quote": "Lewis (52:27): \"…blem so i'm i'm um yeah and hopefully we can talk about our itineraries as well for i would love to know next week what your family…\"",
+  "l1": "🇬🇷 δρομολόγιο ταξιδιού  ·  🇸🇪 resplan"
  }
 };
 
@@ -1014,1056 +907,2323 @@
  {
   "id": "turn-1",
   "chapterId": "chap-0000",
-  "chapterTitle": "Chapter I • Hello & a Busy December",
-  "speaker": "Maria",
+  "chapterTitle": "Chapter I • A Hard Week: Closing the Budget",
+  "speaker": "Lewis",
   "time": "00:00",
-  "html": "Hello there. Hello, hello."
+  "html": "How are you doing today? Good to see you. And how has your week been."
  },
  {
   "id": "turn-2",
-  "speaker": "Louie",
-  "time": "00:02",
-  "html": "Hi, I'm Louis and lovely to meet you. Thank you for taking the time. And may I ask, what's your name?"
+  "speaker": "Maria",
+  "time": "00:11",
+  "html": "Going?"
  },
  {
   "id": "turn-3",
-  "speaker": "Maria",
-  "time": "00:10",
-  "html": "My name is Maria."
+  "speaker": "Lewis",
+  "time": "00:12",
+  "html": "How has your week been?"
  },
  {
   "id": "turn-4",
-  "speaker": "Louie",
-  "time": "00:12",
-  "html": "Nice to meet you, Maria. And how are you today?"
+  "speaker": "Maria",
+  "time": "00:18",
+  "html": "Weekend."
  },
  {
   "id": "turn-5",
-  "speaker": "Maria",
-  "time": "00:17",
-  "html": "Not much… I am <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Not much… I am' as 'Mucho que I am'\">✨ Fixed: \"Not much… I am\" <span class=\"text-stone-400\">(note-taker wrote: \"Mucho que I am\")<\/span><\/span> very tired because it's I had a lot of job. I am <span class=\"vocab-mark\" data-vkey=\"economist\" onclick=\"inspectVocab('economist')\">economist<\/span>. And this December is our the month I don't know the order, I know."
+  "speaker": "Lewis",
+  "time": "00:19",
+  "html": "Oh, how has your week been? Your week."
  },
  {
   "id": "turn-6",
-  "speaker": "Louie",
-  "time": "00:42",
-  "html": "You're <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrapping up<\/span> the year. You're wrapping up the year. Finishing up <span class=\"vocab-mark\" data-vkey=\"budget\" onclick=\"inspectVocab('budget')\">budgets<\/span>, getting them ready for next year."
+  "speaker": "Maria",
+  "time": "00:24",
+  "html": "Oh, my week. Oh, it was very difficult. For this reason, I couldn't, I wouldn't do more lessons, but because it's the, oh, this word, I learned this word. But, I don't remember. Could I read it?"
  },
  {
   "id": "turn-7",
-  "speaker": "Maria",
-  "time": "00:48",
-  "html": "Exactly, yes, yes, yes. So a little more work."
+  "speaker": "Lewis",
+  "time": "00:49",
+  "html": "So, maybe, what is it like? Is it what is the word like? What is it? What other words?"
  },
  {
   "id": "turn-8",
-  "speaker": "Louie",
-  "time": "00:57",
-  "html": "And when do you think you will be done? When do you think you will <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrap up<\/span> the year?"
+  "speaker": "Maria",
+  "time": "00:58",
+  "html": "Is the... Finally economies a year's economy budget."
  },
  {
   "id": "turn-9",
-  "speaker": "Maria",
-  "time": "01:05",
-  "html": "January."
+  "speaker": "Lewis",
+  "time": "01:09",
+  "html": "End of year budget the <span class=\"vocab-mark\" data-vkey=\"end-of-year\" onclick=\"inspectVocab('end-of-year')\">end of year accounting<\/span> end of your accounting."
  },
  {
   "id": "turn-10",
-  "speaker": "Louie",
-  "time": "01:07",
-  "html": "Oh, wow."
+  "speaker": "Maria",
+  "time": "01:14",
+  "html": "Of the all for the whole all for the whole year."
  },
  {
   "id": "turn-11",
-  "speaker": "Maria",
-  "time": "01:08",
-  "html": "Wow. In one month. Approximate. Approximate."
+  "speaker": "Lewis",
+  "time": "01:23",
+  "html": "Yes so."
  },
  {
   "id": "turn-12",
-  "speaker": "Louie",
-  "time": "01:15",
-  "html": "Yeah, <span class=\"vocab-mark\" data-vkey=\"approximately\" onclick=\"inspectVocab('approximately')\">approximately<\/span>, approximately. Approximately. Yeah, approximately. Do you have a… (I can hear something) <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Do you have a… (I can hear something)' as 'Do you have a trans,'\">✨ Fixed: \"Do you have a… (I can hear something)\" <span class=\"text-stone-400\">(note-taker wrote: \"Do you have a trans,\")<\/span><\/span> I can hear some kind of, oh, sorry. I can hear a program running for some reason. One second. I'm just going to quickly sort out some audio problems. I can hear something <span class=\"vocab-mark\" data-vkey=\"in-the-background\" onclick=\"inspectVocab('in-the-background')\">in the background<\/span>."
+  "speaker": "Maria",
+  "time": "01:25",
+  "html": "It was i don't remember the the the word."
  },
  {
   "id": "turn-13",
-  "speaker": "Maria",
-  "time": "01:39",
-  "html": "The same for me also."
+  "speaker": "Lewis",
+  "time": "01:30",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"end-of-year\" onclick=\"inspectVocab('end-of-year')\">End of your accounting<\/span> end of year uh finishing the budget <span class=\"vocab-mark\" data-vkey=\"closing-the-budget\" onclick=\"inspectVocab('closing-the-budget')\">closing the budget<\/span>."
  },
  {
   "id": "turn-14",
-  "speaker": "Louie",
-  "time": "01:41",
-  "html": "You can hear it as well. I'm going to put some <span class=\"vocab-mark\" data-vkey=\"noise-cancelling\" onclick=\"inspectVocab('noise-cancelling')\">noise cancelling<\/span> on. Okay. Can you hear me? Can you hear me well? Yes, I can hear you."
+  "speaker": "Maria",
+  "time": "01:35",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"closing-the-budget\" onclick=\"inspectVocab('closing-the-budget')\">Closing the budget<\/span> closing the budget so i worked until 9 o'clock in the evening 9 o'clock in the night i don't know it's evening or night so today i said nay i need a lesson but after January it will be okay we have the finish of budget January."
  },
  {
   "id": "turn-15",
-  "chapterId": "chap-0202",
-  "chapterTitle": "Chapter II • Why English, and Why Now?",
-  "speaker": "Maria",
-  "time": "02:02",
-  "html": "Yes. Okay."
+  "speaker": "Lewis",
+  "time": "02:14",
+  "html": "Okay so you'll be done with the <span class=\"vocab-mark\" data-vkey=\"closing-the-budget\" onclick=\"inspectVocab('closing-the-budget')\">closing the budget<\/span> on the 10th of January and you can."
  },
  {
   "id": "turn-16",
-  "speaker": "Louie",
-  "time": "02:02",
-  "html": "Perfect. Okay, good, good, good. And you can hear me as well. Okay, so you've got a very busy December. You're <span class=\"vocab-mark\" data-vkey=\"wrap-up\" onclick=\"inspectVocab('wrap-up')\">wrapping things up<\/span>. Yes. And so I would love to know, I'd love to know about more about yourself and I would love to know why are we here today <span class=\"vocab-mark\" data-vkey=\"in-your-own-words\" onclick=\"inspectVocab('in-your-own-words')\">in your own words<\/span>? What are your goals? What are you hoping to <span class=\"vocab-mark\" data-vkey=\"achieve\" onclick=\"inspectVocab('achieve')\">achieve<\/span>? Why are we here today?"
+  "speaker": "Maria",
+  "time": "02:22",
+  "html": "Exactly. I need it. I need it."
  },
  {
   "id": "turn-17",
-  "speaker": "Maria",
-  "time": "02:34",
-  "html": "I decide I decided to improve my English because the last 15 years I live in Sweden I am from Greece but I live in Sweden so the last 15 years I study only Swedish So I forgot my English and English is a language that I need to my job, but also I like English. Swedish I don't like, but I need. English I like. So for example, 2 weeks ago it was the <span class=\"vocab-mark\" data-vkey=\"peak\" onclick=\"inspectVocab('peak')\">peak<\/span> that I decided to begin English. Because 2 weeks ago I had some friends at the home and because one of these was is Greek but couldn't could not cannot speak Swedish the other was Swedish but couldn't speak Greek so we must speak English I understood 80% percent is in English but I didn't speak So I decided, no, I must begin."
+  "speaker": "Lewis",
+  "time": "02:27",
+  "html": "Ah, yes, yes, yes. But it's always this time of year. Every year it's the same for you."
  },
  {
   "id": "turn-18",
-  "chapterId": "chap-0403",
-  "chapterTitle": "Chapter III • How Our Lessons Work",
-  "speaker": "Louie",
-  "time": "04:03",
-  "html": "Okay, okay, oh, okay, no problem at all. So let's begin now. I see you have a pen in your hand. Now, because we have 25 minutes, I will show you how a lesson works, okay? There's one important thing: the notes, what we look at afterwards. So I will just <span class=\"vocab-mark\" data-vkey=\"grab\" onclick=\"inspectVocab('grab')\">grab<\/span> them right now. Okay, here we go. So…"
+  "chapterId": "chap-0234",
+  "chapterTitle": "Chapter II • Lessons That Fit Around Work",
+  "speaker": "Maria",
+  "time": "02:34",
+  "html": "Every year it's the same and each 2 times. On a year, two times of year, because we have June the half, the half the half budget closing and now it's the more job because now it's the all the year closing budget but we know all economic economists we know that this period is very difficult. Two is, two is, a packet with with eleven lessons per every month, but I think that I will finish with subjection, <span class=\"vocab-mark\" data-vkey=\"subscription\" onclick=\"inspectVocab('subscription')\">subscription<\/span>. Because for me, I believe that it's better to separate lessons. When I want, when I can, not I want, I want, but if I have three lessons in the week, I believe that maybe it will be stress, stress for me. So only for, you know, knowledge maybe I will finish my subscription, but I will continue with English lessons with you."
  },
  {
   "id": "turn-19",
-  "speaker": "Maria",
-  "time": "04:36",
-  "html": "I believe that I must… yesterday I was not sure if I take a lesson of 60 minutes or 25, but I decide 25 because I was sure that I will be tired tonight. I decide to have more, for example every day 25 minutes, than one 60 minutes but one lesson in the week. I believe… what is where your opinion? In my opinion, I think that maybe it's better more times in the week, and so… I don't know."
+  "speaker": "Lewis",
+  "time": "04:26",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"a-la-carte\" onclick=\"inspectVocab('a-la-carte')\">À la carte<\/span>, à la carte. Exactly. Exactly, no problem at all, no problem at all. In fact, a lot of the people I work with, their professionals, so they actually prefer it. For example, they might have to fly to Germany. They might have to fly to New York. It's a bit, their life is work comes first, obviously, and then they fit other things, such as myself, around it. No problem at all. It's quite common."
  },
  {
   "id": "turn-20",
-  "speaker": "Louie",
-  "time": "05:35",
-  "html": "Yeah, I think, <span class=\"vocab-mark\" data-vkey=\"to-be-honest\" onclick=\"inspectVocab('to-be-honest')\">to be honest<\/span>, I think 50 minutes is better because of the conversation part, so we can…"
+  "chapterId": "chap-0457",
+  "chapterTitle": "Chapter III • China, Hong Kong & a Cold Hanoi",
+  "speaker": "Maria",
+  "time": "04:57",
+  "html": "It's also I don't know if I must speak with the app. I don't know if I can do with you or not, but from December until January, I cannot have lessons because we have plan, we have."
  },
  {
   "id": "turn-21",
-  "speaker": "Maria",
-  "time": "05:47",
-  "html": "Okay — next lesson."
+  "speaker": "Lewis",
+  "time": "05:27",
+  "html": "Cool, I can't hear you. I can't hear you, sorry. One second, that's very strange. I can hear you now. Ah."
  },
  {
   "id": "turn-22",
-  "speaker": "Louie",
-  "time": "05:49",
-  "html": "So, what we have here is the notes. You can do your own notes, but at the end of every lesson you get the <span class=\"vocab-mark\" data-vkey=\"transcript\" onclick=\"inspectVocab('transcript')\">transcript<\/span> from me."
+  "speaker": "Maria",
+  "time": "05:46",
+  "html": "Because someone called me, so I didn't know that it will be so we'll travel in China for a trip, so I don't know if I have the opportunity to have lessons from China."
  },
  {
   "id": "turn-23",
-  "speaker": "Maria",
-  "time": "06:06",
-  "html": "How can I find it?"
+  "speaker": "Lewis",
+  "time": "06:10",
+  "html": "From."
  },
  {
   "id": "turn-24",
-  "speaker": "Louie",
-  "time": "06:08",
-  "html": "I will give this to you. So I'm going to make you a website. So from me, you get a website, and it updates. It's your <span class=\"vocab-mark\" data-vkey=\"portal\" onclick=\"inspectVocab('portal')\">portal<\/span> from me. So you only have one address, so it's easy. No, not lots of files. No, complicated."
+  "speaker": "Maria",
+  "time": "06:16",
+  "html": "December until January I cannot have lessons."
  },
  {
   "id": "turn-25",
-  "speaker": "Maria",
-  "time": "06:24",
-  "html": "Okay. Yeah."
+  "speaker": "Lewis",
+  "time": "06:25",
+  "html": "No problem."
  },
  {
   "id": "turn-26",
-  "speaker": "Louie",
-  "time": "06:25",
-  "html": "Simple. And I update it. On the website you can see all the lessons and what was said, when, by who, and explanations of the words. So even if you don't write something down, you will still get it. You don't have to worry. It's not recording — there's no audio file. It's just writing it down, okay?"
+  "speaker": "Maria",
+  "time": "06:28",
+  "html": "10 days."
  },
  {
   "id": "turn-27",
-  "speaker": "Maria",
-  "time": "07:12",
-  "html": "Okay. I don't need to write everything down."
+  "speaker": "Lewis",
+  "time": "06:30",
+  "html": "No problem. So because I and you, we can move your lessons to wherever. However, however, even better, and I will send you the instructions now please provide to <span class=\"vocab-mark\" data-vkey=\"pause\" onclick=\"inspectVocab('pause')\">pause<\/span> your <span class=\"vocab-mark\" data-vkey=\"subscription\" onclick=\"inspectVocab('subscription')\">subscription<\/span>. You can pause it. So if you click on me."
  },
  {
   "id": "turn-28",
-  "speaker": "Louie",
-  "time": "07:14",
-  "html": "Exactly. Exactly. If."
+  "speaker": "Maria",
+  "time": "06:54",
+  "html": "Yes, I saw, I saw it. I showed it. Okay. No."
  },
  {
   "id": "turn-29",
-  "speaker": "Maria",
-  "time": "07:17",
-  "html": "I did that… you can still…"
+  "speaker": "Lewis",
+  "time": "06:58",
+  "html": "Problem."
  },
  {
   "id": "turn-30",
-  "speaker": "Louie",
-  "time": "07:19",
-  "html": "You still can, obviously, but no, it's not necessary."
+  "speaker": "Maria",
+  "time": "06:59",
+  "html": "Only for these days because it's a travel. I don't I don't I don't know if it's possible to have a lesson in my travel, in my holidays, on my holidays."
  },
  {
   "id": "turn-31",
-  "speaker": "Louie",
-  "time": "07:23",
-  "html": "So we use that and we build on that in the future, but that's enough of that. That's enough of that. Now, there's two parts to the way I teach. There's the conversation part. So we talk a lot. Because here is where we <span class=\"vocab-mark\" data-vkey=\"practise\" onclick=\"inspectVocab('practise')\">practice<\/span> everything, conversation, work, business, friends, everything. So sometimes we have to talk too much or how can I say, we have to see where the conversation goes, okay? That's why 50 minutes is better. Okay."
+  "speaker": "Lewis",
+  "time": "07:13",
+  "html": "What's even crazier is you're going to China on the 24th."
  },
  {
   "id": "turn-32",
   "speaker": "Maria",
-  "time": "08:02",
-  "html": "Next lesson, next lesson <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Next lesson, next lesson' as 'Next relation, next relation'\">✨ Fixed: \"Next lesson, next lesson\" <span class=\"text-stone-400\">(note-taker wrote: \"Next relation, next relation\")<\/span><\/span>, I book 50 minutes. No, no."
+  "time": "07:19",
+  "html": "Yes."
  },
  {
   "id": "turn-33",
-  "chapterId": "chap-0809",
-  "chapterTitle": "Chapter IV • Your Year & Your Family",
-  "speaker": "Louie",
-  "time": "08:09",
-  "html": "No, no. No, and the other part is <span class=\"vocab-mark\" data-vkey=\"structure\" onclick=\"inspectVocab('structure')\">structure<\/span>, is structure, and we go through that as, as we learn, for example, hearing exercises, making sure you can hear everything, but for today, we'll start to see your level, okay, so I would love to know what is the most <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">useful<\/span> thing you bought this year? What is the most useful? Do you know the word useful? Useful."
+  "speaker": "Lewis",
+  "time": "07:20",
+  "html": "So am I. I am as well."
  },
  {
   "id": "turn-34",
   "speaker": "Maria",
-  "time": "08:42",
-  "html": "Yes."
+  "time": "07:25",
+  "html": "You also."
  },
  {
   "id": "turn-35",
-  "speaker": "Louie",
-  "time": "08:43",
-  "html": "Yes, yes. <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">Useful<\/span> about? The most <span class=\"vocab-mark\" data-vkey=\"helpful\" onclick=\"inspectVocab('helpful')\">helpful<\/span> thing you have bought this year. What have you bought that's like, wow, that really helped me this year?"
+  "speaker": "Lewis",
+  "time": "07:26",
+  "html": "Yes, yeah. I'm driving there. Yes. I'm driving to China. Yes, yes, in the south, in the south."
  },
  {
   "id": "turn-36",
   "speaker": "Maria",
-  "time": "08:56",
-  "html": "About English or about anything?"
+  "time": "07:35",
+  "html": "Yes, it's true."
  },
  {
   "id": "turn-37",
-  "speaker": "Note",
-  "time": "09:16",
-  "html": "(A personal part of our conversation is not included here.)"
+  "speaker": "Lewis",
+  "time": "07:36",
+  "html": "Yes, yeah. Really, I just, yesterday, yesterday I just sent off my paperwork, just in case I stay longer, just in case. But yes, I will be there."
  },
  {
   "id": "turn-38",
-  "speaker": "Louie",
-  "time": "11:34",
-  "html": "Well, they're your <span class=\"vocab-mark\" data-vkey=\"motivation\" onclick=\"inspectVocab('motivation')\">motivation<\/span>. They're your motivation, yes. Lovely, lovely. Oh, may I ask, how many children do you have?"
+  "speaker": "Maria",
+  "time": "07:51",
+  "html": "In which town, in which city?"
  },
  {
   "id": "turn-39",
-  "speaker": "Maria",
-  "time": "11:46",
-  "html": "Yes, I have two children, 15 and 9 years old. Oh."
+  "speaker": "Lewis",
+  "time": "07:54",
+  "html": "I have no idea. In the south, I'm going to here we go, Google Maps. I am."
  },
  {
   "id": "turn-40",
-  "speaker": "Louie",
-  "time": "11:50",
-  "html": "Wow. They're really cool ages. And my."
+  "speaker": "Maria",
+  "time": "07:59",
+  "html": "Not a good south-east west. I am not good in geography. I am not good. We'll trip."
  },
  {
   "id": "turn-41",
-  "speaker": "Maria",
-  "time": "11:53",
-  "html": "Children said, Mama, Mama, why you cannot speak English? They asked me. So I said, okay, I do."
+  "speaker": "Lewis",
+  "time": "08:14",
+  "html": "Here we go. To be honest, I'm driving, so I have a motorbike, so I'm driving into China. Oh."
  },
  {
   "id": "turn-42",
-  "speaker": "Louie",
-  "time": "12:07",
-  "html": "Very good. So you will and you will and you will and how what do your children like? What are your what are your children's <span class=\"vocab-mark\" data-vkey=\"interests\" onclick=\"inspectVocab('interests')\">interests<\/span> at the moment?"
+  "speaker": "Maria",
+  "time": "08:25",
+  "html": "Fantastic. How many hours? Is from Vietnam?"
  },
  {
   "id": "turn-43",
-  "speaker": "Maria",
-  "time": "12:23",
-  "html": "My little."
+  "speaker": "Lewis",
+  "time": "08:32",
+  "html": "Six hours. From Hanoi. From Hanoi. Six hours. Here we go. But I will be going to... What's the city called?"
  },
  {
   "id": "turn-44",
-  "speaker": "Louie",
-  "time": "12:27",
-  "html": "<span class=\"vocab-mark\" data-vkey=\"youngest\" onclick=\"inspectVocab('youngest')\">Youngest<\/span> son."
+  "speaker": "Maria",
+  "time": "08:48",
+  "html": "Tu sais, South, China."
  },
  {
   "id": "turn-45",
-  "speaker": "Maria",
-  "time": "12:30",
-  "html": "Likes to spell to play football a lot my big big."
+  "speaker": "Lewis",
+  "time": "08:51",
+  "html": "The most southern, the most southern. My plan is just to drive, just to drive forever. And explore, but I suppose I'll be going to... Where is it called? I only know it in Vietnamese. Oh no, that is Vietnamese, sorry. Wenshan Zhuang <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Wenshan Zhuang' as 'Wenchen Chuang'\">✨ Fixed: \"Wenshan Zhuang\" <span class=\"text-stone-400\">(note-taker wrote: \"Wenchen Chuang\")<\/span><\/span> I don't know how to even say this. Here we go. I'll put it into the chat."
  },
  {
   "id": "turn-46",
-  "speaker": "Louie",
-  "time": "12:39",
-  "html": "You can say biggest <span class=\"vocab-mark\" data-vkey=\"oldest\" onclick=\"inspectVocab('oldest')\">oldest<\/span> biggest my oldest."
+  "speaker": "Maria",
+  "time": "09:27",
+  "html": "South we will travel Hong Kong."
  },
  {
   "id": "turn-47",
-  "speaker": "Maria",
-  "time": "12:43",
-  "html": "My <span class=\"vocab-mark\" data-vkey=\"oldest\" onclick=\"inspectVocab('oldest')\">oldest<\/span> likes to go to the gym."
+  "speaker": "Lewis",
+  "time": "09:34",
+  "html": "Oh, wow. Wow, wow. Very nice. Yes, yes. I will not be in that area. I'll be more west. West."
  },
  {
   "id": "turn-48",
-  "speaker": "Louie",
-  "time": "12:50",
-  "html": "So."
+  "speaker": "Maria",
+  "time": "09:43",
+  "html": "Ah, west."
  },
  {
   "id": "turn-49",
-  "speaker": "Maria",
-  "time": "12:55",
-  "html": "This is and both has both have activity and activity <span class=\"vocab-mark\" data-vkey=\"martial-arts\" onclick=\"inspectVocab('martial-arts')\">Muay Thai<\/span> Jiu-Jitsu."
+  "speaker": "Lewis",
+  "time": "09:44",
+  "html": "Yes, yes. I."
  },
  {
   "id": "turn-50",
-  "speaker": "Louie",
-  "time": "13:08",
-  "html": "So both yes me too me too okay."
+  "speaker": "Maria",
+  "time": "09:47",
+  "html": "Believe it's better west, but we prefer this because we are from Sweden, and Sweden, the weather is very, very... Awful, not good. So I preferred something to be a little better, a little better."
  },
  {
   "id": "turn-51",
-  "speaker": "Maria",
-  "time": "13:14",
-  "html": "Yes."
+  "speaker": "Lewis",
+  "time": "10:13",
+  "html": "A bit better."
  },
  {
   "id": "turn-52",
-  "speaker": "Louie",
-  "time": "13:15",
-  "html": "Yes exactly."
+  "speaker": "Maria",
+  "time": "10:14",
+  "html": "A bit better. And I saw that Hong Kong and Shenzhen, Shenzhen, these two are 20 degrees <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'these two are 20 degrees' as 'these two is 20 granders'\">✨ Fixed: \"these two are 20 degrees\" <span class=\"text-stone-400\">(note-taker wrote: \"these two is 20 granders\")<\/span><\/span>, so it's good. So for this reason I say, nay, I need a little warm <span class=\"vocab-mark\" data-vkey=\"climate\" onclick=\"inspectVocab('climate')\">climate<\/span>. Vietnam is only, is only warm."
  },
  {
   "id": "turn-53",
-  "chapterId": "chap-1334",
-  "chapterTitle": "Chapter V • Vietnam, Oxford & Immersion",
-  "speaker": "Maria",
-  "time": "13:34",
-  "html": "Oh Vietnam Vietnam we we would like to travel to travel I don't know where where but it's an <span class=\"vocab-mark\" data-vkey=\"destination\" onclick=\"inspectVocab('destination')\">destination<\/span> that we said that we would like to travel."
+  "speaker": "Lewis",
+  "time": "10:38",
+  "html": "Yes, yes, I think it's cold. I think it's cold."
  },
  {
   "id": "turn-54",
-  "speaker": "Louie",
-  "time": "13:54",
-  "html": "And Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> I'll put it I'll put it in the chat now Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> is the place to go with a family Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> there we go so Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span> is the perfect place to take a family the food the beaches the the little sorry the little town it's very <span class=\"vocab-mark\" data-vkey=\"affordable\" onclick=\"inspectVocab('affordable')\">affordable<\/span> as well and the it's very beautiful and it has everything for the family Lots of things. It's the."
+  "speaker": "Maria",
+  "time": "10:42",
+  "html": "But which is the temporary?"
  },
  {
   "id": "turn-55",
-  "speaker": "Maria",
-  "time": "14:27",
-  "html": "It's the name of a town?"
+  "speaker": "Lewis",
+  "time": "10:44",
+  "html": "The <span class=\"vocab-mark\" data-vkey=\"temperature\" onclick=\"inspectVocab('temperature')\">temperature<\/span> now, in Hanoi, let's have a look. I think if I feel cold now, oh, it's very cold, 13 degrees. 13 degrees."
  },
  {
   "id": "turn-56",
-  "speaker": "Louie",
-  "time": "14:29",
-  "html": "Yes, the name of the town is Hoi An <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Hoi An' as 'Hoyan'\">✨ Fixed: \"Hoi An\" <span class=\"text-stone-400\">(note-taker wrote: \"Hoyan\")<\/span><\/span>, and it's in this, in the district. You may have heard of it, of Da Nang."
+  "speaker": "Maria",
+  "time": "10:56",
+  "html": "Like in Greece, like in Greece. I have friends from Greece and they called me and they I don't know the... Word that they complain it's very cold it's very cold it's very cold and it's 13 degrees and I am sure to them come here come here to understand what it means what it means cold and what is the time there now."
  },
  {
   "id": "turn-57",
-  "speaker": "Maria",
-  "time": "14:40",
-  "html": "Ah, thank you <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Ah, thank you' as 'Amen, thank you'\">✨ Fixed: \"Ah, thank you\" <span class=\"text-stone-400\">(note-taker wrote: \"Amen, thank you\")<\/span><\/span>, thank you. Oh."
+  "speaker": "Lewis",
+  "time": "11:25",
+  "html": "It's 10.43 p.m. 10.43 p.m. Nice time. It's a good."
  },
  {
   "id": "turn-58",
-  "speaker": "Louie",
-  "time": "14:42",
-  "html": "You're welcome, you're welcome. I've lived in Vietnam now for three years. Three years. Ah."
+  "speaker": "Maria",
+  "time": "11:31",
+  "html": "Time. Night. At the."
  },
  {
   "id": "turn-59",
-  "speaker": "Maria",
-  "time": "14:48",
-  "html": "But where are you from?"
+  "speaker": "Lewis",
+  "time": "11:33",
+  "html": "Night. Yes, at night, yes."
  },
  {
   "id": "turn-60",
-  "speaker": "Louie",
-  "time": "14:51",
-  "html": "I'm from Oxford, England."
+  "speaker": "Maria",
+  "time": "11:35",
+  "html": "Okay, p.m., yes. Okay."
  },
  {
   "id": "turn-61",
-  "speaker": "Maria",
-  "time": "14:53",
-  "html": "Oh, it's better there."
+  "speaker": "Lewis",
+  "time": "11:37",
+  "html": "And is it 4 o'clock, 4.43?"
  },
  {
   "id": "turn-62",
-  "speaker": "Louie",
-  "time": "14:59",
-  "html": "No, no, no. So I, before Oxford, sorry, before COVID, I had a construction company in England. I used to build <span class=\"vocab-mark\" data-vkey=\"rebuild\" onclick=\"inspectVocab('rebuild')\">rebuild<\/span> town centers. I used to rebuild the town center of Oxford. I, but I do <span class=\"vocab-mark\" data-vkey=\"historic-buildings\" onclick=\"inspectVocab('historic-buildings')\">historic buildings<\/span>. So very old buildings, they're 600 years old. When COVID came along, I moved to the Caribbean. So I moved to the Caribbean where I actually live. So I live in the Caribbean and I help build a massive <span class=\"vocab-mark\" data-vkey=\"resort\" onclick=\"inspectVocab('resort')\">resort<\/span>, <span class=\"vocab-mark\" data-vkey=\"huge\" onclick=\"inspectVocab('huge')\">huge<\/span>, huge resort. It took many years. As the project was coming down, I've moved to Vietnam. And now I'm studying Vietnamese. I'm at university in Hanoi, learning Vietnamese, because I will do construction work and historical work here because the economy. The same work. Yes, because the economy, the economy here is <span class=\"vocab-mark\" data-vkey=\"exploding\" onclick=\"inspectVocab('exploding')\">exploding<\/span>."
+  "speaker": "Maria",
+  "time": "11:43",
+  "html": "4.30, yes. Yes, yes. Now it's45."
  },
  {
   "id": "turn-63",
-  "speaker": "Maria",
-  "time": "16:08",
-  "html": "Exactly. Yes."
+  "speaker": "Lewis",
+  "time": "11:51",
+  "html": "Yes, yes. Okay, yes, yes. I always know what time it is in Sweden because I always know what time it is in England, for example."
  },
  {
   "id": "turn-64",
-  "speaker": "Louie",
-  "time": "16:10",
-  "html": "Yes. It's true."
+  "speaker": "Maria",
+  "time": "12:00",
+  "html": "Ah, exactly."
  },
  {
   "id": "turn-65",
-  "speaker": "Maria",
-  "time": "16:11",
-  "html": "Yes, exactly. Yeah."
+  "chapterId": "chap-1201",
+  "chapterTitle": "Chapter IV • Why China? Flying & a Book for the Plane",
+  "speaker": "Lewis",
+  "time": "12:01",
+  "html": "So may I ask, what is so your whole family's going? On this trip. But sorry, sorry, I'm still adjusting. I'm still adjusting. Why China? Why China?"
  },
  {
   "id": "turn-66",
-  "speaker": "Louie",
-  "time": "16:13",
-  "html": "So that's why. So I still live in England. I still live in the Caribbean. But right now I'm here. Teach properly and also study nine hours a day also."
+  "speaker": "Maria",
+  "time": "12:17",
+  "html": "Because it was the <span class=\"vocab-mark\" data-vkey=\"cheapest\" onclick=\"inspectVocab('cheapest')\">cheapest<\/span> destination. From Sweden. We have also Japan, but it was very, very expensive. Double, double, double price. And China <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'And China' as 'And Sinai'\">✨ Fixed: \"And China\" <span class=\"text-stone-400\">(note-taker wrote: \"And Sinai\")<\/span><\/span>, it was okay, not more a lot expensive there. The flight, the ticket, the ticket, the problem is the ticket because about hotel, people can book what I can't. What is possible for me with the money. And because my son, said I would like to do a trip big."
  },
  {
   "id": "turn-67",
-  "speaker": "Maria",
-  "time": "16:26",
-  "html": "You understand that it's not easy to learn new language."
+  "speaker": "Lewis",
+  "time": "13:18",
+  "html": "So."
  },
  {
   "id": "turn-68",
-  "speaker": "Louie",
-  "time": "16:32",
-  "html": "I understand, I understand, yes, yes. But it's good to, to <span class=\"vocab-mark\" data-vkey=\"practise\" onclick=\"inspectVocab('practise')\">practice<\/span> the conversation. Exactly."
+  "speaker": "Maria",
+  "time": "13:21",
+  "html": "I said okay, China. I don't know… I'm afraid of long trips. I'm afraid of the aeroplane, the plane. I don't know how I can…"
  },
  {
   "id": "turn-69",
-  "speaker": "Maria",
-  "time": "16:42",
-  "html": "Yes. For example, for me, I now when it's easier to speak Swedish, I don't have problem but I believe that it is very important that people can speak better language that for country they live."
+  "speaker": "Lewis",
+  "time": "13:45",
+  "html": "Well, I suppose the the best thing to do is to have a job. Okay, so I, my, I know a lady and she, she's <span class=\"vocab-mark\" data-vkey=\"terrified\" onclick=\"inspectVocab('terrified')\">terrified<\/span> of flying, but she flies from Brazil to England. Such a long flight. So she gives her, uh, herself things to do, a puzzle to do, some things to complete to keep her mind off of things, uh, for her long trip. So she loves puzzles. Uh, she'll do a little bit of homework and, uh, she'll do things like this. So she has things to complete on the trip. I think to keep yourself <span class=\"vocab-mark\" data-vkey=\"occupied\" onclick=\"inspectVocab('occupied')\">occupied<\/span> is quite important. However, after about an hour, I think that you will find that you <span class=\"vocab-mark\" data-vkey=\"get-used-to\" onclick=\"inspectVocab('get-used-to')\">get used to<\/span> it, right? Especially if you keep yourself focused on something because your brain will naturally slowly fit in, okay? You accept where you are. Okay, your brain <span class=\"vocab-mark\" data-vkey=\"adapts\" onclick=\"inspectVocab('adapts')\">adapts<\/span>. Okay, your brain adapts. So, I think it's just settle down. You're on the plane. It's okay, but what are you going to do next? I think is the key thing. And I don't, I don't think you have to worry too much because on long flights, the, they always are getting you ready for the next thing. Okay, for example, here is a snack. Here is dinner. Here is, um, something to drink. Here is the something to snack. Here is breakfast. So I always find the airline crew are very good at keeping you, you're always expecting something. Okay. They're quite smart, I think, on that. And so when I'm on a plane, I always know there's something coming to me. If that makes sense. And if you add that with maybe this, if you like Sudoku, or you like some kind of puzzle, and you set yourself a little target to complete a small little thing, I think it will go quite quickly."
  },
  {
   "id": "turn-70",
-  "speaker": "Louie",
-  "time": "17:07",
-  "html": "From."
+  "speaker": "Maria",
+  "time": "16:13",
+  "html": "Okay. Okay, en cuestión, en cuestión, quán do you, okay, quán recomend I have some books, but I don't know if it's better to begin to buy some English book, but with English not difficult. To help me with the language."
  },
  {
   "id": "turn-71",
-  "speaker": "Maria",
-  "time": "17:07",
-  "html": "Country I can't speak Swedish because I live here I hear every day Swedish I must speak Swedish So English is <span class=\"vocab-mark\" data-vkey=\"international-language\" onclick=\"inspectVocab('international-language')\">international language<\/span>, but I don't need every day. So it's more difficult."
+  "speaker": "Lewis",
+  "time": "16:48",
+  "html": "Yeah, no."
  },
  {
   "id": "turn-72",
-  "speaker": "Louie",
-  "time": "17:24",
-  "html": "So, yes, you're <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span>. You're immersed in Swedish. You live there. You work in Swedish. You're immersed. And so it's easier. Immersed. It means to be inside. So to be inside. Okay, so imagine a swimming pool, a swimming pool. If you're in the water, you're immersed. Immersed in water. Yes, I'll tell you. <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">Absolutely<\/span>, absolutely. Here we go, chat. Immersed. Let me just double check if I'm spelling it right. Immersed. Yeah, perfect. Immersed. Immersed in culture. Immersed in languages."
+  "speaker": "Maria",
+  "time": "16:49",
+  "html": "Problem. So I think I can take with me with in the plane and book if you believe that there is one, two books that it helps me. To be better."
  },
  {
   "id": "turn-73",
-  "speaker": "Maria",
-  "time": "18:18",
-  "html": "Okay."
+  "speaker": "Lewis",
+  "time": "17:07",
+  "html": "To."
  },
  {
   "id": "turn-74",
-  "speaker": "Louie",
-  "time": "18:21",
-  "html": "Yes, I, um, I didn't even learn Vietnamese before. I thought, no, I will come here and be <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span> in the culture, immersed in the language. Okay."
+  "speaker": "Maria",
+  "time": "17:07",
+  "html": "Find."
  },
  {
   "id": "turn-75",
-  "speaker": "Maria",
-  "time": "18:35",
-  "html": "Yes."
+  "speaker": "Lewis",
+  "time": "17:09",
+  "html": "I will give it to you tonight, so you don't have to buy it, okay? So do you have what I'll do is I'll make it so you can <span class=\"vocab-mark\" data-vkey=\"download\" onclick=\"inspectVocab('download')\">download<\/span> it, okay?"
  },
  {
   "id": "turn-76",
-  "speaker": "Louie",
-  "time": "18:36",
-  "html": "Yes. And, um, and so how many languages, languages does your, do your children speak? How many languages?"
+  "speaker": "Maria",
+  "time": "17:18",
+  "html": "Yes, I can, yes."
  },
  {
   "id": "turn-77",
-  "speaker": "Maria",
-  "time": "18:46",
-  "html": "Both. Greek, Swedish, English, and my else."
+  "speaker": "Lewis",
+  "time": "17:19",
+  "html": "And then, so you don't purchase it, I will give it to you, you <span class=\"vocab-mark\" data-vkey=\"download\" onclick=\"inspectVocab('download')\">download<\/span> it, and you can read at your pleasure, okay? Okay. I already have books selected, so I will just add it to your notes today, so you can download it, no."
  },
  {
   "id": "turn-78",
-  "speaker": "Louie",
-  "time": "18:58",
-  "html": "Elvis. Elvis. Elvis."
+  "speaker": "Maria",
+  "time": "17:34",
+  "html": "Problem at all. Okay, so perfect, perfect."
  },
  {
   "id": "turn-79",
-  "speaker": "Maria",
-  "time": "19:02",
-  "html": "Elvis. Good."
+  "speaker": "Lewis",
+  "time": "17:36",
+  "html": "No problem. I will also include the audio. As well. So you have all the audio tracks."
  },
  {
   "id": "turn-80",
-  "speaker": "Louie",
-  "time": "19:05",
-  "html": "Elvis."
+  "speaker": "Maria",
+  "time": "17:44",
+  "html": "As."
  },
  {
   "id": "turn-81",
-  "speaker": "Maria",
-  "time": "19:07",
-  "html": "Spanish also. Oh."
+  "speaker": "Lewis",
+  "time": "17:44",
+  "html": "Well installed. So you don't have to worry about that. I."
  },
  {
   "id": "turn-82",
-  "speaker": "Louie",
-  "time": "19:09",
-  "html": "Wow. Wow. It's."
+  "speaker": "Maria",
+  "time": "17:48",
+  "html": "Have also an app Storytales that I can listen books. So if there is some books, I can do it also."
  },
  {
   "id": "turn-83",
-  "speaker": "Maria",
-  "time": "19:12",
-  "html": "They have in the school. But he can he can."
+  "speaker": "Lewis",
+  "time": "17:58",
+  "html": "Absolutely, yes, yes."
  },
  {
   "id": "turn-84",
-  "speaker": "Louie",
-  "time": "19:22",
-  "html": "Oh, very nice, very nice. Very good."
+  "chapterId": "chap-1801",
+  "chapterTitle": "Chapter V • Jimmy Carr & an Old School",
+  "speaker": "Maria",
+  "time": "18:01",
+  "html": "But yesterday night, I went to... Maybe you know, because it's Jimmy Carr."
  },
  {
   "id": "turn-85",
-  "speaker": "Maria",
-  "time": "19:24",
-  "html": "Not like English or Swedish, but very good."
+  "speaker": "Lewis",
+  "time": "18:14",
+  "html": "I went to school with Jimmy Carr."
  },
  {
   "id": "turn-86",
-  "speaker": "Louie",
-  "time": "19:29",
-  "html": "Very good. So."
+  "speaker": "Maria",
+  "time": "18:16",
+  "html": "No."
  },
  {
   "id": "turn-87",
-  "speaker": "Maria",
-  "time": "19:32",
-  "html": "So I must I must English also."
+  "speaker": "Lewis",
+  "time": "18:17",
+  "html": "I went to the same school. We went to Royal Grammar School."
  },
  {
   "id": "turn-88",
-  "chapterId": "chap-1937",
-  "chapterTitle": "Chapter VI • Series, Flashcards & Spaced Repetition",
-  "speaker": "Louie",
-  "time": "19:37",
-  "html": "And so do you watch any English TV shows at all?"
+  "speaker": "Maria",
+  "time": "18:22",
+  "html": "At this time, it was Ventskov. Is it true?"
  },
  {
   "id": "turn-89",
-  "speaker": "Maria",
-  "time": "19:44",
-  "html": "Sometimes, but I decided also this, that I must see some only in English."
+  "speaker": "Lewis",
+  "time": "18:26",
+  "html": "Yeah, I met him six or seven times."
  },
  {
   "id": "turn-90",
-  "speaker": "Louie",
-  "time": "19:55",
-  "html": "Yes. I."
+  "speaker": "Maria",
+  "time": "18:30",
+  "html": "At this time, oh, I don't believe it."
  },
  {
   "id": "turn-91",
-  "speaker": "Maria",
-  "time": "19:57",
-  "html": "Think that maybe if they're friends, because I know this, Siri, Siri, Siri."
+  "speaker": "Lewis",
+  "time": "18:33",
+  "html": "Really, really, really. Yeah, yeah. But."
  },
  {
   "id": "turn-92",
-  "speaker": "Louie",
-  "time": "20:05",
-  "html": "<span class=\"vocab-mark\" data-vkey=\"series\" onclick=\"inspectVocab('series')\">Series<\/span>, yes, the series. Maybe."
+  "speaker": "Maria",
+  "time": "18:38",
+  "html": "I couldn't understand all of it. I understood the basic idea, the issue, but not exactly."
  },
  {
   "id": "turn-93",
-  "speaker": "Maria",
-  "time": "20:08",
-  "html": "But if you have something to <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span>, if you have something to recommend."
+  "speaker": "Lewis",
+  "time": "19:01",
+  "html": "The issue, yes."
  },
  {
   "id": "turn-94",
-  "speaker": "Louie",
-  "time": "20:17",
-  "html": "Exactly. If you have something to <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span>, you're correct. Yes. To recommend."
+  "speaker": "Maria",
+  "time": "19:02",
+  "html": "Yes, the basics, but not exactly. So I was very, very…"
  },
  {
   "id": "turn-95",
-  "speaker": "Maria",
-  "time": "20:22",
-  "html": "Me, <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">absolutely<\/span>, I can do it."
+  "speaker": "Lewis",
+  "time": "19:09",
+  "html": "Well, I understand your <span class=\"vocab-mark\" data-vkey=\"frustration\" onclick=\"inspectVocab('frustration')\">frustration<\/span>. So I think it's very important that we get into the lesson. Okay. I think, let's, let's start. And we can also talk about jokes as well. But let me just find."
  },
  {
   "id": "turn-96",
-  "speaker": "Louie",
-  "time": "20:25",
-  "html": "Friends is a good place to start because it's good. Friends is good. I think Phoebe, Rachel, Ross and Joey, Chandler, that's it. They're actually funny. So if you like Friends, I would say continue because you're going to enjoy watching it. If you enjoy Friends, I <span class=\"vocab-mark\" data-vkey=\"recommend\" onclick=\"inspectVocab('recommend')\">recommend<\/span> that. However, I do recommend <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcards<\/span>. Flashcards. Flashcards. Here we go. Flashcards. There we go. And flashcards are what you can look at. Oh, the word <span class=\"vocab-mark\" data-vkey=\"immersed\" onclick=\"inspectVocab('immersed')\">immersed<\/span>. Okay. But there is a, you can get an app on your phone. It's free. And you can look at flashcards while you're, while you're at work, while you're waiting. You can just see if you remember. And."
+  "speaker": "Maria",
+  "time": "19:24",
+  "html": "Talking, very shocking."
  },
  {
   "id": "turn-97",
-  "speaker": "Maria",
-  "time": "21:27",
-  "html": "What's the name of the app?"
+  "speaker": "Lewis",
+  "time": "19:28",
+  "html": "But yes, he was in sorry, which city are you in?"
  },
  {
   "id": "turn-98",
-  "speaker": "Louie",
-  "time": "21:30",
-  "html": "I'm <span class=\"vocab-mark\" data-vkey=\"glad-you-asked\" onclick=\"inspectVocab('glad-you-asked')\">glad you asked<\/span>. It's called Anki. Anki."
+  "speaker": "Maria",
+  "time": "19:36",
+  "html": "Sweden."
  },
  {
   "id": "turn-99",
-  "speaker": "Maria",
-  "time": "21:38",
-  "html": "Anki is the app?"
+  "speaker": "Lewis",
+  "time": "19:37",
+  "html": "Oh, sorry, and which part of Sweden? Are you in Stockholm? Stockholm."
  },
  {
   "id": "turn-100",
-  "speaker": "Louie",
-  "time": "21:39",
-  "html": "Yes, Anki is the app and it's very good. It's very good. There's other apps as well. But what's good is it remembers. It remembers if you got it right. If you got it wrong. And it remembers when. When you got it right. When you got it wrong. So it will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you. It will remind you. It's."
+  "speaker": "Maria",
+  "time": "19:40",
+  "html": "Stockholm."
  },
  {
   "id": "turn-101",
-  "speaker": "Louie",
-  "time": "22:08",
-  "html": "Good. Yes. So for example, for example, if you get it wrong, it will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you tomorrow. It will test you again tomorrow with the <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">flashcard<\/span>. But if you get it right, it will remind you in three days. And then if you get it right in three days time, it will remind you in one week. And so on. But it's free."
+  "speaker": "Lewis",
+  "time": "19:41",
+  "html": "Yes. Oh, wow, wow. Yeah, oh, that is amazing. Yeah, we went, he's older than me, obviously, but we went to the same school. I've met him, yeah, six, seven times, not just at my school, but near Oxford as well. Crazy, absolutely crazy. Crazy."
  },
  {
   "id": "turn-102",
   "speaker": "Maria",
-  "time": "22:37",
-  "html": "I don't need to pay. Well."
+  "time": "20:00",
+  "html": "Absolutely, yes. Crazy, because we will travel in the same."
  },
  {
   "id": "turn-103",
-  "speaker": "Louie",
-  "time": "22:40",
-  "html": "Do you have an iPhone or an Android? IPhone. Okay, on iPhone you have to pay, but there's alternatives. Okay, I'll just check which one. Three alternative. For Anki, on iPhone."
+  "speaker": "Lewis",
+  "time": "20:10",
+  "html": "Yeah, we're going."
  },
  {
   "id": "turn-104",
   "speaker": "Maria",
-  "time": "22:56",
-  "html": "Anki and <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the Siri, the Siri."
+  "time": "20:11",
+  "html": "To... Not city, but in the same... I don't."
  },
  {
   "id": "turn-105",
-  "speaker": "Louie",
-  "time": "23:00",
-  "html": "Yeah, Anki is the, um, the name. Yes, it's the app. But because of, um, how the iPhone works, oh, here we go. I will give you the link."
+  "speaker": "Lewis",
+  "time": "20:14",
+  "html": "Know. Country."
  },
  {
   "id": "turn-106",
   "speaker": "Maria",
-  "time": "23:13",
-  "html": "Okay. And <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the Siri. It is good for."
+  "time": "20:16",
+  "html": "Country. And I went to in person that we... You were class..."
  },
  {
   "id": "turn-107",
-  "speaker": "Louie",
-  "time": "23:18",
-  "html": "Yeah, <span class=\"vocab-mark\" data-vkey=\"flashcards\" onclick=\"inspectVocab('flashcards')\">Flashcard<\/span> is the name of the card. Of a card. Ah, so."
+  "chapterId": "chap-2025",
+  "chapterTitle": "Chapter VI • Jeopardy! Central Perk, Surströmming, Work vs Job",
+  "speaker": "Lewis",
+  "time": "20:25",
+  "html": "Yeah, we're <span class=\"vocab-mark\" data-vkey=\"alumni\" onclick=\"inspectVocab('alumni')\">alumni<\/span>, we're alumni of the same school. We're alumni of the same school. Okay, so let me share my screen. Here we go. I'm going to tell my mom tonight when I speak to my mom. She'll laugh. When I tell her. Okay, so hopefully hopefully you can see the screen. Are you viewing on a mobile phone."
  },
  {
   "id": "turn-108",
   "speaker": "Maria",
-  "time": "23:25",
-  "html": "It's like a play."
+  "time": "20:56",
+  "html": "Or Yes, I can see, yes."
  },
  {
   "id": "turn-109",
-  "speaker": "Louie",
-  "time": "23:27",
-  "html": "No, I'll show you. I'll show you what it looks like. Okay, because I have it here. I have it. Here. It."
+  "speaker": "Lewis",
+  "time": "20:58",
+  "html": "Can you see it? Okay, so have you ever, do you know this game, Jeopardy? It's an American TV show game. Have you ever seen it before?"
  },
  {
   "id": "turn-110",
   "speaker": "Maria",
-  "time": "23:37",
-  "html": "It will help me with my English?"
+  "time": "21:11",
+  "html": "I know, but I believe that there is something in Greece like this."
  },
  {
   "id": "turn-111",
-  "speaker": "Louie",
-  "time": "23:41",
-  "html": "Yes, yes. To improve your English."
+  "speaker": "Lewis",
+  "time": "21:16",
+  "html": "Yeah, probably, most likely. It's very famous. So, how it works is we have different categories at the top. The first one is, how long have you, like, how long have you lived in Sweden, for example? The next category is, for since or ago. For since or ago. Okay. Friends. The TV show. Swedish and Greek food. Fix it and over to you. Okay. So, we don't, you kind of have an idea of what it might be, the questions."
  },
  {
   "id": "turn-112",
-  "speaker": "Louie",
-  "time": "23:43",
-  "html": "Yes, yes. I'll put it in the chat. Okay."
+  "speaker": "Maria",
+  "time": "21:52",
+  "html": "What is the name of this play, of this?"
  },
  {
   "id": "turn-113",
-  "speaker": "Maria",
-  "time": "23:48",
-  "html": "So maybe I book a lesson <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'book a lesson' as 'book Lation'\">✨ Fixed: \"book a lesson\" <span class=\"text-stone-400\">(note-taker wrote: \"book Lation\")<\/span><\/span> tomorrow, for tomorrow, if Yeah."
+  "speaker": "Lewis",
+  "time": "21:55",
+  "html": "Jeopardy. Jeopardy. I'll put it into the chat."
  },
  {
   "id": "turn-114",
-  "speaker": "Louie",
-  "time": "23:54",
-  "html": "No problem at all. <span class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab('absolutely')\">Absolutely<\/span> no problem. Alternatives for Anki. I think it's called Flashy. Yes, here we go. Okay. There we go. And it helps you remember because it says, oh, you got it wrong. We will <span class=\"vocab-mark\" data-vkey=\"remind\" onclick=\"inspectVocab('remind')\">remind<\/span> you tomorrow. But if you get it right, oh, remind you in 3 days. I have words or phrases that I have that it will test me next year. Because I know it so well, it will test me next year. Okay."
+  "speaker": "Maria",
+  "time": "22:02",
+  "html": "G-O-P-A-R-D-Y. Ah, there it is. There is a hierarchy."
  },
  {
   "id": "turn-115",
-  "speaker": "Maria",
-  "time": "24:37",
-  "html": "It's very <span class=\"vocab-mark\" data-vkey=\"useful\" onclick=\"inspectVocab('useful')\">useful<\/span>."
+  "speaker": "Lewis",
+  "time": "22:07",
+  "html": "Jeopardy."
  },
  {
   "id": "turn-116",
-  "speaker": "Louie",
-  "time": "24:39",
-  "html": "It's called interval. Okay. Interval. <span class=\"vocab-mark\" data-vkey=\"interval-learning\" onclick=\"inspectVocab('interval-learning')\">Interval learning<\/span>. It's the best. It's the best. Okay."
+  "speaker": "Maria",
+  "time": "22:09",
+  "html": "I am."
  },
  {
   "id": "turn-117",
-  "speaker": "Maria",
-  "time": "24:48",
-  "html": "Yes. Thank you very much. It's two difference. It's two difference. Anki and Flash."
+  "speaker": "Lewis",
+  "time": "22:12",
+  "html": "Okay. I should let you know that the more money the game is worth, the question is worth, as you can see the questions, the harder it is, the more difficult. Okay. However, if you do not know the answer, I can steal. Okay. So you get the questions, but if you don't know them, I can steal, and then we'll see who the winner is at the end. So please may you do the honors. Can you pick a category and then pick an amount, please?"
  },
  {
   "id": "turn-118",
-  "speaker": "Louie",
-  "time": "24:55",
-  "html": "Yes, Anki is the name of the technique, but Flashy is free on iPhone. It's free on iPhone. Yeah. Thank you."
+  "speaker": "Maria",
+  "time": "22:51",
+  "html": "Raymos, ah, it's okay."
  },
  {
   "id": "turn-119",
-  "speaker": "Maria",
-  "time": "25:04",
-  "html": "Thank you very much. Thank you. I believe we'll see you tomorrow or the day after."
+  "speaker": "Lewis",
+  "time": "22:54",
+  "html": "Yeah, oh, so, yeah, so just let me know and I'll pick which one. So which one would, which category would you like? How long have you? French. French. No problem. And how much money would you like to pay for?"
  },
  {
   "id": "turn-120",
-  "speaker": "Louie",
-  "time": "25:11",
-  "html": "Yes, <span class=\"vocab-mark\" data-vkey=\"at-your-convenience\" onclick=\"inspectVocab('at-your-convenience')\">at your convenience<\/span>. At your convenience. Yes, thank you."
+  "speaker": "Maria",
+  "time": "23:09",
+  "html": "100."
  },
  {
   "id": "turn-121",
+  "speaker": "Lewis",
+  "time": "23:11",
+  "html": "100. Oh, sorry, sorry, sorry, sorry. Let me turn off the sound. There we go. And what's the name of the coffee shop where the friends always meet? What's the name of the coffee shop?"
+ },
+ {
+  "id": "turn-122",
   "speaker": "Maria",
-  "time": "25:14",
-  "html": "Thank you very much. Bye-bye. Goodbye."
+  "time": "23:34",
+  "html": "With friends."
+ },
+ {
+  "id": "turn-123",
+  "speaker": "Lewis",
+  "time": "23:35",
+  "html": "The Friends TV show, Rachel, Phoebe, Joey, Do you know Friends? You know, the American TV show. Yes."
+ },
+ {
+  "id": "turn-124",
+  "speaker": "Maria",
+  "time": "23:45",
+  "html": "Yes, yes, yes, yes, yes. I don't know."
+ },
+ {
+  "id": "turn-125",
+  "speaker": "Lewis",
+  "time": "23:53",
+  "html": "Oh, so I think I think I can steal. Are you sure you don't want to guess? Can you remember what it says? At the front."
+ },
+ {
+  "id": "turn-126",
+  "speaker": "Maria",
+  "time": "24:04",
+  "html": "No. Oh."
+ },
+ {
+  "id": "turn-127",
+  "speaker": "Lewis",
+  "time": "24:05",
+  "html": "No. I believe I'll see if I can steal. Central Perk. Central."
+ },
+ {
+  "id": "turn-128",
+  "speaker": "Maria",
+  "time": "24:11",
+  "html": "Perk, exactly, exactly, yes."
+ },
+ {
+  "id": "turn-129",
+  "speaker": "Lewis",
+  "time": "24:14",
+  "html": "Oh, Central Perk. Central Perk. Do you know why it's called Central Perk and not Central Park?"
+ },
+ {
+  "id": "turn-130",
+  "speaker": "Maria",
+  "time": "24:23",
+  "html": "Ah, it's Central Perk."
+ },
+ {
+  "id": "turn-131",
+  "speaker": "Lewis",
+  "time": "24:25",
+  "html": "Okay. Perk, oh, sorry, Central Perk. Because Perk is when you are awakened about coffee, when you get awakened. Ooh. So it's like a play on park, Central Perk, because the coffee wakes you up. It perks you up. And that's why the coffee shop is called Central Perk in Friends <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'in Friends' as 'in France'\">✨ Fixed: \"in Friends\" <span class=\"text-stone-400\">(note-taker wrote: \"in France\")<\/span><\/span>. Okay. Good."
+ },
+ {
+  "id": "turn-132",
+  "speaker": "Maria",
+  "time": "24:52",
+  "html": "Good, good. Perk is only for this for the French or we can we can say central perk if we will say that we if we want to speak for an place with coffee we say central perk or it's only ah no only for the this program."
+ },
+ {
+  "id": "turn-133",
+  "speaker": "Lewis",
+  "time": "25:21",
+  "html": "Exactly now perk means to to give you some energy I'm <span class=\"vocab-mark\" data-vkey=\"perked-up\" onclick=\"inspectVocab('perked-up')\">perked up<\/span>. I'm perked up. Okay. I'm perked up. It means, oh, I've got the energy. I've had a <span class=\"vocab-mark\" data-vkey=\"sip\" onclick=\"inspectVocab('sip')\">sip<\/span> of coffee, sip of coffee, and now I'm perked up. Do you, do you like coffee? Do you drink coffee?"
+ },
+ {
+  "id": "turn-134",
+  "speaker": "Maria",
+  "time": "25:43",
+  "html": "Only Turkish."
+ },
+ {
+  "id": "turn-135",
+  "speaker": "Lewis",
+  "time": "25:44",
+  "html": "Okay, fair enough. You know what? The coffee in Vietnam is so strong. It's <span class=\"vocab-mark\" data-vkey=\"unbelievably\" onclick=\"inspectVocab('unbelievably')\">unbelievably<\/span> strong. Unbelievable. Yes. I won't be able to sleep. I do enjoy it. I had a coffee today, but it's very strong."
+ },
+ {
+  "id": "turn-136",
+  "speaker": "Maria",
+  "time": "26:02",
+  "html": "It sends me down. It is easy to... To sleep after coffee because for me it it's difficult to so to sleep with coffee so i drink drunk i."
+ },
+ {
+  "id": "turn-137",
+  "speaker": "Lewis",
+  "time": "26:22",
+  "html": "Drink coffee."
+ },
+ {
+  "id": "turn-138",
+  "speaker": "Maria",
+  "time": "26:24",
+  "html": "Drink coffee only one in the morning."
+ },
+ {
+  "id": "turn-139",
+  "speaker": "Lewis",
+  "time": "26:29",
+  "html": "I only drink coffee in the morning, right? I only drink coffee in the morning, one in the morning."
+ },
+ {
+  "id": "turn-140",
+  "speaker": "Maria",
+  "time": "26:36",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-141",
+  "speaker": "Lewis",
+  "time": "26:38",
+  "html": "I only drink one coffee in the morning, same, me as well. Coffee in the morning, just typing that down. Okay, good. Okay, very good. I will take 100 points. And which category would you like next? Which one would you like to try next?"
+ },
+ {
+  "id": "turn-142",
+  "speaker": "Maria",
+  "time": "27:02",
+  "html": "Horses Orange."
+ },
+ {
+  "id": "turn-143",
+  "speaker": "Lewis",
+  "time": "27:05",
+  "html": "Ah, Horsesense. Oh, sorry."
+ },
+ {
+  "id": "turn-144",
+  "speaker": "Maria",
+  "time": "27:08",
+  "html": "46. Ah, no, 30 said Greek food. 30 said."
+ },
+ {
+  "id": "turn-145",
+  "speaker": "Lewis",
+  "time": "27:12",
+  "html": "Greek food. No problem. And which number, how much would you like to play for?"
+ },
+ {
+  "id": "turn-146",
+  "speaker": "Maria",
+  "time": "27:17",
+  "html": "300."
+ },
+ {
+  "id": "turn-147",
+  "speaker": "Lewis",
+  "time": "27:19",
+  "html": "300. Oh, okay."
+ },
+ {
+  "id": "turn-148",
+  "speaker": "Maria",
+  "time": "27:20",
+  "html": "Because the Greek food."
+ },
+ {
+  "id": "turn-149",
+  "speaker": "Lewis",
+  "time": "27:22",
+  "html": "Yes. And here we go."
+ },
+ {
+  "id": "turn-150",
+  "speaker": "Maria",
+  "time": "27:26",
+  "html": "Make it a question, then answer it. Ah, yes. In English."
+ },
+ {
+  "id": "turn-151",
+  "speaker": "Lewis",
+  "time": "27:36",
+  "html": "Yes, yes."
+ },
+ {
+  "id": "turn-152",
+  "speaker": "Maria",
+  "time": "27:37",
+  "html": "However it, how you ever eat surströmming <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'surströmming' as 'sour strömming'\">✨ Fixed: \"surströmming\" <span class=\"text-stone-400\">(note-taker wrote: \"sour strömming\")<\/span><\/span>?"
+ },
+ {
+  "id": "turn-153",
+  "speaker": "Lewis",
+  "time": "27:44",
+  "html": "Have you ever eaten."
+ },
+ {
+  "id": "turn-154",
+  "speaker": "Maria",
+  "time": "27:47",
+  "html": "Eaten, yes, have you ever eaten?"
+ },
+ {
+  "id": "turn-155",
+  "speaker": "Lewis",
+  "time": "27:49",
+  "html": "Good, good. And have you ever eaten surströmming? Am I saying it correctly?"
+ },
+ {
+  "id": "turn-156",
+  "speaker": "Maria",
+  "time": "27:56",
+  "html": "Yes, yes, but it's awful. It's very Swedish, but it's special. So it's like a tip of cheese. But it's very, smell a lot, it smells a lot, but not good."
+ },
+ {
+  "id": "turn-157",
+  "speaker": "Lewis",
+  "time": "28:21",
+  "html": "Oh, it's It's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span>. It's smelly. Yes. It's smelly. Oh, yes. Okay, interesting. Good job. Very good job. Do."
+ },
+ {
+  "id": "turn-158",
+  "speaker": "Maria",
+  "time": "28:33",
+  "html": "You have ever have you ever been in Sweden?"
+ },
+ {
+  "id": "turn-159",
+  "speaker": "Lewis",
+  "time": "28:39",
+  "html": "No. No, I haven't. No, unfortunately not. I've been to Denmark. I've been to."
+ },
+ {
+  "id": "turn-160",
+  "speaker": "Maria",
+  "time": "28:51",
+  "html": "You have been in Denmark? Okay, so Denmark is perfect, perfect. Maybe better, I'm sorry, I don't know. Well, maybe a little more Europeesque."
+ },
+ {
+  "id": "turn-161",
+  "speaker": "Lewis",
+  "time": "29:04",
+  "html": "But I have to say, oh, please, please, please."
+ },
+ {
+  "id": "turn-162",
+  "speaker": "Maria",
+  "time": "29:09",
+  "html": "I like Sweden, Sweden, but I believe I like also a lot Denmark, so I do that, I don't know which. But Denmark is very expensive to live, very, very expensive."
+ },
+ {
+  "id": "turn-163",
+  "speaker": "Lewis",
+  "time": "29:22",
+  "html": "So my friend, who also went to the same school as Jimmy Carr, he moved to Denmark and he has the coolest job ever. Well, not the coolest, the weirdest. His job is he's a scientist and he makes rats. Okay, so say you need a rat, you know, like a little animal, but it has specific genes. Okay, DNA. Specific DNA for an <span class=\"vocab-mark\" data-vkey=\"experiment\" onclick=\"inspectVocab('experiment')\">experiment<\/span>. Okay, so you need a mouse or a rat. He will make that rat with the DNA. And it takes him 3 years to make one mouse. And he gets paid so much money just to make mice with DNA, with certain DNA. Very interesting, very interesting job."
+ },
+ {
+  "id": "turn-164",
+  "speaker": "Maria",
+  "time": "30:15",
+  "html": "Very interesting, yes."
+ },
+ {
+  "id": "turn-165",
+  "speaker": "Lewis",
+  "time": "30:17",
+  "html": "Okay, congratulations, well done. Okay, so which one would you like next? Which one?"
+ },
+ {
+  "id": "turn-166",
+  "speaker": "Maria",
+  "time": "30:29",
+  "html": "Fix it."
+ },
+ {
+  "id": "turn-167",
+  "speaker": "Lewis",
+  "time": "30:30",
+  "html": "Ooh, fix it, short thing. And how much would you like to play for?"
+ },
+ {
+  "id": "turn-168",
+  "speaker": "Maria",
+  "time": "30:34",
+  "html": "200."
+ },
+ {
+  "id": "turn-169",
+  "speaker": "Lewis",
+  "time": "30:36",
+  "html": "200, here we go. And please, can you fix this sentence? So this sentence is incorrect. How do you think we should correct it?"
+ },
+ {
+  "id": "turn-170",
+  "speaker": "Maria",
+  "time": "30:51",
+  "html": "It is not correct."
+ },
+ {
+  "id": "turn-171",
+  "speaker": "Lewis",
+  "time": "30:52",
+  "html": "No, it's not correct."
+ },
+ {
+  "id": "turn-172",
+  "speaker": "Maria",
+  "time": "30:56",
+  "html": "I have a lot of job today without that."
+ },
+ {
+  "id": "turn-173",
+  "speaker": "Lewis",
+  "time": "31:04",
+  "html": "No, so I'll show you. You're close. It's only a small minor change, but here we go. I have a lot of work today."
+ },
+ {
+  "id": "turn-174",
+  "speaker": "Maria",
+  "time": "31:13",
+  "html": "I don't understand what is the difference because I don't know how I can use work or job."
+ },
+ {
+  "id": "turn-175",
+  "speaker": "Lewis",
+  "time": "31:25",
+  "html": "So I could definitely explain that to you because it's because work is the thing that you are doing, right? A job is your <span class=\"vocab-mark\" data-vkey=\"occupation\" onclick=\"inspectVocab('occupation')\">occupation<\/span>. So you wouldn't do a doctor. You wouldn't do an accountant. Oh, you are an accountant, right? A job is the occupation, the title. The thing you are. But work is the thing you do I am working. You are working. Today I worked. Tomorrow I will work. But we do not say I have, I have a lot of job. I will job tomorrow. Yes, exactly. So when do we use job? When do we use job? My, my job. Okay, I like my job. Okay, I do not like my job."
+ },
+ {
+  "id": "turn-176",
+  "speaker": "Maria",
+  "time": "32:27",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-177",
+  "speaker": "Lewis",
+  "time": "32:28",
+  "html": "Okay. I need a new job. I need a new job. So the job is the thing, the title."
+ },
+ {
+  "id": "turn-178",
+  "speaker": "Maria",
+  "time": "32:41",
+  "html": "The thing, yes, the title. I guess I understand."
+ },
+ {
+  "id": "turn-179",
+  "speaker": "Lewis",
+  "time": "32:44",
+  "html": "Okay. The work is the effort, the thing you do every day. You know, I have a lot of work. Or I don't have a lot of work. Okay. So we use, I have a lot of work today. I have a lot of work."
+ },
+ {
+  "id": "turn-180",
+  "speaker": "Maria",
+  "time": "32:59",
+  "html": "Okay."
+ },
+ {
+  "id": "turn-181",
+  "speaker": "Lewis",
+  "time": "33:00",
+  "html": "Interesting. And so I think it's quite important for you because you do have a lot of work."
+ },
+ {
+  "id": "turn-182",
+  "speaker": "Maria",
+  "time": "33:08",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-183",
+  "speaker": "Lewis",
+  "time": "33:11",
+  "html": "Yeah. I know some accountants and they are doing the end of year budgeting, the end of year budget, closing the books or <span class=\"vocab-mark\" data-vkey=\"closing-the-budget\" onclick=\"inspectVocab('closing-the-budget')\">closing the budget<\/span>. Some are done. And they're relaxing. Going skiing, relaxing. Some are, we say in England, <span class=\"vocab-mark\" data-vkey=\"in-the-weeds\" onclick=\"inspectVocab('in-the-weeds')\">in the weeds<\/span>. In the weeds. It means very busy. They're very, very busy. And some were not busy, but now they are. They got surprised. So it's quite interesting to see everyone. It's quite interesting. Okay, okay. So before we go on, would you like to use work in a sentence to talk about yourself at the moment?"
+ },
+ {
+  "id": "turn-184",
+  "speaker": "Maria",
+  "time": "34:01",
+  "html": "I have a lot of work."
+ },
+ {
+  "id": "turn-185",
+  "speaker": "Lewis",
+  "time": "34:02",
+  "html": "Yes, yeah, exactly. Good, good, good, good, good. And how about in July? Do you have a lot of work in July?"
+ },
+ {
+  "id": "turn-186",
+  "speaker": "Maria",
+  "time": "34:12",
+  "html": "In July? I have a lot of work until 10 January."
+ },
+ {
+  "id": "turn-187",
+  "speaker": "Lewis",
+  "time": "34:20",
+  "html": "Until the 10th."
+ },
+ {
+  "id": "turn-188",
+  "speaker": "Maria",
+  "time": "34:23",
+  "html": "The 10th. July is Christmas, or?"
+ },
+ {
+  "id": "turn-189",
+  "speaker": "Lewis",
+  "time": "34:26",
+  "html": "Oh, no, sorry, sorry. July is summer. July is summer. Christmas is December, January. December, January. So now we're in December."
+ },
+ {
+  "id": "turn-190",
+  "speaker": "Maria",
+  "time": "34:38",
+  "html": "Ah, July, July."
+ },
+ {
+  "id": "turn-191",
+  "speaker": "Lewis",
+  "time": "34:42",
+  "html": "Yes, yes. Do you have a lot of work in July?"
+ },
+ {
+  "id": "turn-192",
+  "speaker": "Maria",
+  "time": "34:47",
+  "html": "I have a lot of work until 10 July because it's the half budget finished."
+ },
+ {
+  "id": "turn-193",
+  "speaker": "Lewis",
+  "time": "34:59",
+  "html": "Oh, so."
+ },
+ {
+  "id": "turn-194",
+  "speaker": "Maria",
+  "time": "35:00",
+  "html": "We have 20s. Twist. One, when is 6 months and each in July. And but after 10 July, it is okay. And we have again a lot of work."
+ },
+ {
+  "id": "turn-195",
+  "speaker": "Lewis",
+  "time": "35:21",
+  "html": "Good, very good."
+ },
+ {
+  "id": "turn-196",
+  "speaker": "Maria",
+  "time": "35:24",
+  "html": "October until December, until 10th January."
+ },
+ {
+  "id": "turn-197",
+  "speaker": "Lewis",
+  "time": "35:32",
+  "html": "Oh, wow, wow, wow, very nice, very nice. Good, good, good usage of the word, by the way. Very good. I'll give you it because you smashed it. 200 points, well done. Very nice usage of the word. And which one would you like next?"
+ },
+ {
+  "id": "turn-198",
+  "chapterId": "chap-3547",
+  "chapterTitle": "Chapter VII • Films, Christmas & Two Cultures",
+  "speaker": "Maria",
+  "time": "35:47",
+  "html": "Over to you <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'Over to you' as 'Ever to you'\">✨ Fixed: \"Over to you\" <span class=\"text-stone-400\">(note-taker wrote: \"Ever to you\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-199",
+  "speaker": "Lewis",
+  "time": "35:49",
+  "html": "Oh, over to you. And how much would you like to play for?"
+ },
+ {
+  "id": "turn-200",
+  "speaker": "Maria",
+  "time": "35:54",
+  "html": "200."
+ },
+ {
+  "id": "turn-201",
+  "speaker": "Lewis",
+  "time": "35:56",
+  "html": "200. Okay. What's the best film you've ever seen? And why?"
+ },
+ {
+  "id": "turn-202",
+  "speaker": "Maria",
+  "time": "36:04",
+  "html": "Oh, a lot of... The best. Oh, the best film I have ever seen, I don't remember, something new, but I say only for the..."
+ },
+ {
+  "id": "turn-203",
+  "speaker": "Lewis",
+  "time": "36:26",
+  "html": "The question."
+ },
+ {
+  "id": "turn-204",
+  "speaker": "Maria",
+  "time": "36:27",
+  "html": "Yeah. Yeah, it was a... Christmas film, because nowadays I see only Christmas. Yes, yes. Because, yeah, now I don't remember, unfortunately, but it was Christmas film. Why? Because I love Christmas and it was very romantic and with a good finish."
+ },
+ {
+  "id": "turn-205",
+  "speaker": "Lewis",
+  "time": "36:54",
+  "html": "Is it Love a <span class=\"vocab-mark\" data-vkey=\"good-ending\" onclick=\"inspectVocab('good-ending')\">good ending<\/span>, a good ending?"
+ },
+ {
+  "id": "turn-206",
+  "speaker": "Maria",
+  "time": "36:59",
+  "html": "A <span class=\"vocab-mark\" data-vkey=\"good-ending\" onclick=\"inspectVocab('good-ending')\">good ending<\/span>, exactly. And No, okay, I can describe one I saw the not this week. It was because it's Swedish, very Swedish, because in Swedish they separate, they have a lot of children from other and it was my culture culture culture it's not exactly like Swedish culture it's not because in Swedish it's more free people is more and it was couple they separate they have children from from other other."
+ },
+ {
+  "id": "turn-207",
+  "speaker": "Lewis",
+  "time": "38:01",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"relationships\" onclick=\"inspectVocab('relationships')\">Relationships<\/span>."
+ },
+ {
+  "id": "turn-208",
+  "speaker": "Maria",
+  "time": "38:03",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"relationships\" onclick=\"inspectVocab('relationships')\">Relationships<\/span> yes but in the christmas in the christmas they have they have fasting fast they had they celebrate all together and it was normal for for us for us like a greek like greek traditional it's not easy but for swedes for swedes for swedes it's and it was really because the the part was separate but but it was also the best friends <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'the best friends' as 'the best french'\">✨ Fixed: \"the best friends\" <span class=\"text-stone-400\">(note-taker wrote: \"the best french\")<\/span><\/span> so it was a little crazy."
+ },
+ {
+  "id": "turn-209",
+  "speaker": "Lewis",
+  "time": "38:48",
+  "html": "Yeah it's not common in greece."
+ },
+ {
+  "id": "turn-210",
+  "speaker": "Maria",
+  "time": "38:52",
+  "html": "It's not common in greece."
+ },
+ {
+  "id": "turn-211",
+  "speaker": "Lewis",
+  "time": "38:54",
+  "html": "Exactly yes yes."
+ },
+ {
+  "id": "turn-212",
+  "speaker": "Maria",
+  "time": "38:56",
+  "html": "Because we have also an."
+ },
+ {
+  "id": "turn-213",
+  "speaker": "Lewis",
+  "time": "38:59",
+  "html": "And."
+ },
+ {
+  "id": "turn-214",
+  "speaker": "Maria",
+  "time": "39:01",
+  "html": "Say not not told not word and how is in english we have we if we want to say in greece if you will we will say that something it's more extremely we we say we are not swedish about <span class=\"vocab-mark\" data-vkey=\"relationships\" onclick=\"inspectVocab('relationships')\">relationships<\/span>."
+ },
+ {
+  "id": "turn-215",
+  "speaker": "Lewis",
+  "time": "39:31",
+  "html": "Yes."
+ },
+ {
+  "id": "turn-216",
+  "speaker": "Maria",
+  "time": "39:33",
+  "html": "For our culture is it's not the same."
+ },
+ {
+  "id": "turn-217",
+  "speaker": "Lewis",
+  "time": "39:37",
+  "html": "Is it because you're more <span class=\"vocab-mark\" data-vkey=\"passionate\" onclick=\"inspectVocab('passionate')\">passionate<\/span> you're more you feel more you're more emotion more."
+ },
+ {
+  "id": "turn-218",
+  "speaker": "Maria",
+  "time": "39:45",
+  "html": "Exactly yes yes yes."
+ },
+ {
+  "id": "turn-219",
+  "speaker": "Lewis",
+  "time": "39:47",
+  "html": "Yes yes i understand i understand i had a swedish girlfriend once i had a swedish girlfriend and she was very cool very controlled very exactly yes yes lovely great relationship great relationship we knew when we would split up we knew when because she was going back to um stockholm to work for siemens i believe she was yeah she was um studying at university in london and so was i and she was moving on to uh work at siemens afterwards so we already knew when we would split up it was a very good relationship very healthy very normal."
+ },
+ {
+  "id": "turn-220",
+  "speaker": "Maria",
+  "time": "40:39",
+  "html": "They are very healthy exactly this is this is true they the couple it's very helpful."
+ },
+ {
+  "id": "turn-221",
+  "speaker": "Lewis",
+  "time": "40:50",
+  "html": "Helpful."
+ },
+ {
+  "id": "turn-222",
+  "speaker": "Maria",
+  "time": "40:52",
+  "html": "Each other."
+ },
+ {
+  "id": "turn-223",
+  "speaker": "Lewis",
+  "time": "40:53",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"supportive\" onclick=\"inspectVocab('supportive')\">Supportive<\/span> supportive very supportive yes but next i had an italian girlfriend next and um the good thing about an italian you know italian people is they show they love you the passion the."
+ },
+ {
+  "id": "turn-224",
+  "speaker": "Maria",
+  "time": "41:12",
+  "html": "Passion is exactly like greek yes because italian and greek it's very near."
+ },
+ {
+  "id": "turn-225",
+  "speaker": "Lewis",
+  "time": "41:20",
+  "html": "It's great to know how crazy someone is about you that it's like a drug it's like a drug."
+ },
+ {
+  "id": "turn-226",
+  "speaker": "Maria",
+  "time": "41:28",
+  "html": "Exactly yes yes yes yes this is it is also greek Caracteristic, looking like exactly that."
+ },
+ {
+  "id": "turn-227",
+  "speaker": "Lewis",
+  "time": "41:39",
+  "html": "Okay, okay, very good, very good. So, yeah, I think you got that one right. And which one would you like next? Which one?"
+ },
+ {
+  "id": "turn-228",
+  "chapterId": "chap-4150",
+  "chapterTitle": "Chapter VIII • Jeopardy! For, Since & Ago",
+  "speaker": "Maria",
+  "time": "41:50",
+  "html": "Fix it."
+ },
+ {
+  "id": "turn-229",
+  "speaker": "Lewis",
+  "time": "41:52",
+  "html": "Fix it, and how much would you like it for?"
+ },
+ {
+  "id": "turn-230",
+  "speaker": "Maria",
+  "time": "41:56",
+  "html": "100, at 100."
+ },
+ {
+  "id": "turn-231",
+  "speaker": "Lewis",
+  "time": "41:59",
+  "html": "100."
+ },
+ {
+  "id": "turn-232",
+  "speaker": "Maria",
+  "time": "42:00",
+  "html": "100, yes."
+ },
+ {
+  "id": "turn-233",
+  "speaker": "Lewis",
+  "time": "42:04",
+  "html": "She is teacher. Please could you fix this one, please? She is teacher."
+ },
+ {
+  "id": "turn-234",
+  "speaker": "Maria",
+  "time": "42:10",
+  "html": "She is a teacher."
+ },
+ {
+  "id": "turn-235",
+  "speaker": "Lewis",
+  "time": "42:11",
+  "html": "Good, exactly, yeah. She is a teacher. She is a teacher. Good, very good, very good. Thank you. And which one would you like next?"
+ },
+ {
+  "id": "turn-236",
+  "speaker": "Maria",
+  "time": "42:22",
+  "html": "How long have you."
+ },
+ {
+  "id": "turn-237",
+  "speaker": "Lewis",
+  "time": "42:27",
+  "html": "And how much would you like to play for?"
+ },
+ {
+  "id": "turn-238",
+  "speaker": "Maria",
+  "time": "42:30",
+  "html": "200."
+ },
+ {
+  "id": "turn-239",
+  "speaker": "Lewis",
+  "time": "42:32",
+  "html": "200. Okay. And please, using these words, can you make the question?"
+ },
+ {
+  "id": "turn-240",
+  "speaker": "Maria",
+  "time": "42:41",
+  "html": "How long has the."
+ },
+ {
+  "id": "turn-241",
+  "speaker": "Lewis",
+  "time": "42:47",
+  "html": "Work."
+ },
+ {
+  "id": "turn-242",
+  "speaker": "Maria",
+  "time": "42:49",
+  "html": "At the."
+ },
+ {
+  "id": "turn-243",
+  "speaker": "Lewis",
+  "time": "42:49",
+  "html": "Bank? Good, very good. How long has she worked at the bank? Very good. How long has she worked at the bank? And I am very sorry, I forgot. How long have you worked at your bank or your company, I should say?"
+ },
+ {
+  "id": "turn-244",
+  "speaker": "Maria",
+  "time": "43:07",
+  "html": "And university."
+ },
+ {
+  "id": "turn-245",
+  "speaker": "Lewis",
+  "time": "43:11",
+  "html": "Oh, sorry, at the university. I worked."
+ },
+ {
+  "id": "turn-246",
+  "speaker": "Maria",
+  "time": "43:13",
+  "html": "At the university."
+ },
+ {
+  "id": "turn-247",
+  "speaker": "Lewis",
+  "time": "43:15",
+  "html": "And how long have you worked at the university?"
+ },
+ {
+  "id": "turn-248",
+  "speaker": "Maria",
+  "time": "43:18",
+  "html": "Ah, 2 years."
+ },
+ {
+  "id": "turn-249",
+  "speaker": "Lewis",
+  "time": "43:20",
+  "html": "Oh, very nice, very nice, yes. Okay, very good, very good. And do you enjoy it? Do you enjoy working at the university?"
+ },
+ {
+  "id": "turn-250",
+  "speaker": "Maria",
+  "time": "43:28",
+  "html": "Yes, I enjoy a lot. I like it. It's a difficult job, but I like it. Because it was not easy for me to find a job in Sweden. So I need to work a lot of different type of job at the beginning. But now I like it."
+ },
+ {
+  "id": "turn-251",
+  "speaker": "Lewis",
+  "time": "44:02",
+  "html": "Oh, good, very good, very good. Okay, and which one would you like next? Which category?"
+ },
+ {
+  "id": "turn-252",
+  "speaker": "Maria",
+  "time": "44:10",
+  "html": "For, since or ago <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'For, since or ago' as 'Four shins or a go'\">✨ Fixed: \"For, since or ago\" <span class=\"text-stone-400\">(note-taker wrote: \"Four shins or a go\")<\/span><\/span>."
+ },
+ {
+  "id": "turn-253",
+  "speaker": "Lewis",
+  "time": "44:12",
+  "html": "Good. Yes. For, since or ago <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'For, since or ago' as 'Four shins or a go'\">✨ Fixed: \"For, since or ago\" <span class=\"text-stone-400\">(note-taker wrote: \"Four shins or a go\")<\/span><\/span>. And how much would you like to play for?"
+ },
+ {
+  "id": "turn-254",
+  "speaker": "Maria",
+  "time": "44:17",
+  "html": "300."
+ },
+ {
+  "id": "turn-255",
+  "speaker": "Lewis",
+  "time": "44:18",
+  "html": "300. Okay. Say it another way. Start with, I haven't. And try to say, I last saw her 2 years ago <span class=\"asr-fix-pill\" title=\"Note-taker misheard 'I last saw her 2 years ago' as 'I lost all her 2 years ago'\">✨ Fixed: \"I last saw her 2 years ago\" <span class=\"text-stone-400\">(note-taker wrote: \"I lost all her 2 years ago\")<\/span><\/span>. So try to recreate the sentence underneath using I haven't."
+ },
+ {
+  "id": "turn-256",
+  "speaker": "Maria",
+  "time": "44:36",
+  "html": "I haven't. I have not seen her for 2 years."
+ },
+ {
+  "id": "turn-257",
+  "speaker": "Lewis",
+  "time": "44:42",
+  "html": "Very good, very good. I have not seen her for 2 years. Very good, very good. And who's your best friend in Greece? Who's your, do you have a best friend in Greece?"
+ },
+ {
+  "id": "turn-258",
+  "speaker": "Maria",
+  "time": "44:56",
+  "html": "Yes, I have my best friend."
+ },
+ {
+  "id": "turn-259",
+  "speaker": "Lewis",
+  "time": "44:58",
+  "html": "And if you could do the same, please, when was the last time you saw her? Her, sorry."
+ },
+ {
+  "id": "turn-260",
+  "speaker": "Maria",
+  "time": "45:06",
+  "html": "I saw her in the summer."
+ },
+ {
+  "id": "turn-261",
+  "speaker": "Lewis",
+  "time": "45:11",
+  "html": "So you haven't seen her for 6 months."
+ },
+ {
+  "id": "turn-262",
+  "speaker": "Maria",
+  "time": "45:16",
+  "html": "Yes, I haven't seen her for 6 months, unfortunately."
+ },
+ {
+  "id": "turn-263",
+  "speaker": "Lewis",
+  "time": "45:23",
+  "html": "How often do you talk to her? How often do you talk to her?"
+ },
+ {
+  "id": "turn-264",
+  "speaker": "Maria",
+  "time": "45:31",
+  "html": "If not every day, the day after, the day after."
+ },
+ {
+  "id": "turn-265",
+  "speaker": "Lewis",
+  "time": "45:37",
+  "html": "Oh, okay. So we can say <span class=\"vocab-mark\" data-vkey=\"every-other-day\" onclick=\"inspectVocab('every-other-day')\">every other day<\/span>. Every other day. Every other day. Every other day. Oh, sorry, I'll type it here. It might be easier. Every other day. Little bit easier to say every other day."
+ },
+ {
+  "id": "turn-266",
+  "speaker": "Maria",
+  "time": "45:59",
+  "html": "It means every day."
+ },
+ {
+  "id": "turn-267",
+  "speaker": "Lewis",
+  "time": "46:02",
+  "html": "No, it means."
+ },
+ {
+  "id": "turn-268",
+  "speaker": "Maria",
+  "time": "46:04",
+  "html": "Today. Yes, yes. Not."
+ },
+ {
+  "id": "turn-269",
+  "speaker": "Lewis",
+  "time": "46:06",
+  "html": "Tomorrow."
+ },
+ {
+  "id": "turn-270",
+  "speaker": "Maria",
+  "time": "46:07",
+  "html": "Yes. Okay, yes."
+ },
+ {
+  "id": "turn-271",
+  "speaker": "Lewis",
+  "time": "46:09",
+  "html": "Yeah, <span class=\"vocab-mark\" data-vkey=\"alternating\" onclick=\"inspectVocab('alternating')\">alternating<\/span>."
+ },
+ {
+  "id": "turn-272",
+  "speaker": "Maria",
+  "time": "46:11",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"alternating\" onclick=\"inspectVocab('alternating')\">Alternating<\/span>. Yes, yes, exactly, exactly, yes."
+ },
+ {
+  "id": "turn-273",
+  "speaker": "Lewis",
+  "time": "46:15",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"every-other-day\" onclick=\"inspectVocab('every-other-day')\">Every other day<\/span>. Good, very good, very good. And which one would you like next? Which category and which number?"
+ },
+ {
+  "id": "turn-274",
+  "speaker": "Maria",
+  "time": "46:25",
+  "html": "Have you we do all? Okay. Fix it."
+ },
+ {
+  "id": "turn-275",
+  "speaker": "Lewis",
+  "time": "46:35",
+  "html": "Fix it. And how much would you like to play for?"
+ },
+ {
+  "id": "turn-276",
+  "speaker": "Maria",
+  "time": "46:39",
+  "html": "400."
+ },
+ {
+  "id": "turn-277",
+  "speaker": "Lewis",
+  "time": "46:40",
+  "html": "400. Okay. And please may you fix this sentence."
+ },
+ {
+  "id": "turn-278",
+  "speaker": "Maria",
+  "time": "46:49",
+  "html": "Hoy, we must work late yesterday."
+ },
+ {
+  "id": "turn-279",
+  "speaker": "Lewis",
+  "time": "46:54",
+  "html": "No."
+ },
+ {
+  "id": "turn-280",
+  "speaker": "Maria",
+  "time": "46:55",
+  "html": "No, no, no, no. We must."
+ },
+ {
+  "id": "turn-281",
+  "speaker": "Lewis",
+  "time": "47:04",
+  "html": "Work."
+ },
+ {
+  "id": "turn-282",
+  "speaker": "Maria",
+  "time": "47:07",
+  "html": "Until yesterday. We must work."
+ },
+ {
+  "id": "turn-283",
+  "speaker": "Lewis",
+  "time": "47:13",
+  "html": "It's already happened. It's already happened."
+ },
+ {
+  "id": "turn-284",
+  "speaker": "Maria",
+  "time": "47:22",
+  "html": "We must work."
+ },
+ {
+  "id": "turn-285",
+  "speaker": "Lewis",
+  "time": "47:25",
+  "html": "Let's have a little let's have a little look. Yesterday, we had to."
+ },
+ {
+  "id": "turn-286",
+  "speaker": "Maria",
+  "time": "47:31",
+  "html": "Yes. We had to work late. Yes, yesterday. Yes."
+ },
+ {
+  "id": "turn-287",
+  "speaker": "Lewis",
+  "time": "47:38",
+  "html": "And yesterday, did you work late yesterday?"
+ },
+ {
+  "id": "turn-288",
+  "speaker": "Maria",
+  "time": "47:43",
+  "html": "Yes, every day this days."
+ },
+ {
+  "id": "turn-289",
+  "speaker": "Lewis",
+  "time": "47:47",
+  "html": "So every day you have to. Every day you have to work."
+ },
+ {
+  "id": "turn-290",
+  "speaker": "Maria",
+  "time": "47:51",
+  "html": "Every day I have to work late."
+ },
+ {
+  "id": "turn-291",
+  "speaker": "Lewis",
+  "time": "47:53",
+  "html": "And when do you have a break? When do you have a break?"
+ },
+ {
+  "id": "turn-292",
+  "speaker": "Note",
+  "time": "48:00",
+  "html": "(A personal part of our conversation is not included here.)"
+ },
+ {
+  "id": "turn-293",
+  "speaker": "Lewis",
+  "time": "48:28",
+  "html": "Yes. And because you were going over to China, do you like Chinese food?"
+ },
+ {
+  "id": "turn-294",
+  "speaker": "Maria",
+  "time": "48:36",
+  "html": "I like Chinese food, yes."
+ },
+ {
+  "id": "turn-295",
+  "speaker": "Lewis",
+  "time": "48:38",
+  "html": "Good, good, good. I love it as well. But I'm still discovering real Chinese food. I'm still discovering real Chinese food. Okay."
+ },
+ {
+  "id": "turn-296",
+  "speaker": "Maria",
+  "time": "48:49",
+  "html": "Okay. It's okay. Yes."
+ },
+ {
+  "id": "turn-297",
+  "chapterId": "chap-4852",
+  "chapterTitle": "Chapter IX • Feedback & What's Next",
+  "speaker": "Lewis",
+  "time": "48:52",
+  "html": "I think it's I should say before we go just some just I will put these in your notes and in your in your book and your app. However, the word <span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">twice<\/span> twice for example two times I went to I went I went to work twice today or I went on the slide twice twice just a little bit of feedback we say twice to mean two times two times I know you know the word it just you say that a little bit unclear a little bit unclear."
+ },
+ {
+  "id": "turn-298",
+  "speaker": "Maria",
+  "time": "49:35",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">Twice<\/span> good."
+ },
+ {
+  "id": "turn-299",
+  "speaker": "Lewis",
+  "time": "49:37",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">Twice<\/span> better much better."
+ },
+ {
+  "id": "turn-300",
+  "speaker": "Maria",
+  "time": "49:40",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">Twice<\/span> good twice."
+ },
+ {
+  "id": "turn-301",
+  "speaker": "Lewis",
+  "time": "49:42",
+  "html": "Very good <span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">twice<\/span>."
+ },
+ {
+  "id": "turn-302",
+  "speaker": "Maria",
+  "time": "49:44",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"twice\" onclick=\"inspectVocab('twice')\">Twice<\/span>."
+ },
+ {
+  "id": "turn-303",
+  "speaker": "Lewis",
+  "time": "49:45",
+  "html": "Very good and just to remind a reminder we can say when something smells we can say it's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span> it's smelly."
+ },
+ {
+  "id": "turn-304",
+  "speaker": "Maria",
+  "time": "49:54",
+  "html": "It's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span>."
+ },
+ {
+  "id": "turn-305",
+  "speaker": "Lewis",
+  "time": "49:56",
+  "html": "Yes so for example if you go into your children's room right yes it's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span> in here or it smells it's smelly in here it's smelly smelling."
+ },
+ {
+  "id": "turn-306",
+  "speaker": "Maria",
+  "time": "50:09",
+  "html": "Ing."
+ },
+ {
+  "id": "turn-307",
+  "speaker": "Lewis",
+  "time": "50:11",
+  "html": "It's oh no sorry it's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span> why so here we go ah."
+ },
+ {
+  "id": "turn-308",
+  "speaker": "Maria",
+  "time": "50:16",
+  "html": "<span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">Smelly<\/span> okay."
+ },
+ {
+  "id": "turn-309",
+  "speaker": "Lewis",
+  "time": "50:17",
+  "html": "It's <span class=\"vocab-mark\" data-vkey=\"smelly\" onclick=\"inspectVocab('smelly')\">smelly<\/span> in here it's smelly in here open a window it's smelly in here yeah you can also say it smells in here as well it's smelly in here oh you're smelly you're smelly okay uh just to let you know and also um the ending of a film we call it the ending it has a <span class=\"vocab-mark\" data-vkey=\"good-ending\" onclick=\"inspectVocab('good-ending')\">good ending<\/span> it has a good ending uh some films have bad endings um but some films have okay endings um but uh i love films with good endings for example so um in recap what i will do is uh tonight i will uh by the end of your day i will get you your your your your book ready for china so i will get that ready for you today and also i will give you um if it's okay a little bit of homework every day however it's easy easy i."
+ },
+ {
+  "id": "turn-310",
+  "speaker": "Maria",
+  "time": "51:26",
+  "html": "Believe i need it."
+ },
+ {
+  "id": "turn-311",
+  "speaker": "Lewis",
+  "time": "51:28",
+  "html": "Yeah."
+ },
+ {
+  "id": "turn-312",
+  "speaker": "Maria",
+  "time": "51:28",
+  "html": "Like a i am the person that i need homework."
+ },
+ {
+  "id": "turn-313",
+  "speaker": "Lewis",
+  "time": "51:32",
+  "html": "Yes and you're going to love it because i've made i've made it uh for your phone so you can use it at work you when you go for a break you can quickly do it it's very easy to practice so you're going to love it and also um you can see uh you'll get new stuff every day okay but it will be um interesting and easy uh not not easy but i can do."
+ },
+ {
+  "id": "turn-314",
+  "speaker": "Maria",
+  "time": "51:59",
+  "html": "Every day okay exactly."
+ },
+ {
+  "id": "turn-315",
+  "speaker": "Lewis",
+  "time": "52:02",
+  "html": "Yes every day it changes every day it changes so you get new stuff every day which keeps i."
+ },
+ {
+  "id": "turn-316",
+  "speaker": "Maria",
+  "time": "52:08",
+  "html": "Didn't know."
+ },
+ {
+  "id": "turn-317",
+  "speaker": "Lewis",
+  "time": "52:08",
+  "html": "That oh i just finished building it i just finished building it and so it's ready to go it's ready to yes."
+ },
+ {
+  "id": "turn-318",
+  "speaker": "Maria",
+  "time": "52:17",
+  "html": "Yes and if i can maybe i'll book a lesson tomorrow or on monday it depends how is my job my work."
+ },
+ {
+  "id": "turn-319",
+  "speaker": "Lewis",
+  "time": "52:27",
+  "html": "Of course of course yeah no problem so i'm i'm um yeah and hopefully we can talk about our <span class=\"vocab-mark\" data-vkey=\"itineraries\" onclick=\"inspectVocab('itineraries')\">itineraries<\/span> as well for i would love to know next week what your family's plans are in china because it's getting very close yes."
+ },
+ {
+  "id": "turn-320",
+  "speaker": "Maria",
+  "time": "52:42",
+  "html": "Yes yes yes yes yes yes very interesting yes."
+ },
+ {
+  "id": "turn-321",
+  "speaker": "Lewis",
+  "time": "52:47",
+  "html": "thank you."
+ },
+ {
+  "id": "turn-322",
+  "speaker": "Maria",
+  "time": "52:48",
+  "html": "Very much for your time thank you very very much see you."
+ },
+ {
+  "id": "turn-323",
+  "speaker": "Lewis",
+  "time": "52:52",
+  "html": "Tomorrow the day after absolutely thank."
+ },
+ {
+  "id": "turn-324",
+  "speaker": "Maria",
+  "time": "52:54",
+  "html": "You bye-bye thank you bye-bye."
  }
 ];
 
     const STUDENT_STRENGTHS = [
  {
-  "time": "02:34",
-  "phrase": "\"I decide… I decided to improve my English.\"",
-  "note": "You corrected yourself into the past simple, mid-sentence. That's exactly the habit we want!"
+  "time": "27:47",
+  "phrase": "\"Eaten, yes. Have you ever eaten?\"",
+  "note": "You corrected yourself into the past participle (eat → eaten) straight away."
  },
  {
-  "time": "02:34",
-  "phrase": "\"English I like. Swedish I don't like, but I need.\"",
-  "note": "Short, strong and full of personality. A great way to make a point."
+  "time": "28:33",
+  "phrase": "\"Have you ever been in Sweden?\"",
+  "note": "You asked Lewis your own present perfect question! (Small upgrade: been TO Sweden.)"
  },
  {
-  "time": "02:34",
-  "phrase": "\"I understood 80% … but I didn't speak. So I decided: I must begin.\"",
-  "note": "You told a real story in the past (understood, didn't speak, decided). That's the hardest skill!"
+  "time": "34:47",
+  "phrase": "\"I have a lot of work until 10 July, because it's the half budget.\"",
+  "note": "You used 'work' correctly about your own life a few minutes after learning it. Lewis: 'You smashed it!'"
  },
  {
-  "time": "12:55",
-  "phrase": "\"Both has… both have.\"",
-  "note": "Another self-correction: 'both' goes with 'have'. Well spotted."
+  "time": "44:36",
+  "phrase": "\"I haven't… I have not seen her for 2 years.\"",
+  "note": "A hard $300 question: from 'ago' to 'haven't + for'. Perfect."
  },
  {
-  "time": "20:08",
-  "phrase": "\"If you have something to recommend…\"",
-  "note": "A perfect, polite sentence. Louie even said: 'You're correct!'"
+  "time": "45:16",
+  "phrase": "\"I haven't seen her for 6 months, unfortunately.\"",
+  "note": "And then you used it about your best friend in Greece. That's real English!"
  },
  {
-  "time": "21:27",
-  "phrase": "\"What's the name of the app?\"",
-  "note": "A perfect question with the right word order. More of these, please!"
+  "time": "47:51",
+  "phrase": "\"Every day I have to work late.\"",
+  "note": "Correct 'have to' for something you must do every day."
  }
 ];
 
     const GENTLE_POLISHES = [
  {
   "time": "02:34",
-  "topic": "Life until now: present perfect + for",
-  "said": "The last 15 years I live in Sweden.",
-  "natural": "I have lived in Sweden for 15 years.",
-  "why": "Past until now → have + past participle + for. Swedish works the same way: 'Jag har bott här i 15 år.'"
+  "topic": "Twice",
+  "said": "each 2 times on a year",
+  "natural": "twice a year",
+  "why": "Two times = twice. 'We close the budget twice a year: in June and in December.'"
  },
  {
   "time": "02:34",
-  "topic": "The past of 'must'",
-  "said": "So we must speak English.",
-  "natural": "So we had to speak English.",
-  "why": "'Must' has no past form, so we use 'had to'."
- },
- {
-  "time": "11:53",
-  "topic": "Question word order",
-  "said": "Mama, why you cannot speak English?",
-  "natural": "Mama, why can't you speak English?",
-  "why": "In questions the verb comes before the subject, just like Swedish: 'Varför kan du inte…?'"
- },
- {
-  "time": "14:53",
-  "topic": "Yes/no questions",
-  "said": "Oh, it's better there?",
-  "natural": "Oh, is it better there?",
-  "why": "Swap 'it' and 'is' to make a question."
- },
- {
-  "time": "00:17",
   "topic": "Work vs job",
-  "said": "I had a lot of job. I am economist.",
-  "natural": "I had a lot of work. I'm an economist.",
-  "why": "'Work' is uncountable (a lot of work). Jobs need a/an: an economist."
+  "said": "now it's the more job",
+  "natural": "now there's more work",
+  "why": "Work = what you do (uncountable). Job = your position: 'I like my job.'"
  },
  {
-  "time": "04:36",
-  "topic": "Future in the past",
-  "said": "I was sure that I will be tired.",
-  "natural": "I was sure I would be tired.",
-  "why": "After a past verb (was sure), 'will' becomes 'would'."
+  "time": "01:35",
+  "topic": "Evening or night?",
+  "said": "I worked until 9 o'clock in the night.",
+  "natural": "I worked until 9 o'clock in the evening.",
+  "why": "Around 6–10 pm is the evening. Night is when people sleep."
  },
  {
-  "time": "02:34",
-  "topic": "Inviting people home",
-  "said": "I had some friends at the home.",
-  "natural": "I had some friends over.",
-  "why": "'To have friends over' means to invite them to your home."
+  "time": "10:42",
+  "topic": "Temperature",
+  "said": "Which is the temporary?",
+  "natural": "What's the temperature?",
+  "why": "Temporary = not permanent. Temperature = how hot or cold it is."
  },
  {
-  "time": "12:30",
-  "topic": "Talking about your children",
-  "said": "My little… my big…",
-  "natural": "My youngest… my oldest (eldest)…",
-  "why": "For age we use youngest / oldest, not little / big."
+  "time": "13:21",
+  "topic": "Afraid of…",
+  "said": "I am a friend so long trips.",
+  "natural": "I'm afraid of long trips. I'm afraid of flying.",
+  "why": "afraid OF + noun / -ing. The note-taker heard 'a friend'!"
  },
  {
-  "time": "19:44",
-  "topic": "Watch, not see",
-  "said": "I must see some only in English.",
-  "natural": "I want to watch some series only in English.",
-  "why": "We watch TV, films and series."
+  "time": "16:13",
+  "topic": "Asking for advice",
+  "said": "Quán recomend… if it's better to begin to buy some English book",
+  "natural": "What would you recommend? Should I buy an easy English book?",
+  "why": "What would you recommend? / Should I…? are polite ways to ask for advice."
  },
  {
-  "time": "16:26",
-  "topic": "Articles: a / an",
-  "said": "It's not easy to learn new language. It's an destination.",
-  "natural": "It's not easy to learn a new language. It's a destination.",
-  "why": "One countable thing needs a/an. 'An' only goes before a vowel sound."
+  "time": "28:33",
+  "topic": "Been to",
+  "said": "Have you ever been in Sweden?",
+  "natural": "Have you ever been to Sweden?",
+  "why": "To talk about visiting a place: been TO."
  },
  {
-  "time": "17:07",
-  "topic": "Don't forget 'it'",
-  "said": "English is international language, but I don't need every day.",
-  "natural": "English is an international language, but I don't need it every day.",
-  "why": "'Need' needs an object: need IT."
+  "time": "26:02",
+  "topic": "Sleep after coffee",
+  "said": "for me it's difficult to so to sleep with coffee",
+  "natural": "It's hard for me to sleep after coffee.",
+  "why": "It's hard / difficult for me to + verb. And: AFTER coffee."
  },
  {
-  "time": "24:48",
-  "topic": "Different things",
-  "said": "It's two difference. Anki and Flash.",
-  "natural": "They're two different apps: Anki and Flashy.",
-  "why": "'Different' is the adjective; two things → 'they are'."
+  "time": "46:49",
+  "topic": "The past of must",
+  "said": "we must work late yesterday",
+  "natural": "we had to work late yesterday",
+  "why": "Must has no past. Use had to."
+ },
+ {
+  "time": "47:43",
+  "topic": "These days",
+  "said": "every day this days",
+  "natural": "every day these days",
+  "why": "Plural: this day → these days."
+ },
+ {
+  "time": "45:31",
+  "topic": "Every other day",
+  "said": "If not every day, the day after",
+  "natural": "every other day",
+  "why": "Day yes, day no = every other day."
+ },
+ {
+  "time": "51:28",
+  "topic": "The kind of person",
+  "said": "I am the person that I need homework.",
+  "natural": "I'm the kind of person who needs homework.",
+  "why": "the kind of person WHO + verb (needs)."
  }
 ];
 
     const ASR_FIXES = [
  {
-  "time": "00:17",
+  "time": "08:51",
+  "speaker": "Lewis",
+  "wrong": "Wenchen Chuang",
+  "right": "Wenshan Zhuang",
+  "note": "The Chinese region Lewis showed on the map: Wenshan Zhuang."
+ },
+ {
+  "time": "10:14",
   "speaker": "Maria",
-  "wrong": "Mucho que I am",
-  "right": "Not much… I am",
-  "note": "The note-taker turned the start of your answer into Spanish!"
+  "wrong": "these two is 20 granders",
+  "right": "these two are 20 degrees",
+  "note": "You said '20 degrees'. The note-taker heard 'granders'."
  },
  {
-  "time": "01:15",
-  "speaker": "Louie",
-  "wrong": "Do you have a trans,",
-  "right": "Do you have a… (I can hear something)",
-  "note": "Louie stopped mid-word because of background noise."
- },
- {
-  "time": "08:02",
+  "time": "12:17",
   "speaker": "Maria",
-  "wrong": "Next relation, next relation",
-  "right": "Next lesson, next lesson",
-  "note": "You said 'lesson'. The note-taker heard 'relation'."
+  "wrong": "And Sinai",
+  "right": "And China",
+  "note": "You said 'China', not 'Sinai'!"
  },
  {
-  "time": "13:54",
-  "speaker": "Louie",
-  "wrong": "Hoyan",
-  "right": "Hoi An",
-  "note": "The note-taker heard the Vietnamese town 'Hoi An' as 'Hoyan'."
+  "time": "24:25",
+  "speaker": "Lewis",
+  "wrong": "in France",
+  "right": "in Friends",
+  "note": "Lewis said 'in Friends' (the TV show), not 'in France'."
  },
  {
-  "time": "14:40",
+  "time": "27:37",
   "speaker": "Maria",
-  "wrong": "Amen, thank you",
-  "right": "Ah, thank you",
-  "note": "You said 'Ah', not 'Amen'! 😄"
+  "wrong": "sour strömming",
+  "right": "surströmming",
+  "note": "The famous Swedish fermented herring."
  },
  {
-  "time": "23:48",
+  "time": "35:47",
   "speaker": "Maria",
-  "wrong": "book Lation",
-  "right": "book a lesson",
-  "note": "Another 'lesson' the note-taker misheard, this time as 'Lation'."
+  "wrong": "Ever to you",
+  "right": "Over to you",
+  "note": "The name of the Jeopardy category."
+ },
+ {
+  "time": "38:03",
+  "speaker": "Maria",
+  "wrong": "the best french",
+  "right": "the best friends",
+  "note": "You said 'best friends'. The note-taker heard 'french'."
+ },
+ {
+  "time": "44:10",
+  "speaker": "Maria",
+  "wrong": "Four shins or a go",
+  "right": "For, since or ago",
+  "note": "The name of the Jeopardy category."
+ },
+ {
+  "time": "44:18",
+  "speaker": "Lewis",
+  "wrong": "I lost all her 2 years ago",
+  "right": "I last saw her 2 years ago",
+  "note": "The sentence from the Jeopardy card."
  }
 ];
 
     const CULTURAL_PLACES = [
  {
-  "meta": "13:34 – 14:42",
-  "badge": "Family Travel",
-  "title": "1. Hoi An, Vietnam",
-  "desc": "An old trading town near Da Nang in central Vietnam: lanterns at night, tailors, amazing food and beaches nearby. Louie says it's the perfect family destination, and very affordable.",
-  "quote": "\"Hoi An is the perfect place to take a family: the food, the beaches, the little town.\"",
+  "meta": "09:27 – 10:38",
+  "badge": "Family Trip",
+  "title": "1. Hong Kong & Shenzhen",
+  "desc": "Your family trip after Christmas: the cheapest destination from Sweden (Japan was double the price), and about 20 degrees, much warmer than Stockholm!",
+  "quote": "\"I need a little warm climate.\"",
   "tags": [
-   "destination",
-   "affordable"
+   "cheapest",
+   "climate"
   ]
  },
  {
-  "meta": "16:42 – 18:35",
-  "badge": "Living Between Languages",
-  "title": "2. Greek, Swedish… and English",
-  "desc": "Swedish is easy to practise because you're immersed in it every day. English needs a plan, because nobody around you speaks it. Your children speak four languages!",
-  "quote": "\"You're immersed in Swedish. You live there. You work in Swedish.\"",
+  "meta": "07:13 – 09:44",
+  "badge": "Road Trip",
+  "title": "2. Southern China by Motorbike",
+  "desc": "Lewis is also going to China on the 24th: six hours by motorbike from Hanoi, to the south-west (Wenshan). Next time: compare your itineraries!",
+  "quote": "\"My plan is just to drive… and explore.\"",
   "tags": [
-   "immersed",
-   "international-language"
+   "itineraries"
   ]
  },
  {
-  "meta": "19:37 – 20:25",
-  "badge": "Series",
-  "title": "3. Friends (the TV series)",
-  "desc": "Phoebe, Rachel, Ross, Joey, Chandler and Monica: short, funny episodes full of everyday English. Watch one a day with English subtitles.",
-  "quote": "\"Friends is a good place to start… if you enjoy Friends, I recommend that.\"",
+  "meta": "18:01 – 20:25",
+  "badge": "Comedy",
+  "title": "3. Jimmy Carr & the Royal Grammar School",
+  "desc": "You saw the comedian Jimmy Carr in Stockholm. Lewis went to the same school (Royal Grammar School) and has met him six or seven times. They're alumni!",
+  "quote": "\"We're alumni of the same school.\"",
   "tags": [
-   "series",
-   "recommend"
+   "alumni",
+   "frustration"
   ]
  },
  {
-  "meta": "20:25 – 25:04",
-  "badge": "Study Method",
-  "title": "4. Flashcards & Spaced Repetition",
-  "desc": "Wrong answer → the app asks again tomorrow. Right → in 3 days, then a week, then later. Anki is the classic (paid on iPhone); Louie will send a free iPhone alternative.",
-  "quote": "\"It remembers if you got it right… so it will remind you.\"",
+  "meta": "23:11 – 25:43",
+  "badge": "Friends",
+  "title": "4. Central Perk",
+  "desc": "The café in Friends is called Central PERK, not Central Park: coffee 'perks you up' (gives you energy). A play on words!",
+  "quote": "\"I've had a sip of coffee, and now I'm perked up.\"",
   "tags": [
-   "flashcards",
-   "interval-learning"
+   "perked-up",
+   "sip"
+  ]
+ },
+ {
+  "meta": "27:37 – 28:21",
+  "badge": "Swedish Food",
+  "title": "5. Surströmming",
+  "desc": "Fermented Baltic herring: very Swedish, very special, and very smelly!",
+  "quote": "\"It's very Swedish… it smells a lot, but not good.\"",
+  "tags": [
+   "smelly"
   ]
  }
 ];
 
-    const FLASHCARD_KEYS = ['immersed','destination','affordable','series','recommend','flashcards','remind','youngest','oldest','motivation','economist','wrap-up'].filter(k => VOCAB_DB[k]);
+    const FLASHCARD_KEYS = [
+ "every-other-day",
+ "twice",
+ "perked-up",
+ "smelly",
+ "good-ending",
+ "in-the-weeds",
+ "closing-the-budget",
+ "terrified",
+ "get-used-to",
+ "climate",
+ "temperature",
+ "itineraries"
+].filter(k => VOCAB_DB[k]);
     const QUIZ_QUESTIONS = [
  {
-  "q": "1. \"How long have you lived in Sweden?\" — \"I ______ in Sweden for 15 years.\"",
-  "options": [
-   "have lived",
-   "live",
-   "am living"
-  ],
-  "correct": 0,
-  "explain": "Past until now → present perfect + for."
- },
- {
-  "q": "2. At the dinner nobody spoke the same language, so we ______ speak English.",
-  "options": [
-   "had to",
-   "must",
-   "have"
-  ],
-  "correct": 0,
-  "explain": "The past of must = had to."
- },
- {
-  "q": "3. Your son asks: \"Mama, why ______ speak English?\"",
-  "options": [
-   "can't you",
-   "you can't",
-   "you cannot"
-  ],
-  "correct": 0,
-  "explain": "Question: verb before subject."
- },
- {
-  "q": "4. December is busy. I have a lot of ______.",
+  "q": "1. December is busy. I have a lot of ______ today.",
   "options": [
    "work",
    "job",
    "jobs"
   ],
   "correct": 0,
-  "explain": "Work is uncountable."
+  "explain": "Work = what you do (uncountable)."
  },
  {
-  "q": "5. I'm ______ economist.",
+  "q": "2. Yesterday we ______ work late.",
   "options": [
-   "an",
-   "a",
-   "—"
+   "had to",
+   "must",
+   "musted"
   ],
   "correct": 0,
-  "explain": "an + vowel sound."
+  "explain": "The past of must = had to."
  },
  {
-  "q": "6. My ______ is 9 and my oldest is 15.",
+  "q": "3. I ______ seen my best friend for 6 months.",
   "options": [
-   "youngest",
-   "littlest",
-   "smallest"
+   "haven't",
+   "didn't",
+   "don't"
   ],
   "correct": 0,
-  "explain": "Age: youngest / oldest."
+  "explain": "haven't + past participle + for."
  },
  {
-  "q": "7. Friends is a famous TV ______.",
+  "q": "4. Have you ever ______ surströmming?",
   "options": [
-   "series",
-   "Siri",
-   "serious"
+   "eaten",
+   "ate",
+   "eat"
   ],
   "correct": 0,
-  "explain": "series /ˈsɪə.riːz/. Siri is on your iPhone!"
+  "explain": "have + past participle: eat → eaten."
  },
  {
-  "q": "8. You live in Sweden, so you're ______ in Swedish every day.",
+  "q": "5. Have you ever been ______ Sweden?",
   "options": [
-   "immersed",
-   "exploding",
-   "affordable"
+   "to",
+   "in",
+   "at"
   ],
   "correct": 0,
-  "explain": "Immersed = completely inside a language."
+  "explain": "Visiting a place: been TO."
  },
  {
-  "q": "9. Hoi An is not expensive. It's very ______.",
+  "q": "6. We talk on Monday, Wednesday and Friday: every ______ day.",
   "options": [
-   "affordable",
-   "huge",
-   "useful"
+   "other",
+   "after",
+   "another"
   ],
   "correct": 0,
-  "explain": "Affordable = you have enough money for it."
+  "explain": "Every other day = day yes, day no."
  },
  {
-  "q": "10. Book your next lesson ______: whenever is good for you.",
+  "q": "7. A sip of coffee ______ me up!",
   "options": [
-   "at your convenience",
-   "in the background",
-   "to be honest"
+   "perks",
+   "parks",
+   "picks"
   ],
   "correct": 0,
-  "explain": "At your convenience = whenever it suits you."
+  "explain": "Perk up = get energy. Central PERK!"
+ },
+ {
+  "q": "8. Surströmming is very ______.",
+  "options": [
+   "smelly",
+   "smell",
+   "smelling"
+  ],
+  "correct": 0,
+  "explain": "Smelly = with a bad smell."
+ },
+ {
+  "q": "9. I love Christmas films with a happy ______.",
+  "options": [
+   "ending",
+   "finish",
+   "final"
+  ],
+  "correct": 0,
+  "explain": "A film has a good / happy ending."
+ },
+ {
+  "q": "10. We close the budget ______ a year: in June and in December.",
+  "options": [
+   "twice",
+   "two",
+   "second"
+  ],
+  "correct": 0,
+  "explain": "Two times = twice."
  }
 ];
 
